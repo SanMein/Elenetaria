@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b12">
+    <title>Элементы — интерактивная периодическая таблица</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #090b12;
+            --glass: rgba(19, 23, 35, .72);
+            --line: rgba(255,255,255,.11);
+            --text: #f5f4fb;
+            --muted: #a0a4b5;
+            --violet: #ad91ff;
+            --cyan: #8be4ed;
+            --gold: #f3cf82;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; padding: 38px clamp(14px, 3vw, 42px) 56px;
+            color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: radial-gradient(ellipse at 12% 12%, rgba(111,91,207,.2), transparent 36%),
+                        radial-gradient(ellipse at 85% 48%, rgba(66,143,159,.12), transparent 33%),
+                        radial-gradient(ellipse at 50% 100%, rgba(168,116,73,.1), transparent 38%), var(--bg);
+        }
+        button, input, select { font: inherit; }
+        .page { width: min(1500px, 100%); margin: auto; }
+        .hero { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 0 0 24px; }
+        .eyebrow { color: var(--cyan); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 750; }
+        h1 { margin: 8px 0 7px; font-size: clamp(1.75rem, 4vw, 3.1rem); letter-spacing: -.055em; line-height: 1.06; }
+        .intro { color: var(--muted); margin: 0; line-height: 1.6; max-width: 700px; font-size: .94rem; }
+        .element-count { color: var(--muted); white-space: nowrap; font-size: .82rem; padding-bottom: 4px; }
+        .toolbar, .table-shell, .lanth-shell {
+            border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 20px 65px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.035);
+        }
+        .toolbar { display: flex; flex-wrap: wrap; gap: 10px; padding: 13px; border-radius: 16px; margin-bottom: 14px; }
+        .search-wrap { flex: 1 1 240px; position: relative; }
+        .search-wrap::before { content: '⌕'; position: absolute; left: 13px; top: 7px; color: var(--muted); font-size: 1.3rem; }
+        .search, .filter, .clear-btn { min-height: 42px; border: 1px solid var(--line); border-radius: 10px; background: rgba(4,7,14,.54); color: var(--text); }
+        .search { width: 100%; padding: 0 14px 0 38px; outline: none; }
+        .search:focus, .filter:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(173,145,255,.12); outline: none; }
+        .filter { min-width: 190px; padding: 0 34px 0 12px; }
+        .clear-btn { padding: 0 15px; cursor: pointer; color: var(--muted); }
+        .clear-btn:hover { color: var(--text); border-color: var(--violet); }
+        .table-shell { overflow-x: auto; border-radius: 18px; padding: 16px; scrollbar-color: #554b76 transparent; }
+        .grid { display: grid; grid-template-columns: repeat(18, minmax(52px, 1fr)); grid-template-rows: repeat(7, 72px); gap: 5px; min-width: 1070px; }
+        .element {
+            position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            min-width: 0; padding: 12px 2px 5px; border: 1px solid rgba(255,255,255,.075); border-bottom: 2px solid var(--kind);
+            border-radius: 9px; color: var(--text); background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.015));
+            cursor: pointer; transition: transform .18s, background .18s, border-color .18s, box-shadow .18s;
+        }
+        .element:hover, .element:focus-visible { z-index: 2; transform: translateY(-3px); background: rgba(255,255,255,.12); border-color: color-mix(in srgb, var(--kind), white 25%); box-shadow: 0 8px 22px rgba(0,0,0,.35), 0 0 18px color-mix(in srgb, var(--kind) 25%, transparent); outline: none; }
+        .element.selected { background: color-mix(in srgb, var(--kind) 17%, rgba(18,20,31,.9)); box-shadow: inset 0 0 0 1px var(--kind); }
+        .element .num { position: absolute; left: 5px; top: 4px; color: var(--muted); font-size: .59rem; }
+        .element .sym { font-size: clamp(.95rem, 1.4vw, 1.18rem); font-weight: 750; line-height: 1; }
+        .element .ename { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: .55rem; margin-top: 5px; }
+        .element.filtered-out { display: none; }
+        .kind-alkali { --kind: #ff858e; } .kind-alkaline { --kind: #ffb16b; }
+        .kind-transition { --kind: #b89aff; } .kind-post { --kind: #f2cf76; }
+        .kind-metalloid { --kind: #65dcb8; } .kind-nonmetal { --kind: #79dc9f; }
+        .kind-halogen { --kind: #f58db7; } .kind-noble { --kind: #78bafa; }
+        .kind-lanthanide { --kind: #db9bfa; } .kind-actinide { --kind: #f282a2; }
+        .series-title { margin: 18px 0 9px; color: var(--muted); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+        .lanth-shell { overflow-x: auto; padding: 13px; border-radius: 16px; }
+        .series-grid { display: grid; grid-template-columns: repeat(15, minmax(52px, 1fr)); gap: 5px; min-width: 850px; }
+        .legend { display: flex; flex-wrap: wrap; gap: 9px 17px; padding: 18px 2px 0; color: var(--muted); font-size: .75rem; }
+        .legend span { display: inline-flex; align-items: center; gap: 7px; }
+        .legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--kind); box-shadow: 0 0 10px var(--kind); }
+        .note { color: var(--muted); font-size: .75rem; line-height: 1.5; margin: 16px 2px 0; }
+        .overlay { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(3,5,10,.73); backdrop-filter: blur(13px); -webkit-backdrop-filter: blur(13px); }
+        .overlay.open { display: flex; animation: fade .2s ease both; }
+        @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+        .vinyl {
+            position: relative; display: grid; grid-template-columns: 42% 58%; width: min(790px, 100%); max-height: min(780px, calc(100vh - 40px));
+            overflow: auto; border: 1px solid rgba(255,255,255,.16); border-radius: 28px;
+            background: linear-gradient(135deg, rgba(38,40,60,.92), rgba(13,16,25,.97) 55%, rgba(22,27,40,.94));
+            box-shadow: 0 35px 100px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.1); animation: rise .35s cubic-bezier(.2,.8,.2,1) both;
+        }
+        @keyframes rise { from { opacity: .5; transform: translateY(20px) scale(.97); } to { opacity: 1; transform: none; } }
+        .visual { position: relative; min-height: 440px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 52% 45%, color-mix(in srgb, var(--kind) 26%, transparent), transparent 53%), linear-gradient(150deg, rgba(255,255,255,.055), transparent 60%); }
+        .visual::before, .visual::after { content: ''; position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,.1); width: 310px; height: 310px; box-shadow: 0 0 45px color-mix(in srgb, var(--kind) 14%, transparent), inset 0 0 40px rgba(255,255,255,.025); }
+        .visual::after { width: 260px; height: 260px; border-style: dashed; border-color: rgba(255,255,255,.12); animation: spin 50s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .disc { position: relative; z-index: 1; width: 206px; height: 206px; border-radius: 50%; display: grid; place-items: center; background: repeating-radial-gradient(circle, #171923 0 2px, #252735 3px 4px, #191b25 5px 7px); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 20px 45px rgba(0,0,0,.55), inset 0 0 0 9px rgba(255,255,255,.025); }
+        .disc::before { content: ''; position: absolute; width: 122px; height: 122px; border: 1px solid rgba(255,255,255,.11); border-radius: 50%; }
+        .disc-center { position: relative; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--kind) 60%, #34354c), #171824 75%); box-shadow: inset 0 2px 15px rgba(0,0,0,.35), 0 0 28px color-mix(in srgb, var(--kind) 20%, transparent); }
+        .disc-symbol { font-size: 2.65rem; font-weight: 850; letter-spacing: -.08em; text-shadow: 0 2px 20px color-mix(in srgb, var(--kind) 55%, transparent); }
+        .visual-number { position: absolute; left: 23px; bottom: 19px; color: rgba(255,255,255,.45); font-size: .72rem; letter-spacing: .15em; }
+        .details { padding: 34px 34px 30px; overflow: auto; }
+        .close { position: absolute; top: 14px; right: 14px; z-index: 2; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: rgba(0,0,0,.25); color: var(--text); cursor: pointer; }
+        .close:hover { background: rgba(255,255,255,.13); }
+        .category-pill { display: inline-flex; padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--kind) 45%, transparent); border-radius: 99px; color: var(--kind); background: color-mix(in srgb, var(--kind) 10%, transparent); font-size: .65rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+        .element-name { margin: 15px 0 2px; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; letter-spacing: -.055em; }
+        .element-english { color: var(--muted); font-size: .87rem; }
+        .atomic-weight { margin-top: 11px; color: var(--gold); font-family: ui-monospace, monospace; font-size: .9rem; }
+        .stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 16px; margin-top: 23px; border-top: 1px solid var(--line); }
+        .stat { min-width: 0; padding: 12px 0 10px; border-bottom: 1px solid rgba(255,255,255,.065); }
+        .stat.wide { grid-column: 1 / -1; }
+        .stat-label { display: block; color: var(--muted); font-size: .62rem; line-height: 1.4; letter-spacing: .07em; text-transform: uppercase; }
+        .stat-value { display: block; overflow-wrap: anywhere; margin-top: 5px; color: var(--text); font-size: .83rem; line-height: 1.45; }
+        @media (max-width: 760px) {
+            body { padding: 26px 12px 40px; }
+            .hero { align-items: start; flex-direction: column; gap: 10px; }
+            .grid { grid-template-rows: repeat(7, 64px); }
+            .vinyl { grid-template-columns: 1fr; width: min(520px,100%); }
+            .visual { min-height: 240px; }
+            .visual::before { width: 220px; height: 220px; }
+            .visual::after { width: 188px; height: 188px; }
+            .disc { width: 158px; height: 158px; }
+            .disc::before { width: 96px; height: 96px; }
+            .disc-center { width: 76px; height: 76px; }
+            .disc-symbol { font-size: 2rem; }
+            .details { padding: 23px 22px 25px; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    </style>
+</head>
+<body>
+<main class="page">
+    <header class="hero">
+        <div><div class="eyebrow">Коллекция материи · 01—118</div><h1>Периодическая система</h1><p class="intro">Найдите элемент и откройте его виниловую карточку с физическими и атомными характеристиками.</p></div>
+        <div class="element-count" id="element-count">118 элементов</div>
+    </header>
+    <section class="toolbar" aria-label="Поиск и фильтр элементов">
+        <label class="search-wrap"><input class="search" id="search" type="search" placeholder="Название, символ или номер…" autocomplete="off" aria-label="Поиск элемента"></label>
+        <select class="filter" id="filter" aria-label="Фильтр по категории">
+            <option value="all">Все категории</option><option value="alkali">Щелочные металлы</option><option value="alkaline">Щёлочноземельные металлы</option><option value="transition">Переходные металлы</option><option value="post">Постпереходные металлы</option><option value="metalloid">Металлоиды</option><option value="nonmetal">Неметаллы</option><option value="halogen">Галогены</option><option value="noble">Благородные газы</option><option value="lanthanide">Лантаноиды</option><option value="actinide">Актиноиды</option>
+        </select>
+        <button class="clear-btn" id="clear" type="button">Сбросить</button>
+    </section>
+    <section class="table-shell" aria-label="Периодическая таблица">
+        <div class="grid" id="main-grid"></div>
+    </section>
+    <h2 class="series-title">Лантаноиды и актиноиды</h2>
+    <section class="lanth-shell" aria-label="Лантаноиды и актиноиды"><div class="series-grid" id="series-grid"></div></section>
+    <div class="legend" id="legend"></div>
+    <p class="note">Нажмите на элемент или выберите его клавишей Tab и нажмите Enter. Значение «Нет данных» означает, что характеристика не указана в справочном наборе этой страницы.</p>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="card-name">
+    <article class="vinyl" id="vinyl">
+        <button class="close" id="close" type="button" aria-label="Закрыть карточку">✕</button>
+        <div class="visual"><div class="disc"><div class="disc-center"><span class="disc-symbol" id="card-symbol">W</span></div></div><span class="visual-number" id="visual-number">№ 74</span></div>
+        <div class="details">
+            <span class="category-pill" id="card-category"></span>
+            <h2 class="element-name" id="card-name"></h2>
+            <div class="element-english" id="card-english"></div>
+            <div class="atomic-weight" id="card-weight"></div>
+            <div class="stats" id="card-stats"></div>
+        </div>
+    </article>
+</div>
+<script>
+    // Формат: номер|символ|русское название|английское название|категория|период|группа|атомная масса
+    const rawElements = `
+1|H|Водород|Hydrogen|nonmetal|1|1|1.008
+2|He|Гелий|Helium|noble|1|18|4.0026
+3|Li|Литий|Lithium|alkali|2|1|6.94
+4|Be|Бериллий|Beryllium|alkaline|2|2|9.0122
+5|B|Бор|Boron|metalloid|2|13|10.81
+6|C|Углерод|Carbon|nonmetal|2|14|12.011
+7|N|Азот|Nitrogen|nonmetal|2|15|14.007
+8|O|Кислород|Oxygen|nonmetal|2|16|15.999
+9|F|Фтор|Fluorine|halogen|2|17|18.998
+10|Ne|Неон|Neon|noble|2|18|20.180
+11|Na|Натрий|Sodium|alkali|3|1|22.990
+12|Mg|Магний|Magnesium|alkaline|3|2|24.305
+13|Al|Алюминий|Aluminium|post|3|13|26.982
+14|Si|Кремний|Silicon|metalloid|3|14|28.085
+15|P|Фосфор|Phosphorus|nonmetal|3|15|30.974
+16|S|Сера|Sulfur|nonmetal|3|16|32.06
+17|Cl|Хлор|Chlorine|halogen|3|17|35.45
+18|Ar|Аргон|Argon|noble|3|18|39.948
+19|K|Калий|Potassium|alkali|4|1|39.098
+20|Ca|Кальций|Calcium|alkaline|4|2|40.078
+21|Sc|Скандий|Scandium|transition|4|3|44.956
+22|Ti|Титан|Titanium|transition|4|4|47.867
+23|V|Ванадий|Vanadium|transition|4|5|50.942
+24|Cr|Хром|Chromium|transition|4|6|51.996
+25|Mn|Марганец|Manganese|transition|4|7|54.938
+26|Fe|Железо|Iron|transition|4|8|55.845
+27|Co|Кобальт|Cobalt|transition|4|9|58.933
+28|Ni|Никель|Nickel|transition|4|10|58.693
+29|Cu|Медь|Copper|transition|4|11|63.546
+30|Zn|Цинк|Zinc|transition|4|12|65.38
+31|Ga|Галлий|Gallium|post|4|13|69.723
+32|Ge|Германий|Germanium|metalloid|4|14|72.630
+33|As|Мышьяк|Arsenic|metalloid|4|15|74.922
+34|Se|Селен|Selenium|nonmetal|4|16|78.971
+35|Br|Бром|Bromine|halogen|4|17|79.904
+36|Kr|Криптон|Krypton|noble|4|18|83.798
+37|Rb|Рубидий|Rubidium|alkali|5|1|85.468
+38|Sr|Стронций|Strontium|alkaline|5|2|87.62
+39|Y|Иттрий|Yttrium|transition|5|3|88.906
+40|Zr|Цирконий|Zirconium|transition|5|4|91.224
+41|Nb|Ниобий|Niobium|transition|5|5|92.906
+42|Mo|Молибден|Molybdenum|transition|5|6|95.95
+43|Tc|Технеций|Technetium|transition|5|7|[98]
+44|Ru|Рутений|Ruthenium|transition|5|8|101.07
+45|Rh|Родий|Rhodium|transition|5|9|102.91
+46|Pd|Палладий|Palladium|transition|5|10|106.42
+47|Ag|Серебро|Silver|transition|5|11|107.87
+48|Cd|Кадмий|Cadmium|transition|5|12|112.41
+49|In|Индий|Indium|post|5|13|114.82
+50|Sn|Олово|Tin|post|5|14|118.71
+51|Sb|Сурьма|Antimony|metalloid|5|15|121.76
+52|Te|Теллур|Tellurium|metalloid|5|16|127.60
+53|I|Иод|Iodine|halogen|5|17|126.90
+54|Xe|Ксенон|Xenon|noble|5|18|131.29
+55|Cs|Цезий|Caesium|alkali|6|1|132.91
+56|Ba|Барий|Barium|alkaline|6|2|137.33
+57|La|Лантан|Lanthanum|lanthanide|6|3|138.91
+58|Ce|Церий|Cerium|lanthanide|6|3|140.12
+59|Pr|Празеодим|Praseodymium|lanthanide|6|3|140.91
+60|Nd|Неодим|Neodymium|lanthanide|6|3|144.24
+61|Pm|Прометий|Promethium|lanthanide|6|3|[145]
+62|Sm|Самарий|Samarium|lanthanide|6|3|150.36
+63|Eu|Европий|Europium|lanthanide|6|3|151.96
+64|Gd|Гадолиний|Gadolinium|lanthanide|6|3|157.25
+65|Tb|Тербий|Terbium|lanthanide|6|3|158.93
+66|Dy|Диспрозий|Dysprosium|lanthanide|6|3|162.50
+67|Ho|Гольмий|Holmium|lanthanide|6|3|164.93
+68|Er|Эрбий|Erbium|lanthanide|6|3|167.26
+69|Tm|Тулий|Thulium|lanthanide|6|3|168.93
+70|Yb|Иттербий|Ytterbium|lanthanide|6|3|173.05
+71|Lu|Лютеций|Lutetium|lanthanide|6|3|174.97
+72|Hf|Гафний|Hafnium|transition|6|4|178.49
+73|Ta|Тантал|Tantalum|transition|6|5|180.95
+74|W|Вольфрам|Tungsten|transition|6|6|183.84
+75|Re|Рений|Rhenium|transition|6|7|186.21
+76|Os|Осмий|Osmium|transition|6|8|190.23
+77|Ir|Иридий|Iridium|transition|6|9|192.22
+78|Pt|Платина|Platinum|transition|6|10|195.08
+79|Au|Золото|Gold|transition|6|11|196.97
+80|Hg|Ртуть|Mercury|transition|6|12|200.59
+81|Tl|Таллий|Thallium|post|6|13|204.38
+82|Pb|Свинец|Lead|post|6|14|207.2
+83|Bi|Висмут|Bismuth|post|6|15|208.98
+84|Po|Полоний|Polonium|post|6|16|[209]
+85|At|Астат|Astatine|halogen|6|17|[210]
+86|Rn|Радон|Radon|noble|6|18|[222]
+87|Fr|Франций|Francium|alkali|7|1|[223]
+88|Ra|Радий|Radium|alkaline|7|2|[226]
+89|Ac|Актиний|Actinium|actinide|7|3|[227]
+90|Th|Торий|Thorium|actinide|7|3|232.04
+91|Pa|Протактиний|Protactinium|actinide|7|3|231.04
+92|U|Уран|Uranium|actinide|7|3|238.03
+93|Np|Нептуний|Neptunium|actinide|7|3|[237]
+94|Pu|Плутоний|Plutonium|actinide|7|3|[244]
+95|Am|Америций|Americium|actinide|7|3|[243]
+96|Cm|Кюрий|Curium|actinide|7|3|[247]
+97|Bk|Берклий|Berkelium|actinide|7|3|[247]
+98|Cf|Калифорний|Californium|actinide|7|3|[251]
+99|Es|Эйнштейний|Einsteinium|actinide|7|3|[252]
+100|Fm|Фермий|Fermium|actinide|7|3|[257]
+101|Md|Менделевий|Mendelevium|actinide|7|3|[258]
+102|No|Нобелий|Nobelium|actinide|7|3|[259]
+103|Lr|Лоуренсий|Lawrencium|actinide|7|3|[266]
+104|Rf|Резерфордий|Rutherfordium|transition|7|4|[267]
+105|Db|Дубний|Dubnium|transition|7|5|[268]
+106|Sg|Сиборгий|Seaborgium|transition|7|6|[269]
+107|Bh|Борий|Bohrium|transition|7|7|[270]
+108|Hs|Хассий|Hassium|transition|7|8|[277]
+109|Mt|Мейтнерий|Meitnerium|transition|7|9|[278]
+110|Ds|Дармштадтий|Darmstadtium|transition|7|10|[281]
+111|Rg|Рентгений|Roentgenium|transition|7|11|[282]
+112|Cn|Коперниций|Copernicium|transition|7|12|[285]
+113|Nh|Нихоний|Nihonium|post|7|13|[286]
+114|Fl|Флеровий|Flerovium|post|7|14|[289]
+115|Mc|Московий|Moscovium|post|7|15|[290]
+116|Lv|Ливерморий|Livermorium|post|7|16|[293]
+117|Ts|Теннессин|Tennessine|halogen|7|17|[294]
+118|Og|Оганесон|Oganesson|noble|7|18|[294]`;
+
+    const categoryNames = {
+        alkali: 'Щелочной металл', alkaline: 'Щёлочноземельный металл', transition: 'Переходный металл',
+        post: 'Постпереходный металл', metalloid: 'Металлоид', nonmetal: 'Неметалл',
+        halogen: 'Галоген', noble: 'Благородный газ', lanthanide: 'Лантаноид', actinide: 'Актиноид'
+    };
+    const orbitalOrder = [[1,'s',2],[2,'s',2],[2,'p',6],[3,'s',2],[3,'p',6],[4,'s',2],[3,'d',10],[4,'p',6],[5,'s',2],[4,'d',10],[5,'p',6],[6,'s',2],[4,'f',14],[5,'d',10],[6,'p',6],[7,'s',2],[5,'f',14],[6,'d',10],[7,'p',6]];
+    const known = {
+        1:{state:'Газ',ox:'−1, +1',en:'2,20',radius:'120 пм',ie:'13,598 эВ',ea:'0,754 эВ',mp:'14,01 K',bp:'20,28 K',density:'0,0000899 г/см³',year:'1766'},
+        2:{state:'Газ',ox:'0',en:'Нет данных',radius:'140 пм',ie:'24,587 эВ',ea:'Нет данных',mp:'0,95 K',bp:'4,22 K',density:'0,0001785 г/см³',year:'1868'},
+        3:{state:'Твёрдое',ox:'+1',en:'0,98',radius:'182 пм',ie:'5,392 эВ',ea:'0,618 эВ',mp:'453,69 K',bp:'1615 K',density:'0,534 г/см³',year:'1817'},
+        4:{state:'Твёрдое',ox:'+2',en:'1,57',radius:'153 пм',ie:'9,323 эВ',ea:'Нет данных',mp:'1560 K',bp:'2742 K',density:'1,85 г/см³',year:'1798'},
+        5:{state:'Твёрдое',ox:'+3',en:'2,04',radius:'192 пм',ie:'8,298 эВ',ea:'0,277 эВ',mp:'2349 K',bp:'4200 K',density:'2,34 г/см³',year:'1808'},
+        6:{state:'Твёрдое',ox:'−4, +2, +4',en:'2,55',radius:'170 пм',ie:'11,260 эВ',ea:'1,262 эВ',mp:'3823 K',bp:'4300 K',density:'2,267 г/см³',year:'Древность'},
+        7:{state:'Газ',ox:'−3, +1, +2, +3, +4, +5',en:'3,04',radius:'155 пм',ie:'14,534 эВ',ea:'−0,07 эВ',mp:'63,15 K',bp:'77,36 K',density:'0,00125 г/см³',year:'1772'},
+        8:{state:'Газ',ox:'−2, −1, +1, +2',en:'3,44',radius:'152 пм',ie:'13,618 эВ',ea:'1,461 эВ',mp:'54,36 K',bp:'90,20 K',density:'0,001429 г/см³',year:'1774'},
+        9:{state:'Газ',ox:'−1',en:'3,98',radius:'147 пм',ie:'17,423 эВ',ea:'3,401 эВ',mp:'53,53 K',bp:'85,03 K',density:'0,001696 г/см³',year:'1886'},
+        10:{state:'Газ',ox:'0',en:'Нет данных',radius:'154 пм',ie:'21,565 эВ',ea:'Нет данных',mp:'24,56 K',bp:'27,07 K',density:'0,000900 г/см³',year:'1898'},
+        11:{state:'Твёрдое',ox:'+1',en:'0,93',radius:'227 пм',ie:'5,139 эВ',ea:'0,548 эВ',mp:'370,87 K',bp:'1156 K',density:'0,971 г/см³',year:'1807'},
+        12:{state:'Твёрдое',ox:'+2',en:'1,31',radius:'173 пм',ie:'7,646 эВ',ea:'Нет данных',mp:'923 K',bp:'1363 K',density:'1,738 г/см³',year:'1755'},
+        13:{state:'Твёрдое',ox:'+3',en:'1,61',radius:'184 пм',ie:'5,986 эВ',ea:'0,432 эВ',mp:'933,47 K',bp:'2792 K',density:'2,70 г/см³',year:'1825'},
+        14:{state:'Твёрдое',ox:'−4, +2, +4',en:'1,90',radius:'210 пм',ie:'8,152 эВ',ea:'1,390 эВ',mp:'1687 K',bp:'3538 K',density:'2,329 г/см³',year:'1824'},
+        15:{state:'Твёрдое',ox:'−3, +3, +5',en:'2,19',radius:'180 пм',ie:'10,487 эВ',ea:'0,746 эВ',mp:'317,30 K',bp:'553,65 K',density:'1,82 г/см³',year:'1669'},
+        16:{state:'Твёрдое',ox:'−2, +2, +4, +6',en:'2,58',radius:'180 пм',ie:'10,360 эВ',ea:'2,077 эВ',mp:'388,36 K',bp:'717,87 K',density:'2,07 г/см³',year:'Древность'},
+        17:{state:'Газ',ox:'−1, +1, +3, +5, +7',en:'3,16',radius:'175 пм',ie:'12,968 эВ',ea:'3,613 эВ',mp:'171,6 K',bp:'239,11 K',density:'0,00321 г/см³',year:'1774'},
+        18:{state:'Газ',ox:'0',en:'Нет данных',radius:'188 пм',ie:'15,760 эВ',ea:'Нет данных',mp:'83,80 K',bp:'87,30 K',density:'0,001784 г/см³',year:'1894'},
+        19:{state:'Твёрдое',ox:'+1',en:'0,82',radius:'275 пм',ie:'4,341 эВ',ea:'0,501 эВ',mp:'336,53 K',bp:'1032 K',density:'0,862 г/см³',year:'1807'},
+        20:{state:'Твёрдое',ox:'+2',en:'1,00',radius:'231 пм',ie:'6,113 эВ',ea:'0,024 эВ',mp:'1115 K',bp:'1757 K',density:'1,54 г/см³',year:'1808'},
+        74:{state:'Твёрдое',ox:'+2, +3, +4, +5, +6',en:'2,36',radius:'210 пм',ie:'7,864 эВ',ea:'0,816 эВ',mp:'3695 K',bp:'5828 K',density:'19,3 г/см³',year:'1783'}
+    };
+    const elements = rawElements.trim().split('\n').map(line => {
+        const [n,symbol,ru,en,kind,period,group,weight] = line.trim().split('|');
+        return { n:+n,symbol,ru,en,kind,period:+period,group:+group,weight };
+    });
+    const mainGrid = document.getElementById('main-grid');
+    const seriesGrid = document.getElementById('series-grid');
+    const overlay = document.getElementById('overlay');
+    const vinyl = document.getElementById('vinyl');
+    let activeElement = null;
+    let returnFocus = null;
+
+    function makeCell(el) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `element kind-${el.kind}`;
+        button.dataset.kind = el.kind;
+        button.dataset.search = `${el.n} ${el.symbol} ${el.ru.toLocaleLowerCase('ru')} ${el.en.toLowerCase()}`;
+        button.setAttribute('aria-label', `${el.n}. ${el.ru}, ${el.symbol}. ${categoryNames[el.kind]}`);
+        if (el.kind === 'lanthanide' || el.kind === 'actinide') {
+            button.style.gridColumn = String(el.n - (el.kind === 'lanthanide' ? 56 : 88));
+        } else {
+            const col = el.period === 6 && el.group >= 4 ? el.group - 14 : el.period === 7 && el.group >= 4 ? el.group - 14 : el.group;
+            button.style.gridColumn = String(col);
+            button.style.gridRow = String(el.period);
+        }
+        button.innerHTML = `<span class="num">${el.n}</span><span class="sym">${el.symbol}</span><span class="ename">${el.ru}</span>`;
+        button.addEventListener('click', () => openCard(el, button));
+        (el.kind === 'lanthanide' || el.kind === 'actinide' ? seriesGrid : mainGrid).appendChild(button);
+    }
+    elements.forEach(makeCell);
+
+    const legendKinds = ['alkali','alkaline','transition','post','metalloid','nonmetal','halogen','noble','lanthanide','actinide'];
+    document.getElementById('legend').innerHTML = legendKinds.map(kind => `<span><i class="kind-${kind}" style="--kind:var(--cat-${kind})"></i>${categoryNames[kind]}</span>`).join('');
+    // Цвета точек легенды используют те же оттенки, что и ячейки.
+    const legendColors = {alkali:'#ff858e',alkaline:'#ffb16b',transition:'#b89aff',post:'#f2cf76',metalloid:'#65dcb8',nonmetal:'#79dc9f',halogen:'#f58db7',noble:'#78bafa',lanthanide:'#db9bfa',actinide:'#f282a2'};
+    document.querySelectorAll('#legend i').forEach(dot => { dot.style.setProperty('--kind', legendColors[dot.className.replace('kind-','')]); });
+
+    const labels = [
+        ['Стандартное состояние','state'],['Электронная конфигурация','config'],['Степени окисления','ox'],
+        ['Электроотрицательность (шкала Полинга)','en'],['Атомный радиус (ван-дер-Ваальса)','radius'],
+        ['Энергия ионизации','ie'],['Сродство к электрону','ea'],['Температура плавления','mp'],
+        ['Температура кипения','bp'],['Плотность','density'],['Год открытия','year']
+    ];
+    const missing = 'Нет данных';
+    function electronConfig(n) {
+        let left = n; const parts = [];
+        for (const [shell, orbital, cap] of orbitalOrder) {
+            if (!left) break;
+            const count = Math.min(cap, left); parts.push(`${shell}${orbital}<sup>${count}</sup>`); left -= count;
+        }
+        const exceptions = {24:'[Ar] 3d⁵ 4s¹',29:'[Ar] 3d¹⁰ 4s¹',41:'[Kr] 4d⁴ 5s¹',42:'[Kr] 4d⁵ 5s¹',44:'[Kr] 4d⁷ 5s¹',45:'[Kr] 4d⁸ 5s¹',46:'[Kr] 4d¹⁰',47:'[Kr] 4d¹⁰ 5s¹',57:'[Xe] 5d¹ 6s²',58:'[Xe] 4f¹ 5d¹ 6s²',64:'[Xe] 4f⁷ 5d¹ 6s²',78:'[Xe] 4f¹⁴ 5d⁹ 6s¹',79:'[Xe] 4f¹⁴ 5d¹⁰ 6s¹'};
+        if (exceptions[n]) return exceptions[n];
+        const noble = [[86,'[Xe]'],[54,'[Kr]'],[36,'[Ar]'],[18,'[Ne]'],[10,'[He]']].find(([num]) => n > num);
+        if (!noble) return parts.join(' ');
+        let remaining = n - noble[0];
+        const shortParts = [];
+        for (const [shell, orbital, cap] of orbitalOrder) {
+            if (!remaining) break;
+            const count = Math.min(cap, remaining); shortParts.push(`${shell}${orbital}<sup>${count}</sup>`); remaining -= count;
+        }
+        return `${noble[1]} ${shortParts.join(' ')}`;
+    }
+    function openCard(el, source) {
+        activeElement = el; returnFocus = source; overlay.classList.add('open');
+        vinyl.style.setProperty('--kind', legendColors[el.kind]);
+        document.getElementById('card-symbol').textContent = el.symbol;
+        document.getElementById('visual-number').textContent = `№ ${el.n} · ПЕРИОД ${el.period}`;
+        document.getElementById('card-category').textContent = categoryNames[el.kind];
+        document.getElementById('card-name').textContent = el.ru;
+        document.getElementById('card-english').textContent = el.en;
+        document.getElementById('card-weight').textContent = `Атомная масса: ${el.weight} u`;
+        const info = known[el.n] || {};
+        const values = {state:info.state || missing,config:electronConfig(el.n),ox:info.ox || missing,en:info.en || missing,radius:info.radius || missing,ie:info.ie || missing,ea:info.ea || missing,mp:info.mp || missing,bp:info.bp || missing,density:info.density || missing,year:info.year || missing};
+        document.getElementById('card-stats').innerHTML = labels.map(([label,key]) => `<div class="stat${key === 'config' ? ' wide' : ''}"><span class="stat-label">${label}</span><span class="stat-value">${values[key]}</span></div>`).join('');
+        document.getElementById('close').focus();
+        document.body.style.overflow = 'hidden';
+    }
+    function closeCard() {
+        overlay.classList.remove('open'); document.body.style.overflow = '';
+        if (activeElement) document.querySelectorAll('.element.selected').forEach(cell => cell.classList.remove('selected'));
+        activeElement = null; if (returnFocus) returnFocus.focus();
+    }
+    document.getElementById('close').addEventListener('click', closeCard);
+    overlay.addEventListener('click', event => { if (event.target === overlay) closeCard(); });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && overlay.classList.contains('open')) closeCard();
+        if (event.key === 'Tab' && overlay.classList.contains('open')) {
+            const focusable = vinyl.querySelectorAll('button');
+            if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); focusable[focusable.length - 1].focus(); }
+            else if (!event.shiftKey && document.activeElement === focusable[focusable.length - 1]) { event.preventDefault(); focusable[0].focus(); }
+        }
+    });
+    const search = document.getElementById('search');
+    const filter = document.getElementById('filter');
+    function updateFilter() {
+        const query = search.value.trim().toLocaleLowerCase('ru');
+        let visible = 0;
+        document.querySelectorAll('.element').forEach(cell => {
+            const match = cell.dataset.search.includes(query) && (filter.value === 'all' || cell.dataset.kind === filter.value);
+            cell.classList.toggle('filtered-out', !match); if (match) visible++;
+        });
+        document.getElementById('element-count').textContent = `${visible} из ${elements.length} элементов`;
+    }
+    search.addEventListener('input', updateFilter);
+    filter.addEventListener('change', updateFilter);
+    document.getElementById('clear').addEventListener('click', () => { search.value = ''; filter.value = 'all'; updateFilter(); search.focus(); });
+</script>
+</body>
+</html>
