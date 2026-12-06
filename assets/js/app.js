@@ -33,7 +33,7 @@
   const shellNames = ['K','L','M','N','O','P','Q'];
   const state = {
     view:'table', query:'', category:'all', block:'all', physicalState:'all', favoritesOnly:false,
-    favorites:new Set(readJSON('elenetaria:favorites', [])), compare:readJSON('elenetaria:compare', []).filter(z => byZ.has(z)).slice(0,3), activeElement:null,
+    favorites:new Set(readJSON('elenetaria:favorites', [])), compare:[], activeElement:null,
     detailTab:'overview', flipped:false, quiz:null, quizHistory:[], lastFocus:null, toastTimer:null
   };
   const board = $('#periodic-board');
@@ -162,6 +162,8 @@
     renderLegend();
     updateCounts();
   }
+  let typingTimer;
+  function renderTableSoon() { clearTimeout(typingTimer); typingTimer = setTimeout(renderTable, 120); }
   function renderLegend() {
     $('#legend').innerHTML = categoryOrder.map(kind => `<span class="legend-item"><i style="--legend-color:${categoryColors[kind]}"></i>${categoryShort[kind]}</span>`).join('');
   }
@@ -243,7 +245,7 @@
   function openElement(z, source = null) {
     const element = byZ.get(Number(z));
     if (!element) return;
-    if (!overlay.classList.contains('is-open')) state.lastFocus = source || document.activeElement;
+    state.lastFocus = source || document.activeElement;
     state.activeElement = element;
     state.flipped = false;
     state.detailTab = 'overview';
@@ -292,9 +294,9 @@
     $('#detail-name').textContent = element.ru;
     $('#detail-english').textContent = element.en;
     $('#detail-mass').textContent = `${displayMass(element)} u`;
-    $('#record-kicker').textContent = `${element.category.toUpperCase()} · ${element.block.toUpperCase()}-BLOCK`;
-    $('#record-serial').textContent = `NO. ${String(element.z).padStart(3,'0')}`;
-    $('#record-coordinate').textContent = `${String(element.z).padStart(2,'0')} / PERIOD ${String(element.period).padStart(2,'0')}`;
+    $('#record-kicker').textContent = `${element.category.toUpperCase()} · ${element.block.toUpperCase()}-БЛОК`;
+    $('#record-serial').textContent = `№ ${String(element.z).padStart(3,'0')}`;
+    $('#record-coordinate').textContent = `${String(element.z).padStart(2,'0')} / ПЕРИОД ${String(element.period).padStart(2,'0')}`;
     $('#record-z').textContent = String(element.z).padStart(2,'0');
     $('#record-period').textContent = String(element.period).padStart(2,'0');
     $('#record-group').textContent = groupLabel(element).padStart(2,'0');
@@ -342,7 +344,29 @@
       const year = p.year || 'Нет данных';
       html = `<span class="detail-kicker">DISCOVERY & HISTORY</span><div class="history-panel"><div class="history-year">${escapeHTML(year)}</div><div><h3>История открытия</h3><p>${year === 'Древность' ? 'Элемент и/или его соединения были известны людям с древних времён; точная дата открытия не устанавливается.' : year === 'Нет данных' ? 'В доступной локальной базе год открытия не указан.' : `В справочной записи указан ${year} год открытия элемента.`}</p><p class="fine-print">История открытия в этой версии ограничена годом или отметкой о древнем происхождении. Имена первооткрывателей и история наименования не добавляются без отдельной проверенной записи.</p></div></div>`;
     }
-    $('#detail-content').innerHTML = `${html}<div class="detail-action-row"><button class="secondary-button" data-add-compare="${element.z}">⇄ Добавить к сравнению</button><button class="secondary-button" data-copy-element="${element.z}">▣ Скопировать сводку</button></div>`;
+    $('#detail-content').innerHTML = `${html}${derivedHTML(element, tab)}<div class="detail-action-row"><button class="secondary-button" data-add-compare="${element.z}">⇄ Добавить к сравнению</button><button class="secondary-button" data-copy-element="${element.z}">▣ Скопировать сводку</button></div>`;
+  }
+
+  const ESTIMATED = new Set([85,87,100,101,102,103,104]);
+  function derivedHTML(element, tab) {
+    const p = properties[element.z] || {};
+    const card = (l, v) => `<div class="property-card"><span>${l}</span><b>${v}</b></div>`;
+    const c = k => Number.isFinite(k) ? fmt(k - 273.15, 1) + ' °C' : 'Нет данных';
+    const rank = key => { const v = DATA.elements.map(e => (properties[e.z] || {})[key]).filter(Number.isFinite); const x = p[key]; return Number.isFinite(x) ? Math.round(v.filter(y => y < x).length / v.length * 100) : null; };
+    if (tab === 'properties') {
+      const d = p.density, r = rank('density');
+      const items = [card('Плавление в градусах Цельсия', c(p.mp)), card('Кипение в градусах Цельсия', c(p.bp)),
+        card('Плотность относительно воды', Number.isFinite(d) ? (d >= 1 ? `в ${fmt(d, 2)} раза тяжелее` : `в ${fmt(1 / d, 0)} раз легче`) : 'Нет данных'),
+        card('Тяжелее, чем у…', r === null ? 'Нет данных' : `${r}% элементов (по плотности)`)];
+      const note = ESTIMATED.has(element.z) ? '<p class="fine-print">Для этого элемента часть значений — расчётные оценки: вещества получено слишком мало, чтобы измерить их напрямую.</p>' : (element.z === 33 ? '<p class="fine-print">Мышьяк при обычном давлении не плавится, а возгоняется (около 887 K); температура плавления указана для повышенного давления.</p>' : '');
+      return `<span class="detail-kicker">ЧТО ИЗ ЭТОГО СЛЕДУЕТ</span><div class="property-grid">${items.join('')}</div>${note}`;
+    }
+    if (tab === 'chemistry') {
+      const g = element.group, valence = element.kind === 'lanthanide' || element.kind === 'actinide' ? 'переменное' : g <= 2 ? g : g >= 13 ? (element.z === 2 ? 2 : g - 10) : 'зависит от степени окисления';
+      const next = byZ.get(element.z + 1), prev = byZ.get(element.z - 1);
+      return `<span class="detail-kicker">ВНЕШНИЙ УРОВЕНЬ И СОСЕДИ</span><div class="property-grid">${card('Валентных электронов (главная группа)', valence)}${card('Предыдущий элемент', prev ? `${prev.symbol} — ${prev.ru}` : '—')}${card('Следующий элемент', next ? `${next.symbol} — ${next.ru}` : '—')}</div>`;
+    }
+    return '';
   }
   function exportCSV() {
     const headings=['Атомный номер','Символ','Название','English name','Атомная масса','Период','Группа','Семейство','Блок','Состояние при 20 °C','Плотность, г/см³','Плавление, K','Кипение, K','Электроотрицательность','Первая энергия ионизации, эВ','Сродство к электрону, эВ','Степени окисления','Электронная конфигурация','Оболочки','Протоны','Нейтроны (модель)','Электроны','Год открытия','Описание'];
@@ -374,14 +398,12 @@
     if (state.compare.includes(z)) { toast('Элемент уже в наборе сравнения'); return; }
     if (state.compare.length >= 3) { toast('Можно сравнить не более трёх элементов'); return; }
     state.compare.push(z);
-    writeJSON('elenetaria:compare', state.compare);
     updateCounts();
     renderCompare();
     toast(`${byZ.get(z).ru} добавлен к сравнению`);
   }
   function removeCompare(z) {
     state.compare = state.compare.filter(item => item !== z);
-    writeJSON('elenetaria:compare', state.compare);
     updateCounts();
     renderCompare();
   }
@@ -459,11 +481,11 @@
   function randomFrom(items) { return items[Math.floor(Math.random()*items.length)]; }
   function startQuiz() {
     const pool = [...DATA.elements];
-    const picks = shuffle(pool);
     const questions = [];
     const types = ['symbol','number','name','family'];
+    const picked = shuffle(pool).slice(0, 10);
     for (let i=0;i<10;i++) {
-      const element = picks[i];
+      const element = picked[i];
       const type = types[i%types.length];
       const others = pool.filter(e=>e.z!==element.z);
       let prompt, correct, options;
@@ -525,34 +547,22 @@
     state.query=value;
     $('#table-search').value=value;
     $('#global-search').value=value;
-    if(state.view!=='table')setView('table');else renderTable();
+    if(state.view!=='table')setView('table');else renderTableSoon();
   }
   function bindEvents() {
-    document.addEventListener('pointermove', event => {
-      const card = event.target.closest?.('.element-cell,.starter-card,.feature-panel,.metric-card,.practice-intro,.builder-result');
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${event.clientX - r.left}px`);
-      card.style.setProperty('--my', `${event.clientY - r.top}px`);
-    }, {passive:true});
-    window.addEventListener('hashchange', () => {
-      const r = location.hash.slice(1);
-      if (['overview','table','compare','lab','practice','guide'].includes(r)) { if (r !== state.view) setView(r); }
-      else if (r.startsWith('guide-')) { if (state.view !== 'guide') setView('guide'); setTimeout(() => document.getElementById(r)?.scrollIntoView({behavior:'smooth'}), 60); }
-    });
     $$('.nav-item[data-view]').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));
     $('.brand').addEventListener('click',event=>{event.preventDefault();setView('table');});
     $('#favorites-shortcut').addEventListener('click',()=>{state.favoritesOnly=true;setView('table');renderTable();});
     $('#study-shortcut').addEventListener('click',()=>setView('practice'));
     $('#export-csv').addEventListener('click',exportCSV);
-    $('#table-search').addEventListener('input',event=>{state.query=event.target.value;$('#global-search').value=state.query;renderTable();});
+    $('#table-search').addEventListener('input',event=>{state.query=event.target.value;$('#global-search').value=state.query;renderTableSoon();});
     $('#global-search').addEventListener('input',event=>syncSearch(event.target.value));
     $('#category-filter').addEventListener('change',event=>{state.category=event.target.value;renderTable();});
     $('#block-filter').addEventListener('change',event=>{state.block=event.target.value;renderTable();});
     $('#state-filter').addEventListener('change',event=>{state.physicalState=event.target.value;renderTable();});
     $('#favorites-filter').addEventListener('click',()=>{state.favoritesOnly=!state.favoritesOnly;renderTable();});
     $('#reset-filters').addEventListener('click',()=>{state.query='';state.category='all';state.block='all';state.physicalState='all';state.favoritesOnly=false;$('#table-search').value='';$('#global-search').value='';$('#category-filter').value='all';$('#block-filter').value='all';$('#state-filter').value='all';renderTable();});
-    $('#theme-toggle').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=dark?'light':'dark';writeJSON('elenetaria:theme',dark?'light':'dark');});
+    $('#theme-toggle').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=dark?'light':'dark';document.querySelector('meta[name=theme-color]').content=dark?'#f7f6fb':'#0b0b10';writeJSON('elenetaria:theme',dark?'light':'dark');});
     $('#menu-toggle').addEventListener('click',()=>$('#sidebar').classList.toggle('mobile-open'));
     document.addEventListener('click',event=>{
       const go=event.target.closest('[data-go]');if(go){setView(go.dataset.go);return;}
@@ -582,7 +592,7 @@
     $('#quiz-panel').addEventListener('click',event=>{if(event.target.closest('#start-quiz'))startQuiz();if(event.target.closest('#quiz-next'))nextQuiz();});
     document.addEventListener('keydown',event=>{
       if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();$('#global-search').focus();$('#global-search').select();}
-      if(event.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!overlay.classList.contains('is-open')){event.preventDefault();$('#table-search').focus();}
+      if(event.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!overlay.classList.contains('is-open')){event.preventDefault();$('#table-search').focus();}
       if(event.key==='Escape'){
         if(overlay.classList.contains('is-open'))closeElement();
         else if(!$('#compare-suggestions').hidden){$('#compare-suggestions').hidden=true;}
@@ -601,7 +611,7 @@
     });
   }
   function init() {
-    const savedTheme=readJSON('elenetaria:theme', matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    const savedTheme=readJSON('elenetaria:theme','dark');
     document.documentElement.dataset.theme=savedTheme;
     renderLegend();renderTable();renderStarters();renderCompare();renderCompoundLab();renderQuiz();bindEvents();updateCounts();
     const route=location.hash.replace('#','');
