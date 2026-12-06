@@ -472,5 +472,8 @@
     actinide:'Актиноиды — радиоактивные элементы f-блока. Многие из них нестабильны; химические свойства и доступность экспериментальных данных заметно различаются.'
   };
 
+  // Агрегатное состояние для Z ≥ 104 экспериментально не установлено — не выдумываем значения.
+  for (let z = 104; z <= 118; z++) if (properties[z]) properties[z].state = null;
+
   window.PERIODIC_DATA = { elements, names, oxidation, properties, facts, configExceptions, descriptions };
 })();
