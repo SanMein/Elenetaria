@@ -4,13 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b10">
-  <meta name="color-scheme" content="dark light">
   <meta name="description" content="Elenetaria — интерактивная периодическая система химических элементов, модель атома, справочник, сравнение и химический конструктор.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
   <title>Elenetaria — периодическая система элементов</title>
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/glass.css">
+  <link rel="stylesheet" href="assets/css/polish.css">
   <script defer src="assets/data/elements.js"></script>
   <script defer src="assets/js/app.js"></script>
 </head>
@@ -20,9 +19,9 @@
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#table" aria-label="Elenetaria — на главную">
         <span class="brand-mark">Δ<span>α</span></span>
-        <span class="brand-copy"><strong>ELENETARIA</strong><small>ATOMIC REFERENCE / 01—118</small></span>
+        <span class="brand-copy"><strong>ELENETARIA</strong><small>Справочник элементов · 1–118</small></span>
       </a>
-      <div class="side-label">РАБОЧАЯ ОБЛАСТЬ</div>
+      <div class="side-label">РАЗДЕЛЫ</div>
       <nav class="main-nav" aria-label="Основная навигация">
         <button class="nav-item" data-view="overview"><span class="nav-icon">◫</span> Обзор</button>
         <button class="nav-item active" data-view="table"><span class="nav-icon">▦</span> Периодическая система <span class="nav-count">118</span></button>
@@ -32,10 +31,10 @@
         <button class="nav-item" data-view="guide"><span class="nav-icon">▤</span> Справочник</button>
       </nav>
       <div class="sidebar-rule"></div>
-      <div class="side-label">МОЯ КОЛЛЕКЦИЯ</div>
+      <div class="side-label">МОЁ</div>
       <button class="nav-item" id="favorites-shortcut"><span class="nav-icon">♡</span> Избранные элементы <span class="nav-count" id="favorite-count">0</span></button>
       <div class="sidebar-bottom">
-        <div class="status-card"><span class="status-dot"></span><div><strong>Локальная база</strong><small>Доступна без сервера</small></div></div>
+        <div class="status-card"><span class="status-dot"></span><div><strong>Работает офлайн</strong><small>После первого открытия</small></div></div>
         <div class="sidebar-foot"><span>EDITION 1.0</span><span>2026</span></div>
       </div>
     </aside>
@@ -54,7 +53,7 @@
       <div class="content-wrap">
         <section class="view" id="view-overview" hidden>
           <div class="page-heading overview-heading">
-            <div><div class="eyebrow"><span class="eyebrow-line"></span> ЦИФРОВАЯ ЭНЦИКЛОПЕДИЯ ХИМИИ</div><h1>Исследуй структуру<br><em>материи.</em></h1><p class="lead">От элементарных частиц до периодических закономерностей. Единая среда для изучения химических элементов.</p></div>
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> ХИМИЯ БЕЗ СКУКИ</div><h1>Загляни внутрь<br><em>вещества.</em></h1><p class="lead">Листай таблицу, заглядывай внутрь атомов, сравнивай элементы и проверяй себя — всё в одном месте и даже без интернета.</p></div>
             <div class="orbital-emblem" aria-hidden="true"><div class="orbital-ring ring-a"></div><div class="orbital-ring ring-b"></div><div class="orbital-ring ring-c"></div><span>Δα</span><i></i></div>
           </div>
           <div class="overview-stats">
@@ -73,7 +72,7 @@
         </section>
 
         <section class="view" id="view-table">
-          <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PERIODIC ARCHIVE / 01—118</div><h1>Периодическая <em>система.</em></h1><p class="lead">Выбери элемент, чтобы открыть его карточку, исследовать строение атома и основные свойства.</p></div><div class="table-heading-stats"><strong id="visible-count">118 / 118</strong><span>элементов в каталоге</span></div></div>
+          <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PERIODIC ARCHIVE / 01—118</div><h1>Периодическая <em>система.</em></h1><p class="lead">Нажми на любую ячейку — откроется карточка с историей, свойствами и моделью атома.</p></div><div class="table-heading-stats"><strong id="visible-count">118 / 118</strong><span>элементов в каталоге</span></div></div>
           <div class="toolbar-panel">
             <div class="toolbar-top"><div class="table-search"><span>⌕</span><input id="table-search" type="search" placeholder="Название, символ, атомный номер…" autocomplete="off"><kbd>/</kbd></div><button class="filter-chip" id="favorites-filter" aria-pressed="false">♡ Избранное</button><button class="filter-chip" id="export-csv">Экспорт CSV <span>↓</span></button><button class="filter-chip" id="reset-filters">Сбросить фильтры <span>↺</span></button></div>
             <div class="filter-row">
@@ -108,7 +107,7 @@
               <button class="primary-button" id="build-compound">Составить формулу <span>↗</span></button>
               <div class="builder-examples"><span>ПРИМЕРЫ</span><button data-compound-example="11,17,1,-1">Na + Cl</button><button data-compound-example="12,8,2,-2">Mg + O</button><button data-compound-example="26,8,3,-2">Fe + O</button><button data-compound-example="20,17,2,-1">Ca + Cl</button></div>
             </div>
-            <div class="builder-result" id="compound-output"><div class="builder-empty-mark">A<sup>+</sup> + B<sup>−</sup></div><span class="panel-kicker">02 / FORMULA RESULT</span><h2>Ожидание исходных данных.</h2><p>Выбери два элемента и степени окисления противоположных знаков. Конструктор подберёт минимальные целые индексы.</p></div>
+            <div class="builder-result" id="compound-output"><div class="builder-empty-mark">A<sup>+</sup> + B<sup>−</sup></div><span class="panel-kicker">02 / FORMULA RESULT</span><h2>Выбери два элемента — подберу формулу.</h2><p>Нужны степени окисления с разными знаками: например, +1 у натрия и −1 у хлора. Индексы я подберу сам.</p></div>
           </div>
           <div class="builder-explanation"><span class="panel-kicker">КАК РАБОТАЕТ РАСЧЁТ</span><div class="builder-formula"><strong>Σ (n × степень окисления) = 0</strong><span>Суммарный заряд формульной единицы должен быть равен нулю.</span></div><p>Модуль положительной и отрицательной степеней окисления используется для подбора наименьшего целочисленного отношения атомов. Например, для Mg²⁺ и O²⁻ отношение равно 1:1, а для Fe³⁺ и O²⁻ — 2:3. Это учебная модель составления простых бинарных формул: она не предсказывает тип связи, молекулярную геометрию, устойчивость вещества или реальные условия его образования.</p>
           </div>
@@ -120,7 +119,7 @@
         </section>
 
         <section class="view" id="view-guide" hidden>
-          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> REFERENCE / CHEMISTRY BASICS</div><h1>Справочник <em>исследователя.</em></h1><p class="lead">Краткая база понятий, необходимых для чтения периодической системы и анализа атомов.</p></div></div>
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> REFERENCE / CHEMISTRY BASICS</div><h1>Справочник <em>исследователя.</em></h1><p class="lead">Самое нужное, чтобы свободно читать таблицу и понимать, как устроены атомы.</p></div></div>
           <div class="guide-layout"><nav class="guide-index"><span>СОДЕРЖАНИЕ</span><a href="#guide-atom">Атом и частицы</a><a href="#guide-table">Периодическая система</a><a href="#guide-shells">Электронные оболочки</a><a href="#guide-trends">Периодические свойства</a><a href="#guide-mass">Изотопы и масса</a><a href="#guide-limits">О точности данных</a></nav><div class="guide-articles">
             <article class="guide-article" id="guide-atom"><span class="article-no">01</span><div><h2>Атом и элементарные частицы</h2><p>Атом состоит из компактного ядра и электронной оболочки. В ядре находятся протоны с положительным зарядом и нейтроны без электрического заряда. Электроны имеют отрицательный заряд и занимают состояния вокруг ядра.</p><div class="particle-grid"><div><b class="particle proton">p⁺</b><strong>Протон</strong><small>Заряд +1 · ядро</small></div><div><b class="particle neutron">n⁰</b><strong>Нейтрон</strong><small>Заряд 0 · ядро</small></div><div><b class="particle electron">e⁻</b><strong>Электрон</strong><small>Заряд −1 · оболочка</small></div></div></div></article>
             <article class="guide-article" id="guide-table"><span class="article-no">02</span><div><h2>Периодическая система</h2><p>Порядковый номер элемента равен заряду ядра в единицах элементарного заряда и числу протонов. В нейтральном атоме число электронов равно числу протонов.</p><div class="formula-card"><span>АТОМНЫЙ НОМЕР</span><strong>Z = p⁺ = e⁻</strong><small>для нейтрального атома</small></div><p>Горизонтальные строки называются периодами, вертикальные столбцы — группами. Элементы одной группы часто имеют сходное строение внешней электронной оболочки и химические свойства.</p></div></article>
