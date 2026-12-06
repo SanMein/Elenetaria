@@ -242,7 +242,7 @@
     30:{state:'Твёрдое',en:1.65,ie:9.394,ea:null,mp:692.68,bp:1180,density:7.134,year:'1746'},
     31:{state:'Твёрдое',en:1.81,ie:5.999,ea:0.430,mp:302.91,bp:2673,density:5.907,year:'1875'},
     32:{state:'Твёрдое',en:2.01,ie:7.899,ea:1.233,mp:1211.4,bp:3106,density:5.323,year:'1886'},
-    33:{state:'Твёрдое',en:2.18,ie:9.789,ea:0.814,mp:1090,bp:887,density:5.776,year:'Древность'},
+    33:{state:'Твёрдое',en:2.18,ie:9.789,ea:0.814,mp:1090,bp:887,density:5.776,year:'Ок. 1250'},
     34:{state:'Твёрдое',en:2.55,ie:9.752,ea:2.021,mp:494,bp:958,density:4.809,year:'1817'},
     35:{state:'Жидкость',en:2.96,ie:11.814,ea:3.364,mp:265.8,bp:332.0,density:3.122,year:'1826'},
     36:{state:'Газ',en:3.00,ie:14.000,ea:null,mp:115.79,bp:119.93,density:0.003733,year:'1898'},
@@ -313,21 +313,21 @@
     101:{state:'Твёрдое',en:1.30,ie:6.580,ea:null,mp:1100,bp:null,density:10.30,year:'1955'},
     102:{state:'Твёрдое',en:1.30,ie:6.650,ea:null,mp:1100,bp:null,density:9.90,year:'1958'},
     103:{state:'Твёрдое',en:1.30,ie:4.900,ea:null,mp:1900,bp:null,density:15.60,year:'1961'},
-    104:{state:'Твёрдое',en:null,ie:6.000,ea:null,mp:null,bp:null,density:null,year:'1964'},
-    105:{state:'Твёрдое',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1968'},
-    106:{state:'Твёрдое',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1974'},
-    107:{state:'Твёрдое',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1981'},
-    108:{state:'Твёрдое',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1984'},
-    109:{state:'Твёрдое',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1982'},
-    110:{state:'Твёрдое',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1994'},
-    111:{state:'Твёрдое',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1994'},
-    112:{state:'Жидкость',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1996'},
-    113:{state:'Твёрдое',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'2004'},
-    114:{state:'Твёрдое',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1998'},
-    115:{state:'Твёрдое',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'2003'},
-    116:{state:'Твёрдое',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'2000'},
-    117:{state:'Твёрдое',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'2010'},
-    118:{state:'Твёрдое',en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'2002'}
+    104:{state:null,en:null,ie:6.000,ea:null,mp:null,bp:null,density:null,year:'1964'},
+    105:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1968'},
+    106:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1974'},
+    107:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1981'},
+    108:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1984'},
+    109:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1982'},
+    110:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1994'},
+    111:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1994'},
+    112:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1996'},
+    113:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'2004'},
+    114:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'1998'},
+    115:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'2003'},
+    116:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'2000'},
+    117:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'2010'},
+    118:{state:null,en:null,ie:null,ea:null,mp:null,bp:null,density:null,year:'2002'}
   };
 
   const facts = {
@@ -471,9 +471,6 @@
     lanthanide:'Лантаноиды — элементы f-блока, часто объединяемые названием «редкоземельные элементы». Для них типична степень окисления +3 и сходное химическое поведение.',
     actinide:'Актиноиды — радиоактивные элементы f-блока. Многие из них нестабильны; химические свойства и доступность экспериментальных данных заметно различаются.'
   };
-
-  // Агрегатное состояние для Z ≥ 104 экспериментально не установлено — не выдумываем значения.
-  for (let z = 104; z <= 118; z++) if (properties[z]) properties[z].state = null;
 
   window.PERIODIC_DATA = { elements, names, oxidation, properties, facts, configExceptions, descriptions };
 })();
