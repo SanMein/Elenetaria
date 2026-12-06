@@ -1,0 +1,16 @@
+/* Слой доработок: меньше нагрузки на GPU, чище ритм и читаемость */
+.ambient{filter:none!important;animation:none!important;opacity:.55}
+.sidebar,.topbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.sidebar{background:var(--panel,#12111a)}
+.topbar{background:color-mix(in srgb,var(--bg,#09090d) 92%,transparent)}
+.element-cell{contain:layout paint style;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.element-cell:hover,.element-cell:focus-visible{transform:translateY(-2px);z-index:2;outline:2px solid var(--element-accent);outline-offset:1px}
+.periodic-board,.series-wrap,.guide-articles,.compare-content{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.view{animation-duration:.22s}
+.electron-orbit{will-change:auto}
+.element-overlay:not(.is-open) *,body.is-hidden *{animation-play-state:paused!important}
+.lead,.guide-article p{line-height:1.65;max-width:68ch}
+.detail-content .fine-print{margin-top:.9rem;opacity:.8}
+:focus-visible{outline:2px solid #9f91e8;outline-offset:2px}
+@media (max-width:720px){.property-grid{grid-template-columns:1fr 1fr}.element-cell .cell-name{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
