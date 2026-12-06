@@ -33,7 +33,7 @@
   const shellNames = ['K','L','M','N','O','P','Q'];
   const state = {
     view:'table', query:'', category:'all', block:'all', physicalState:'all', favoritesOnly:false,
-    favorites:new Set(readJSON('elenetaria:favorites', [])), compare:[], activeElement:null,
+    favorites:new Set(readJSON('elenetaria:favorites', [])), compare:readJSON('elenetaria:compare', []).filter(z => byZ.has(z)).slice(0,3), activeElement:null,
     detailTab:'overview', flipped:false, quiz:null, quizHistory:[], lastFocus:null, toastTimer:null
   };
   const board = $('#periodic-board');
@@ -243,7 +243,7 @@
   function openElement(z, source = null) {
     const element = byZ.get(Number(z));
     if (!element) return;
-    state.lastFocus = source || document.activeElement;
+    if (!overlay.classList.contains('is-open')) state.lastFocus = source || document.activeElement;
     state.activeElement = element;
     state.flipped = false;
     state.detailTab = 'overview';
@@ -374,12 +374,14 @@
     if (state.compare.includes(z)) { toast('Элемент уже в наборе сравнения'); return; }
     if (state.compare.length >= 3) { toast('Можно сравнить не более трёх элементов'); return; }
     state.compare.push(z);
+    writeJSON('elenetaria:compare', state.compare);
     updateCounts();
     renderCompare();
     toast(`${byZ.get(z).ru} добавлен к сравнению`);
   }
   function removeCompare(z) {
     state.compare = state.compare.filter(item => item !== z);
+    writeJSON('elenetaria:compare', state.compare);
     updateCounts();
     renderCompare();
   }
@@ -457,10 +459,11 @@
   function randomFrom(items) { return items[Math.floor(Math.random()*items.length)]; }
   function startQuiz() {
     const pool = [...DATA.elements];
+    const picks = shuffle(pool);
     const questions = [];
     const types = ['symbol','number','name','family'];
     for (let i=0;i<10;i++) {
-      const element = randomFrom(pool);
+      const element = picks[i];
       const type = types[i%types.length];
       const others = pool.filter(e=>e.z!==element.z);
       let prompt, correct, options;
@@ -525,6 +528,18 @@
     if(state.view!=='table')setView('table');else renderTable();
   }
   function bindEvents() {
+    document.addEventListener('pointermove', event => {
+      const card = event.target.closest?.('.element-cell,.starter-card,.feature-panel,.metric-card,.practice-intro,.builder-result');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${event.clientX - r.left}px`);
+      card.style.setProperty('--my', `${event.clientY - r.top}px`);
+    }, {passive:true});
+    window.addEventListener('hashchange', () => {
+      const r = location.hash.slice(1);
+      if (['overview','table','compare','lab','practice','guide'].includes(r)) { if (r !== state.view) setView(r); }
+      else if (r.startsWith('guide-')) { if (state.view !== 'guide') setView('guide'); setTimeout(() => document.getElementById(r)?.scrollIntoView({behavior:'smooth'}), 60); }
+    });
     $$('.nav-item[data-view]').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));
     $('.brand').addEventListener('click',event=>{event.preventDefault();setView('table');});
     $('#favorites-shortcut').addEventListener('click',()=>{state.favoritesOnly=true;setView('table');renderTable();});
@@ -567,7 +582,7 @@
     $('#quiz-panel').addEventListener('click',event=>{if(event.target.closest('#start-quiz'))startQuiz();if(event.target.closest('#quiz-next'))nextQuiz();});
     document.addEventListener('keydown',event=>{
       if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();$('#global-search').focus();$('#global-search').select();}
-      if(event.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!overlay.classList.contains('is-open')){event.preventDefault();$('#table-search').focus();}
+      if(event.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!overlay.classList.contains('is-open')){event.preventDefault();$('#table-search').focus();}
       if(event.key==='Escape'){
         if(overlay.classList.contains('is-open'))closeElement();
         else if(!$('#compare-suggestions').hidden){$('#compare-suggestions').hidden=true;}
@@ -586,7 +601,7 @@
     });
   }
   function init() {
-    const savedTheme=readJSON('elenetaria:theme','dark');
+    const savedTheme=readJSON('elenetaria:theme', matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     document.documentElement.dataset.theme=savedTheme;
     renderLegend();renderTable();renderStarters();renderCompare();renderCompoundLab();renderQuiz();bindEvents();updateCounts();
     const route=location.hash.replace('#','');
