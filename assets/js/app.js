@@ -13,6 +13,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const byZ = new Map(DATA.elements.map(element => [element.z, element]));
   const properties = DATA.properties;
+  const iconHTML = (name, className = 'ui-icon') => window.ElenetariaIcon ? window.ElenetariaIcon(name, className) : '';
   const categoryOrder = ['alkali','alkaline','transition','post','metalloid','nonmetal','halogen','noble','lanthanide','actinide'];
   const categoryColors = {
     alkali:'#e4a46f', alkaline:'#e8c77d', transition:'#b49af5', post:'#83b8e4',
@@ -119,7 +120,7 @@
     state.view = view;
     $$('.view').forEach(section => { section.hidden = section.id !== `view-${view}`; });
     $$('.nav-item[data-view]').forEach(button => button.classList.toggle('active', button.dataset.view === view));
-    const labels = {overview:'Обзор',table:'Периодическая система',compare:'Сравнение',lab:'Конструктор соединений',practice:'Практика',guide:'Справочник'};
+    const labels = {overview:'Обзор',table:'Периодическая система',compare:'Сравнение',lab:'Конструктор соединений',tools:'Химические инструменты',practice:'Практика',guide:'Справочник'};
     $('#breadcrumb-current').textContent = labels[view] || 'Каталог';
     $('#sidebar').classList.remove('mobile-open');
     if (view === 'compare') renderCompare();
@@ -134,7 +135,7 @@
     const favorite = state.favorites.has(element.z);
     const p = properties[element.z] || {};
     return `<button type="button" class="element-cell ${compact?'compact-cell':''} ${selected?'is-selected':''}" data-element="${element.z}" data-kind="${element.kind}" style="--element-accent:${categoryColors[element.kind]}" aria-label="${element.z}. ${escapeHTML(element.ru)}, ${escapeHTML(element.symbol)}" title="${escapeHTML(element.ru)} · № ${element.z}">
-      <span class="cell-number">${String(element.z).padStart(3,'0')}</span><span class="cell-symbol">${element.symbol}</span><span class="cell-name">${element.ru}</span>${favorite?'<span class="cell-favorite">★</span>':''}<span class="cell-state">${p.state === 'Газ'?'G':p.state === 'Жидкость'?'L':p.state === 'Твёрдое'?'S':'·'}</span>
+      <span class="cell-number">${String(element.z).padStart(3,'0')}</span><span class="cell-symbol">${element.symbol}</span><span class="cell-name">${element.ru}</span>${favorite?iconHTML('star','cell-favorite-icon'):''}<span class="cell-state">${p.state === 'Газ'?'G':p.state === 'Жидкость'?'L':p.state === 'Твёрдое'?'S':'·'}</span>
     </button>`;
   }
   function renderTable() {
@@ -186,14 +187,17 @@
   function drawAtomSVG(element, idPrefix = 'atom') {
     const model = atomicModel(element);
     const shells = electronShells(element).filter((count, i) => count || i < element.period);
-    const cx = 280, cy = 280, nucleusR = Math.min(42, 17 + Math.sqrt(model.A)*1.5);
-    const ringGap = Math.min(30, 190 / Math.max(1, shells.length));
-    const outer = 64 + ringGap * shells.length;
+    const cx = 280, cy = 280;
+    const nucleusR = Math.min(44, 18 + Math.sqrt(model.A) * 1.55);
+    // Keep every shell inside the viewBox, including period-7 elements.
+    const ringGap = Math.min(28, 145 / Math.max(1, shells.length - 1));
+    const firstShellRadius = 72;
+    const outer = firstShellRadius + ringGap * Math.max(0, shells.length - 1);
     let markup = `<svg class="atom-svg" viewBox="0 0 560 560" role="img" aria-label="Учебная модель атома ${escapeHTML(element.ru)}: ${model.protons} протонов, ${model.neutrons} нейтронов и ${model.electrons} электронов">`;
     markup += `<defs><radialGradient id="${idPrefix}-glow"><stop offset="0" stop-color="#b9a2ff" stop-opacity=".22"/><stop offset="1" stop-color="#b9a2ff" stop-opacity="0"/></radialGradient><filter id="${idPrefix}-soft"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
-    markup += `<circle cx="${cx}" cy="${cy}" r="${outer+46}" fill="url(#${idPrefix}-glow)"/>`;
+    markup += `<circle cx="${cx}" cy="${cy}" r="${outer+28}" fill="url(#${idPrefix}-glow)"/>`;
     shells.forEach((count, index) => {
-      const radius = 64 + ringGap * index;
+      const radius = firstShellRadius + ringGap * index;
       markup += `<circle class="atom-shell" cx="${cx}" cy="${cy}" r="${radius}"/>`;
       markup += `<g class="electron-orbit" style="animation-duration:${22+index*7}s;animation-direction:${index%2?'reverse':'normal'}">`;
       for (let n = 0; n < count; n++) {
@@ -225,23 +229,6 @@
     markup += `<text class="atom-core-label" x="${cx}" y="${cy+nucleusR+19}" text-anchor="middle">ЯДРО</text></svg>`;
     return markup;
   }
-  function renderNucleusCluster(element, idPrefix='nucleus') {
-    const model = atomicModel(element);
-    const count = model.A;
-    const points = [];
-    for (let row=-14; row<=14; row++) for (let col=-14; col<=14; col++) {
-      const x=col*6.8+((row&1)?3.4:0), y=row*5.9;
-      if (x*x+y*y<=Math.pow(41,2)) points.push([x,y]);
-    }
-    points.sort((a,b)=>(a[0]*a[0]+a[1]*a[1])-(b[0]*b[0]+b[1]*b[1]) || a[1]-b[1] || a[0]-b[0]);
-    const n = Math.min(count, points.length);
-    let dots='';
-    for(let i=0;i<n;i++) {
-      const isProton=Math.floor((i+1)*model.protons/model.A)>Math.floor(i*model.protons/model.A);
-      dots += `<circle class="${isProton?'proton-dot':'neutron-dot'}" cx="${(60+points[i][0]).toFixed(1)}" cy="${(60+points[i][1]).toFixed(1)}" r="3"/>`;
-    }
-    return `<svg class="nucleus-svg" viewBox="0 0 120 120" role="img" aria-label="Схема ядра: ${model.protons} протонов и ${model.neutrons} нейтронов"><circle cx="60" cy="60" r="54" fill="rgba(255,255,255,.035)" stroke="rgba(255,255,255,.22)"/>${dots}</svg>`;
-  }
   function openElement(z, source = null) {
     const element = byZ.get(Number(z));
     if (!element) return;
@@ -251,7 +238,9 @@
     state.detailTab = 'overview';
     flipCard.classList.remove('is-flipped');
     const favoriteButton = $('#favorite-button');
-    favoriteButton.textContent = state.favorites.has(element.z) ? '★' : '♡';
+    favoriteButton.innerHTML = iconHTML('heart','ui-icon');
+    favoriteButton.setAttribute('aria-pressed',String(state.favorites.has(element.z)));
+    favoriteButton.setAttribute('aria-label',state.favorites.has(element.z)?'Удалить из избранного':'Добавить в избранное');
     favoriteButton.classList.toggle('is-favorite', state.favorites.has(element.z));
     populateCard(element);
     overlay.classList.add('is-open');
@@ -303,12 +292,14 @@
     $('#spine-category').textContent = element.category.toUpperCase();
     $('#record-art').style.setProperty('--element-accent', categoryColors[element.kind]);
     $('#record-art').style.setProperty('--element-accent-soft', `${categoryColors[element.kind]}33`);
-    $('#back-atom-visual').innerHTML = renderNucleusCluster(element);
+    // One centered SVG owns the nucleus, electron shells and electrons. This avoids
+    // independent CSS orbit coordinates drifting away from the nucleus.
+    $('#back-atom-visual').innerHTML = drawAtomSVG(element, `card-atom-${element.z}`);
     $('#back-protons').textContent = model.protons;
     $('#back-neutrons').textContent = model.neutrons;
     $('#back-electrons').textContent = model.electrons;
     $('#back-config').textContent = shortConfig(element);
-    $('#back-summary').textContent = `${element.ru} имеет ${model.protons} протонов в ядре. Для нейтрального атома число электронов равно числу протонов.`;
+    $('#back-summary').textContent = `${element.ru}: ${model.protons} протонов в ядре. В нейтральном атоме число электронов равно числу протонов.`;
     $('#modal-position-label').textContent = `${String(element.z).padStart(3,'0')} / 118`;
     $('#previous-element').disabled = element.z === 1;
     $('#next-element').disabled = element.z === 118;
@@ -344,7 +335,7 @@
       const year = p.year || 'Нет данных';
       html = `<span class="detail-kicker">DISCOVERY & HISTORY</span><div class="history-panel"><div class="history-year">${escapeHTML(year)}</div><div><h3>История открытия</h3><p>${year === 'Древность' ? 'Элемент и/или его соединения были известны людям с древних времён; точная дата открытия не устанавливается.' : year === 'Нет данных' ? 'В доступной локальной базе год открытия не указан.' : `В справочной записи указан ${year} год открытия элемента.`}</p><p class="fine-print">История открытия в этой версии ограничена годом или отметкой о древнем происхождении. Имена первооткрывателей и история наименования не добавляются без отдельной проверенной записи.</p></div></div>`;
     }
-    $('#detail-content').innerHTML = `${html}${derivedHTML(element, tab)}<div class="detail-action-row"><button class="secondary-button" data-add-compare="${element.z}">⇄ Добавить к сравнению</button><button class="secondary-button" data-copy-element="${element.z}">▣ Скопировать сводку</button></div>`;
+    $('#detail-content').innerHTML = `${html}${derivedHTML(element, tab)}<div class="detail-action-row"><button class="secondary-button" data-add-compare="${element.z}">${iconHTML('arrow-left-right','inline-icon')} Добавить к сравнению</button></div>`;
   }
 
   const ESTIMATED = new Set([85,87,100,101,102,103,104]);
@@ -368,19 +359,6 @@
     }
     return '';
   }
-  function exportCSV() {
-    const headings=['Атомный номер','Символ','Название','English name','Атомная масса','Период','Группа','Семейство','Блок','Состояние при 20 °C','Плотность, г/см³','Плавление, K','Кипение, K','Электроотрицательность','Первая энергия ионизации, эВ','Сродство к электрону, эВ','Степени окисления','Электронная конфигурация','Оболочки','Протоны','Нейтроны (модель)','Электроны','Год открытия','Описание'];
-    const rows=DATA.elements.filter(elementMatches).map(e=>{
-      const p=properties[e.z]||{}, model=atomicModel(e);
-      return [e.z,e.symbol,e.ru,e.en,displayMass(e),e.period,e.group||'',e.category,e.blockName,p.state||'',p.density??'',p.mp??'',p.bp??'',p.en??'',p.ie??'',p.ea??'',DATA.oxidation[e.z]||'',electronConfiguration(e),electronShells(e).filter(Boolean).join(' '),model.protons,model.neutrons,model.electrons,p.year||'',DATA.facts[e.z]||''];
-    });
-    const encode=value=>'"'+String(value??'').replace(/"/g,'""')+'"';
-    const csv='\uFEFF'+[headings,...rows].map(row=>row.map(encode).join(';')).join('\r\n');
-    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
-    const url=URL.createObjectURL(blob),link=document.createElement('a');
-    link.href=url;link.download='elenetaria-elements.csv';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
-    toast(`Экспортировано элементов: ${rows.length}`);
-  }
   function toggleFavorite(z) {
     if (state.favorites.has(z)) { state.favorites.delete(z); toast('Удалено из избранного'); }
     else { state.favorites.add(z); toast('Добавлено в избранное'); }
@@ -388,7 +366,9 @@
     updateCounts();
     if (state.activeElement?.z === z) {
       const button = $('#favorite-button');
-      button.textContent = state.favorites.has(z) ? '★' : '♡';
+      button.innerHTML = iconHTML('heart','ui-icon');
+      button.setAttribute('aria-pressed',String(state.favorites.has(z)));
+      button.setAttribute('aria-label',state.favorites.has(z)?'Удалить из избранного':'Добавить в избранное');
       button.classList.toggle('is-favorite', state.favorites.has(z));
     }
     renderTable();
@@ -411,7 +391,7 @@
     const container = $('#compare-content');
     const elements = state.compare.map(z => byZ.get(z));
     if (!elements.length) {
-      container.innerHTML = `<div class="empty-state"><div class="empty-glyph">⇄</div><h2>Пока нечего сравнивать.</h2><p>Найди элементы в таблице или используй поле добавления выше. В сравнении одновременно может находиться до трёх элементов.</p><button class="primary-button" data-go="table">Открыть таблицу <span>↗</span></button></div>`;
+      container.innerHTML = `<div class="empty-state"><div class="empty-glyph">${iconHTML('arrow-left-right','empty-icon')}</div><h2>Пока нечего сравнивать.</h2><p>Найди элементы в таблице или используй поле добавления выше. В сравнении одновременно может находиться до трёх элементов.</p><button class="primary-button" data-go="table">Открыть таблицу <span>↗</span></button></div>`;
       return;
     }
     const rows = [
@@ -421,7 +401,7 @@
       ['Первая энергия ионизации',e=>fmt((properties[e.z]||{}).ie)+' эВ'],['Степени окисления',e=>DATA.oxidation[e.z] || 'Нет данных'],['Электронные оболочки',e=>electronShells(e).filter(Boolean).join(' · ')],
       ['Электронная конфигурация',e=>shortConfig(e)]
     ];
-    container.innerHTML = `<div class="compare-grid" style="--compare-count:${elements.length}"><div class="compare-label-column"><div class="compare-label-head">ПАРАМЕТР</div>${rows.map(([label])=>`<div class="compare-label">${label}</div>`).join('')}</div>${elements.map(e=>`<div class="compare-column" style="--element-accent:${categoryColors[e.kind]}"><div class="compare-element-head"><button class="compare-remove" data-remove-compare="${e.z}" aria-label="Убрать ${e.ru}">×</button><span class="compare-z">${String(e.z).padStart(3,'0')}</span><strong>${e.symbol}</strong><b>${e.ru}</b><small>${e.category}</small><button class="text-button" data-element="${e.z}">Открыть карточку →</button></div>${rows.map(([,getter])=>`<div class="compare-value">${escapeHTML(getter(e))}</div>`).join('')}</div>`).join('')}</div>`;
+    container.innerHTML = `<div class="compare-grid" style="--compare-count:${elements.length}"><div class="compare-label-column"><div class="compare-label-head">ПАРАМЕТР</div>${rows.map(([label])=>`<div class="compare-label">${label}</div>`).join('')}</div>${elements.map(e=>`<div class="compare-column" style="--element-accent:${categoryColors[e.kind]}"><div class="compare-element-head"><button class="compare-remove" data-remove-compare="${e.z}" aria-label="Убрать ${e.ru}">${iconHTML('x','ui-icon')}</button><span class="compare-z">${String(e.z).padStart(3,'0')}</span><strong>${e.symbol}</strong><b>${e.ru}</b><small>${e.category}</small><button class="text-button" data-element="${e.z}">Открыть карточку →</button></div>${rows.map(([,getter])=>`<div class="compare-value">${escapeHTML(getter(e))}</div>`).join('')}</div>`).join('')}</div>`;
   }
   function showCompareSuggestions(query) {
     const box = $('#compare-suggestions');
@@ -516,7 +496,7 @@
       return;
     }
     const q=quiz.questions[quiz.index];
-    panel.innerHTML=`<div class="quiz-progress-line"><span>ВОПРОС ${quiz.index+1} / 10</span><b>${quiz.score} правильных</b></div><div class="quiz-progress"><i style="width:${(quiz.index/10)*100}%"></i></div><div class="quiz-question"><span class="question-tag">${q.type==='symbol'?'SYMBOL':q.type==='number'?'ATOMIC NUMBER':q.type==='name'?'ELEMENT NAME':'FAMILY'}</span><h3>${escapeHTML(q.prompt)}</h3><div class="quiz-options">${q.options.map((option,i)=>`<button class="quiz-option" data-quiz-option="${i}" ${quiz.answered?'disabled':''}> <span>${String.fromCharCode(65+i)}</span>${escapeHTML(option)}${quiz.answered && option===q.correct?'<b class="answer-check">✓</b>':''}${quiz.answered && quiz.selected===option && option!==q.correct?'<b class="answer-cross">×</b>':''}</button>`).join('')}</div></div>${quiz.answered?`<div class="quiz-feedback ${quiz.selected===q.correct?'correct':'incorrect'}"><strong>${quiz.selected===q.correct?'Верно':'Неверно'}</strong><p>${escapeHTML(q.element.ru)} — ${escapeHTML(q.element.symbol)}, атомный номер ${q.element.z}. ${escapeHTML(DATA.facts[q.element.z]||'Справочная запись доступна в карточке элемента.')}</p><button class="primary-button" id="quiz-next">${quiz.index===9?'Показать результат':'Следующий вопрос'} <span>→</span></button></div>`:''}`;
+    panel.innerHTML=`<div class="quiz-progress-line"><span>ВОПРОС ${quiz.index+1} / 10</span><b>${quiz.score} правильных</b></div><div class="quiz-progress"><i style="width:${(quiz.index/10)*100}%"></i></div><div class="quiz-question"><span class="question-tag">${q.type==='symbol'?'SYMBOL':q.type==='number'?'ATOMIC NUMBER':q.type==='name'?'ELEMENT NAME':'FAMILY'}</span><h3>${escapeHTML(q.prompt)}</h3><div class="quiz-options">${q.options.map((option,i)=>`<button class="quiz-option" data-quiz-option="${i}" ${quiz.answered?'disabled':''}> <span>${String.fromCharCode(65+i)}</span>${escapeHTML(option)}${quiz.answered && option===q.correct?`<b class="answer-check">${iconHTML('check','inline-icon')}</b>`:''}${quiz.answered && quiz.selected===option && option!==q.correct?`<b class="answer-cross">${iconHTML('x','inline-icon')}</b>`:''}</button>`).join('')}</div></div>${quiz.answered?`<div class="quiz-feedback ${quiz.selected===q.correct?'correct':'incorrect'}"><strong>${quiz.selected===q.correct?'Верно':'Неверно'}</strong><p>${escapeHTML(q.element.ru)} — ${escapeHTML(q.element.symbol)}, атомный номер ${q.element.z}. ${escapeHTML(DATA.facts[q.element.z]||'Справочная запись доступна в карточке элемента.')}</p><button class="primary-button" id="quiz-next">${quiz.index===9?'Показать результат':'Следующий вопрос'} <span>→</span></button></div>`:''}`;
   }
   function answerQuiz(index) {
     const quiz=state.quiz;
@@ -532,17 +512,6 @@
     if(quiz.index===9)quiz.finished=true;else{quiz.index++;quiz.answered=false;quiz.selected=null;}
     renderQuiz();
   }
-  function copySummary(z) {
-    const e=byZ.get(z), p=properties[z]||{}, atom=atomicModel(e);
-    const text=`${e.ru} (${e.en})\nСимвол: ${e.symbol}\nАтомный номер: ${e.z}\nАтомная масса: ${displayMass(e)} u\nПериод: ${e.period}; группа: ${e.group||'нет данных'}\nСемейство: ${e.category}; блок: ${e.blockName}\nПротоны: ${atom.protons}; нейтроны (модель): ${atom.neutrons}; электроны: ${atom.electrons}\nЭлектронная конфигурация: ${shortConfig(e)}\nСтепени окисления: ${DATA.oxidation[z]||'нет данных'}`;
-    if(navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(()=>toast('Сводка скопирована')).catch(()=>fallbackCopy(text));
-    else fallbackCopy(text);
-  }
-  function fallbackCopy(text) {
-    const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();
-    try{document.execCommand('copy');toast('Сводка скопирована');}catch{toast('Не удалось скопировать текст');}
-    area.remove();
-  }
   function syncSearch(value) {
     state.query=value;
     $('#table-search').value=value;
@@ -554,7 +523,6 @@
     $('.brand').addEventListener('click',event=>{event.preventDefault();setView('table');});
     $('#favorites-shortcut').addEventListener('click',()=>{state.favoritesOnly=true;setView('table');renderTable();});
     $('#study-shortcut').addEventListener('click',()=>setView('practice'));
-    $('#export-csv').addEventListener('click',exportCSV);
     $('#table-search').addEventListener('input',event=>{state.query=event.target.value;$('#global-search').value=state.query;renderTableSoon();});
     $('#global-search').addEventListener('input',event=>syncSearch(event.target.value));
     $('#category-filter').addEventListener('change',event=>{state.category=event.target.value;renderTable();});
@@ -572,7 +540,6 @@
       const compare=event.target.closest('[data-add-compare]');if(compare){addCompare(Number(compare.dataset.addCompare));return;}
       const remove=event.target.closest('[data-remove-compare]');if(remove){removeCompare(Number(remove.dataset.removeCompare));return;}
       const pick=event.target.closest('[data-compare-pick]');if(pick){addCompare(Number(pick.dataset.comparePick));$('#compare-search').value='';$('#compare-suggestions').hidden=true;return;}
-      const copy=event.target.closest('[data-copy-element]');if(copy){copySummary(Number(copy.dataset.copyElement));return;}
       const option=event.target.closest('[data-quiz-option]');if(option){answerQuiz(Number(option.dataset.quizOption));return;}
     });
     $('#close-card').addEventListener('click',closeElement);
@@ -615,7 +582,7 @@
     document.documentElement.dataset.theme=savedTheme;
     renderLegend();renderTable();renderStarters();renderCompare();renderCompoundLab();renderQuiz();bindEvents();updateCounts();
     const route=location.hash.replace('#','');
-    if(['overview','table','compare','lab','practice','guide'].includes(route))setView(route);
+    if(['overview','table','compare','lab','tools','practice','guide'].includes(route))setView(route);
     else setView('table');
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./service-worker.js').catch(() => {});
   }

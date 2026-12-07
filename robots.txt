@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# После выбора постоянного домена добавь строку Sitemap: https://YOUR-DOMAIN/sitemap.xml

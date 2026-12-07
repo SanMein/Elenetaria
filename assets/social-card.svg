@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Elenetaria — интерактивная химическая энциклопедия</title>
+  <desc id="desc">Тёмная графитовая обложка с фиолетово-голубой атомной орбиталью и названием Elenetaria.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11101a"/><stop offset=".58" stop-color="#19172a"/><stop offset="1" stop-color="#101b25"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a89aff"/><stop offset="1" stop-color="#8fd1df"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#a18cf4" stop-opacity=".32"/><stop offset="1" stop-color="#a18cf4" stop-opacity="0"/></radialGradient>
+    <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".45" fill="#fff" opacity=".1"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="900" cy="305" r="330" fill="url(#glow)"/>
+  <g transform="translate(900 305)" fill="none" stroke="url(#accent)">
+    <ellipse rx="255" ry="94" stroke-width="2.2" transform="rotate(-28)" opacity=".8"/>
+    <ellipse rx="255" ry="94" stroke-width="2.2" transform="rotate(32)" opacity=".58"/>
+    <ellipse rx="255" ry="94" stroke-width="2.2" transform="rotate(90)" opacity=".42"/>
+    <circle r="47" fill="#19172a" stroke-width="2.5"/>
+    <circle r="18" fill="url(#accent)" stroke="none"/>
+    <circle cx="245" cy="-20" r="9" fill="#a89aff" stroke="none"/>
+    <circle cx="-112" cy="-220" r="7" fill="#91cdd8" stroke="none"/>
+    <circle cx="-84" cy="225" r="6" fill="#a89aff" stroke="none"/>
+  </g>
+  <g fill="#f3f0ff" font-family="Manrope,Segoe UI,sans-serif">
+    <text x="86" y="100" font-size="20" letter-spacing="7" fill="#a99cf2">PERIODIC ARCHIVE / 01—118</text>
+    <text x="80" y="335" font-size="82" font-weight="800" letter-spacing="-5">ELENETARIA</text>
+    <text x="86" y="390" font-size="25" fill="#c8c3d8">Интерактивная химическая энциклопедия</text>
+    <text x="86" y="500" font-size="16" letter-spacing="3" fill="#8f8ba5">ELEMENTS · ATOMS · CHEMISTRY TOOLS</text>
+  </g>
+  <rect width="1200" height="630" fill="url(#grain)" opacity=".3"/>
+  <path d="M0 0h14v630H0z" fill="url(#accent)" opacity=".9"/>
+</svg>
