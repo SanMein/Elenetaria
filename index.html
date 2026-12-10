@@ -2,11 +2,10 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b10">
+  <meta name="theme-color" content="#121417">
   <meta name="application-name" content="Elenetaria">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="color-scheme" content="dark light">
@@ -31,8 +30,6 @@
   <link rel="manifest" href="manifest.webmanifest">
   <title>Elenetaria — периодическая таблица и справочник по химии</title>
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/polish.css">
-  <link rel="stylesheet" href="assets/css/public.css">
   <link rel="stylesheet" href="assets/css/fluent.css">
   <script defer src="assets/data/elements.js"></script>
   <script defer src="assets/js/icons.js"></script>
@@ -83,7 +80,7 @@
         <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Открыть меню"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/menu.svg" alt=""></button>
         <div class="breadcrumbs"><span>Каталог</span><i>/</i><strong id="breadcrumb-current">Периодическая система</strong></div>
         <div class="top-actions">
-          <label class="global-search"><span class="search-icon"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/search.svg" alt=""></span><input id="global-search" type="search" placeholder="Найти элемент…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+          <label class="global-search"><span class="search-icon"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/search.svg" alt=""></span><input id="global-search" type="search" placeholder="Найти элемент…" autocomplete="off" aria-label="Поиск по таблице элементов"><kbd>Ctrl K</kbd></label>
           <button class="icon-button" id="theme-toggle" title="Переключить тему" aria-label="Переключить тему"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/sun-moon.svg" alt=""></button>
           <button class="avatar-button" id="study-shortcut" title="Открыть практику" aria-label="Открыть практику">E</button>
         </div>
@@ -113,7 +110,7 @@
         <section class="view" id="view-table">
           <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Элементы 1–118</div><h1>Периодическая <em>система.</em></h1><p class="lead">Нажми на ячейку, чтобы открыть карточку: свойства, строение атома и история открытия.</p></div><div class="table-heading-stats"><strong id="visible-count">118 / 118</strong><span>элементов в таблице</span></div></div>
           <div class="toolbar-panel">
-            <div class="toolbar-top"><div class="table-search"><span class="search-icon"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/search.svg" alt=""></span><input id="table-search" type="search" placeholder="Название, символ, атомный номер…" autocomplete="off"><kbd>/</kbd></div><button class="filter-chip" id="favorites-filter" aria-pressed="false"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/heart.svg" alt=""> Избранное</button><button class="filter-chip" id="reset-filters"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/rotate-ccw.svg" alt=""> Сбросить фильтры</button></div>
+            <div class="toolbar-top"><div class="table-search"><span class="search-icon"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/search.svg" alt=""></span><input id="table-search" type="search" placeholder="Название, символ, атомный номер…" autocomplete="off" aria-label="Поиск по названию, символу или атомному номеру"><kbd>/</kbd></div><button class="filter-chip" id="favorites-filter" aria-pressed="false"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/heart.svg" alt=""> Избранное</button><button class="filter-chip" id="reset-filters"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/rotate-ccw.svg" alt=""> Сбросить фильтры</button></div>
             <div class="filter-row">
               <label class="filter-control"><span>Семейство</span><select id="category-filter"><option value="all">Все категории</option><option value="alkali">Щелочные металлы</option><option value="alkaline">Щёлочноземельные металлы</option><option value="transition">Переходные металлы</option><option value="post">Постпереходные металлы</option><option value="metalloid">Полуметаллы</option><option value="nonmetal">Неметаллы</option><option value="halogen">Галогены</option><option value="noble">Благородные газы</option><option value="lanthanide">Лантаноиды</option><option value="actinide">Актиноиды</option></select></label>
               <label class="filter-control"><span>Блок</span><select id="block-filter"><option value="all">Все блоки</option><option value="s">s-блок</option><option value="p">p-блок</option><option value="d">d-блок</option><option value="f">f-блок</option></select></label>
@@ -128,7 +125,7 @@
 
         <section class="view" id="view-compare" hidden>
           <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Сравнение</div><h1>Сравнение <em>элементов.</em></h1><p class="lead">Добавь до трёх элементов и сравни их положение в таблице, строение атома и физические свойства.</p></div></div>
-          <div class="compare-toolbar"><div><strong>Набор сравнения</strong><span id="compare-subtitle">Выбери элементы в таблице или через поиск</span></div><label class="compare-add-search"><span><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/plus.svg" alt="" loading="lazy"></span><input id="compare-search" type="search" placeholder="Добавить элемент…" autocomplete="off"></label></div>
+          <div class="compare-toolbar"><div><strong>Набор сравнения</strong><span id="compare-subtitle">Выбери элементы в таблице или через поиск</span></div><label class="compare-add-search"><span><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/plus.svg" alt="" loading="lazy"></span><input id="compare-search" type="search" placeholder="Добавить элемент…" autocomplete="off" aria-label="Добавить элемент к сравнению"></label></div>
           <div id="compare-suggestions" class="suggestions" hidden></div>
           <div id="compare-content" class="compare-content"></div>
         </section>
@@ -235,7 +232,7 @@
               </section>
 
               <section class="tool-panel" id="tool-isotope" aria-labelledby="tool-isotope-title" hidden>
-                <div class="tool-panel-heading"><span class="tool-number">06</span><div><h2 id="tool-isotope-title">Изотопный калькулятор</h2><p>Выбери элемент и массовое число — получится состав атома или иона.»; field-label «Химический элемент.</p></div></div>
+                <div class="tool-panel-heading"><span class="tool-number">06</span><div><h2 id="tool-isotope-title">Изотопный калькулятор</h2><p>Выбери элемент и массовое число — получится состав атома или иона.</p></div></div>
                 <form id="isotope-form" class="tool-form tool-grid-form">
                   <label class="field-label" for="isotope-element">Химический элемент<select id="isotope-element" class="tool-input"></select></label>
                   <label class="field-label" for="isotope-mass">Массовое число A<input id="isotope-mass" class="tool-input" type="number" min="1" step="1" value="12" required></label>
@@ -299,8 +296,8 @@
           </div>
         </div>
         <div class="detail-lower">
-          <div class="detail-tabs" role="tablist" aria-label="Разделы карточки элемента"><button class="detail-tab active" data-detail-tab="overview" role="tab" aria-selected="true">Обзор</button><button class="detail-tab" data-detail-tab="atom" role="tab" aria-selected="false">Атом</button><button class="detail-tab" data-detail-tab="properties" role="tab" aria-selected="false">Свойства</button><button class="detail-tab" data-detail-tab="chemistry" role="tab" aria-selected="false">Химия</button><button class="detail-tab" data-detail-tab="history" role="tab" aria-selected="false">История</button></div>
-          <div class="detail-content" id="detail-content"></div>
+          <div class="detail-tabs" role="tablist" aria-label="Разделы карточки элемента"><button class="detail-tab active" id="detail-tab-overview" data-detail-tab="overview" role="tab" aria-selected="true" aria-controls="detail-content" tabindex="0">Обзор</button><button class="detail-tab" id="detail-tab-atom" data-detail-tab="atom" role="tab" aria-selected="false" aria-controls="detail-content" tabindex="-1">Атом</button><button class="detail-tab" id="detail-tab-properties" data-detail-tab="properties" role="tab" aria-selected="false" aria-controls="detail-content" tabindex="-1">Свойства</button><button class="detail-tab" id="detail-tab-chemistry" data-detail-tab="chemistry" role="tab" aria-selected="false" aria-controls="detail-content" tabindex="-1">Химия</button><button class="detail-tab" id="detail-tab-history" data-detail-tab="history" role="tab" aria-selected="false" aria-controls="detail-content" tabindex="-1">История</button></div>
+          <div class="detail-content" id="detail-content" role="tabpanel" aria-labelledby="detail-tab-overview" tabindex="0"></div>
         </div>
         <div class="modal-navigation"><button id="previous-element" class="modal-nav-button">← <span>Предыдущий</span></button><span id="modal-position-label">01 / 118</span><button id="next-element" class="modal-nav-button"><span>Следующий</span> →</button></div>
       </div>
