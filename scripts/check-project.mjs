@@ -87,11 +87,11 @@ try {
 const featureHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const mainApp = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
 const toolSource = fs.readFileSync(path.join(ROOT, 'assets/js/tools.js'), 'utf8');
-const publicCss = fs.readFileSync(path.join(ROOT, 'assets/css/public.css'), 'utf8');
+const themeCss = fs.readFileSync(path.join(ROOT, 'assets/css/fluent.css'), 'utf8');
 const protectionPath = path.join(ROOT, 'assets/js/site-protection.js');
 if (!fs.existsSync(protectionPath)) fail('Отсутствует скрипт ограничения выделения/копирования');
 else pass('Скрипт ограничения выделения/копирования присутствует');
-if (!featureHtml.includes('assets/js/site-protection.js') || !publicCss.includes('user-select: none')) fail('Глобальная блокировка выделения текста не подключена');
+if (!featureHtml.includes('assets/js/site-protection.js') || !themeCss.includes('user-select: none')) fail('Глобальная блокировка выделения текста не подключена');
 else pass('Глобальное ограничение обычного выделения текста подключено');
 if (mainApp.includes('data-copy-element') || mainApp.includes('navigator.clipboard') || toolSource.includes('data-copy-equation') || featureHtml.includes('id="export-csv"') || mainApp.includes('function exportCSV')) fail('В интерфейсе остались встроенные действия копирования/экспорта текста');
 else pass('Встроенные кнопки копирования и экспорта текста удалены');
@@ -156,6 +156,67 @@ for (const file of htmlFiles) {
 }
 if (htmlOk) pass(`HTML-проверки пройдены: ${htmlFiles.length} страниц, повторов id и битых локальных ссылок нет`);
 
+// Один визуальный слой: style.css (структура) и fluent.css (тема) на всех страницах.
+const THEME_SHEETS = ['assets/css/style.css', 'assets/css/fluent.css'];
+let layersOk = true;
+for (const file of htmlFiles) {
+  const source = fs.readFileSync(file, 'utf8');
+  const linked = [...source.matchAll(/<link[^>]*\brel=["']stylesheet["'][^>]*\bhref=["']([^"']+)["']/gi)].map(match => match[1]);
+  if (linked.join(' ') !== THEME_SHEETS.join(' ')) {
+    layersOk = false;
+    fail(`${path.relative(ROOT, file)}: ожидались только style.css и fluent.css в этом порядке, найдено: ${linked.join(', ') || 'ничего'}`);
+  }
+  if (/assets\/css\/(?:glass|polish|public)\.css/.test(source)) {
+    layersOk = false;
+    fail(`${path.relative(ROOT, file)}: ссылка на удалённый слой оформления`);
+  }
+}
+for (const removed of ['glass.css', 'polish.css', 'public.css']) {
+  if (fs.existsSync(path.join(ROOT, 'assets/css', removed))) {
+    layersOk = false;
+    fail(`Лишний слой оформления остался в проекте: assets/css/${removed}`);
+  }
+}
+if (!fs.existsSync(path.join(ROOT, 'assets/css/style.css'))) fail('Отсутствует style.css со структурой и раскладкой');
+if (!layersOk) process.exitCode = 1;
+else pass('Оформление: один визуальный слой — style.css и fluent.css на всех страницах');
+
+// APP_SHELL должен совпадать с файлами, которые реально подключают страницы.
+try {
+  const swSource = fs.readFileSync(path.join(ROOT, 'service-worker.js'), 'utf8');
+  const shellMatch = swSource.match(/const APP_SHELL = \[([\s\S]*?)\];/);
+  if (!shellMatch) throw new Error('в service-worker.js не найден список APP_SHELL');
+  const shell = [...shellMatch[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
+  let shellOk = true;
+  for (const entry of shell) {
+    const clean = entry.replace(/^\.\//, '');
+    if (!clean || clean === '.') continue;
+    if (!fs.existsSync(path.join(ROOT, clean))) {
+      shellOk = false;
+      fail(`APP_SHELL: файла нет в проекте — ${entry}`);
+    }
+  }
+  const normalize = value => `./${value.split(/[?#]/)[0].replace(/^\.\//, '')}`;
+  const cached = new Set(shell.map(normalize));
+  for (const file of htmlFiles) {
+    const source = fs.readFileSync(file, 'utf8');
+    for (const match of source.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
+      const value = match[1].trim();
+      if (!value || /^(?:https?:|mailto:|tel:|data:|javascript:|#|\/\/)/i.test(value)) continue;
+      const target = value.split(/[?#]/)[0];
+      if (!/\.(?:css|js|webmanifest)$/i.test(target)) continue;
+      if (!cached.has(normalize(target))) {
+        shellOk = false;
+        fail(`APP_SHELL: нет ${normalize(target)}, файл подключается на ${path.relative(ROOT, file)}`);
+      }
+    }
+  }
+  if (shellOk) pass(`APP_SHELL: ${shell.length} записей, все файлы существуют и покрывают подключаемые CSS/JS`);
+} catch (error) {
+  fail(`Проверка APP_SHELL: ${error.message}`);
+}
+
+
 try {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
   for (const icon of manifest.icons || []) {
@@ -166,7 +227,7 @@ try {
 } catch (error) { fail(`Ошибка manifest.webmanifest: ${error.message}`); }
 
 const mainHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const css = fs.readFileSync(path.join(ROOT, 'assets/css/public.css'), 'utf8');
+const css = fs.readFileSync(path.join(ROOT, 'assets/css/fluent.css'), 'utf8');
 if (!mainHtml.includes('name="description"') || !mainHtml.includes('property="og:title"') || !mainHtml.includes('application/ld+json')) fail('Не найдены базовые SEO/Open Graph/JSON-LD метаданные');
 else pass('SEO: description, Open Graph и JSON-LD присутствуют');
 if (!css.includes('prefers-reduced-motion') || !mainHtml.includes('class="skip-link"')) fail('Не найдены базовые элементы доступности');

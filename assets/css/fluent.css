@@ -71,7 +71,7 @@
 /* 3. База */
 html { scrollbar-color: var(--line-strong) var(--bg); }
 body { background: var(--bg); color: var(--text); line-height: 1.5; }
-body::before, .ambient { display: none !important; }
+body::before, .ambient { display: none; }
 ::selection { background: color-mix(in srgb, var(--accent) 30%, var(--panel)); color: var(--text); }
 :focus-visible { outline: 2px solid var(--focus) !important; outline-offset: 2px !important; }
 .page-heading h1, .overview-heading h1, .document-main h1, .feature-panel h2,
@@ -86,6 +86,13 @@ body::before, .ambient { display: none !important; }
 .particle-counts b, .nucleon-stats b, .result-value > b { font-variant-numeric: tabular-nums; }
 
 /* 4. Боковая панель и верхняя панель */
+.sidebar, .topbar, .toolbar-panel, .metric-card, .feature-panel, .series-wrap, .compare-toolbar,
+.compare-grid, .builder-panel, .builder-result, .builder-explanation, .quiz-panel, .practice-intro,
+.guide-article, .guide-index, .empty-state, .suggestions, .status-card, .element-modal, .toast,
+.starter-card, .table-search, .global-search, .compare-add-search, .history-panel, .oxidation-panel,
+.property-card, .atom-stage, .tool-panel, .tools-index, .tool-result, .mini-tool-form {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
 .sidebar { background: var(--bg); border-right: 1px solid var(--line); }
 :root[data-theme="light"] .sidebar { background: var(--bg); border-color: var(--line); }
 .topbar { background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -148,6 +155,8 @@ body::before, .ambient { display: none !important; }
 .quiz-glyph { color: color-mix(in srgb, var(--text) 12%, transparent); }
 
 /* 7. Периодическая таблица */
+.element-cell { contain: layout paint style; }
+.periodic-board, .series-wrap, .guide-articles, .compare-content { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .element-cell, .starter-card, .compare-column, .record-art, .chemistry-family { --element-accent: var(--accent); --ea: var(--element-accent); --ea-ink: var(--element-accent); }
 :root[data-theme="light"] :is(.element-cell, .starter-card, .compare-column, .record-art, .chemistry-family) {
   --ea: color-mix(in srgb, var(--element-accent) 60%, #181B20);
@@ -270,7 +279,6 @@ body::before, .ambient { display: none !important; }
 .particle-counts > div { background: var(--panel-2); }
 .particle-counts b { color: var(--text); }
 .back-config { color: var(--accent-text); }
-.back-note { color: var(--muted) !important; }
 .atom-shell, .back-visual .atom-shell { stroke: color-mix(in srgb, var(--text) 30%, transparent); }
 .atom-electron, .back-visual .atom-electron { fill: var(--electron); stroke: var(--bg); filter: none; }
 .atom-shell-label, .atom-core-label, .back-visual .atom-shell-label, .back-visual .atom-core-label { fill: var(--muted); }
@@ -374,8 +382,336 @@ body::before, .ambient { display: none !important; }
 .shell-key span, .icon-button, .compare-remove, .document-back, .builder-examples button,
 .quick-examples button, .builder-tag { border-radius: var(--radius-control); }
 
-/* 16. Тени: только flyout и диалог; у панелей kaldırıldı */
+/* 16. Тени: только flyout и диалог, у панелей их нет */
 .feature-panel, .metric-card, .builder-panel, .builder-result, .builder-explanation,
 .quiz-panel, .practice-intro, .guide-article, .guide-index, .compare-toolbar, .series-wrap,
 .toolbar-panel, .property-card, .history-panel, .oxidation-panel, .atom-stage, .status-card,
 .tool-panel { box-shadow: none; }
+/* 17. Типографика: одна шкала на весь интерфейс
+   Перенесено из public.css. Размеры подписей и текста заданы здесь и только здесь. */
+html { scroll-behavior: smooth; }
+body { font-size: 16px; }
+button, input, select, textarea { font-size: inherit; font-family: var(--font-ui); }
+button { line-height: 1.35; }
+small { font-size: 12px; line-height: 1.55; }
+code, kbd, samp, pre { font-family: var(--font-data); }
+.starter-card small, .particle-grid small, .trend-grid small,
+.f-placeholder small, .brand-copy small, .footer-brand small { font-size: 12px; }
+.page-heading h1 { font-size: clamp(36px, 4vw, 54px); }
+.lead { font-size: 16px; line-height: 1.75; max-width: 68ch; }
+.table-heading-stats strong { font-size: 23px; line-height: 1.2; font-weight: 700; }
+.table-heading-stats span { font-size: 12px; }
+.metric-card > span:last-of-type { font-size: 12px; }
+.overview-heading .lead { max-width: 550px; }
+.feature-panel p { font-size: 14px; line-height: 1.7; }
+.feature-panel h3 { font-size: 19px; }
+
+/* Подписи-штрихи: 11px, разрядка, полужирный */
+.eyebrow, .panel-kicker, .metric-kicker, .detail-kicker, .filter-control > span,
+.tools-index-title, .quick-examples > span, .result-overline, .question-tag,
+.record-kicker, .back-kicker, .back-config-label {
+  font-size: 11px; line-height: 1.45; letter-spacing: .075em; font-weight: 750;
+}
+.feature-panel .panel-kicker, .feature-main .panel-kicker, .practice-intro .panel-kicker {
+  font-size: 11px; line-height: 1.45; letter-spacing: .075em; font-weight: 750;
+}
+.back-kicker { letter-spacing: .065em; }
+.detail-kicker, .question-tag, .record-kicker, .back-config-label,
+.article-no, .modal-topline, .builder-tag, .compound-valid { letter-spacing: .055em; }
+.side-label { letter-spacing: .09em; }
+.breadcrumbs { letter-spacing: .08em; }
+/* Мелкие подписи без разрядки: только размер */
+.side-label, .sidebar-foot, .breadcrumbs, .nucleus-legend, .filter-note, .table-hint,
+.legend-item, .group-heading, .guide-index > span, .atom-legend, .builder-tag,
+.builder-element-select > label, .builder-oxidation > label, .builder-examples > span,
+.compound-valid, .compound-balance span, .property-card span, .article-no, .modal-topline {
+  font-size: 11px; line-height: 1.45;
+}
+.table-hint, .filter-note { line-height: 1.7; }
+/* Служебные подписи карточки: мельче, но с той же гарнитурой */
+.record-serial, .record-coordinate, .record-bottom, .record-stats > div > span,
+.record-spine > span:nth-child(3) { font-size: 10px; line-height: 1.45; letter-spacing: .055em; }
+.record-serial, .record-coordinate, .record-bottom { letter-spacing: .055em; }
+.record-spine > span:nth-child(3) { letter-spacing: .12em; }
+.record-spine > i { font-size: 10px; }
+.record-stats > div > span { letter-spacing: .08em; }
+.record-spine { font-size: 11px; line-height: 1.45; }
+.field-label { font-size: 12px; letter-spacing: .035em; font-weight: 750; }
+
+/* Хром интерфейса */
+.brand-copy strong { font-size: 14px; letter-spacing: .04em; }
+.brand-copy small { font-size: 12px; letter-spacing: .035em; }
+.nav-item { min-height: 47px; height: auto; font-size: 14px; line-height: 1.35; }
+.nav-icon { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 20px; }
+.nav-count { font-size: 11px; }
+.status-card strong { font-size: 13px; }
+.status-card small { font-size: 12px; }
+.global-search input, .table-search input, .compare-add-search input { font-size: 14px; }
+.global-search kbd, .table-search kbd, .table-hint kbd { font-size: 11px; }
+.primary-button, .secondary-button, .text-button, .filter-chip { font-size: 14px; }
+.filter-chip { min-height: 38px; }
+.filter-control select { min-height: 38px; font-size: 14px; }
+
+/* Таблица, сравнение, практика, справочник */
+.cell-number, .cell-state { font-size: 10px; }
+.cell-symbol { font-size: 19px; }
+.cell-name { font-size: 9px; line-height: 1.2; }
+.compact-cell .cell-number, .compact-cell .cell-name { font-size: 9px; }
+.f-placeholder b { font-size: 11px; }
+.series-empty { font-size: 10px; }
+.series-heading > span, .series-heading p { font-size: 11px; }
+.compare-toolbar strong { font-size: 14px; }
+.compare-toolbar span { font-size: 12px; }
+.compare-label, .compare-value { font-size: 13px; }
+.practice-intro p { font-size: 14px; }
+.practice-rules span { font-size: 12px; }
+.quiz-option { font-size: 14px; }
+.quiz-question h3 { font-size: 22px; }
+.quiz-feedback p { font-size: 13px; line-height: 1.65; }
+.guide-index a { font-size: 12px; }
+.guide-article p { font-size: 14px; line-height: 1.8; max-width: 68ch; }
+.guide-article .fine-print { font-size: 13px; line-height: 1.7; }
+.guide-article small { font-size: 12px; }
+.guide-article .formula-card span, .guide-article .formula-card small { font-size: 12px; line-height: 1.5; }
+.guide-article .formula-card strong { font-size: 25px; }
+.builder-element-select select { height: 40px; font-size: 13px; }
+.builder-oxidation select { height: 30px; }
+.builder-examples button { font-size: 12px; font-weight: 600; padding: 7px 10px; }
+.builder-result > p, .builder-explanation > p { font-size: 13px; line-height: 1.7; }
+.compound-valid { font-weight: 600; }
+.compound-balance b { font-size: 12px; font-weight: 600; }
+.builder-formula span { font-size: 11px; }
+
+.site-footer { font-size: 12px; line-height: 1.6; }
+
+/* Карточка элемента */
+.record-english { font-size: 14px; }
+.record-mass { font-size: 17px; }
+.record-details h2 { font-size: clamp(32px, 3.5vw, 46px); }
+.particle-counts b { font-size: 23px; font-weight: 750; }
+.particle-counts span { font-size: 11px; font-weight: 700; letter-spacing: .025em; }
+.back-details h3 { font-size: clamp(29px, 3vw, 36px); }
+.back-details p { font-size: 14px; line-height: 1.65; }
+.back-details .back-note { margin-top: 12px; font-size: 12px; line-height: 1.58; }
+.back-config { font-size: 16px; font-weight: 700; }
+.detail-tab { font-size: 12px; }
+.detail-content { font-size: 14px; }
+.detail-content p, .detail-content .fine-print, .detail-footnote { font-size: 13px; line-height: 1.7; }
+.detail-content .fine-print { margin-top: .9rem; opacity: .8; }
+.detail-grid .property-card, .property-grid .property-card { font-size: 12px; }
+.property-label { font-size: 11px; }
+.property-value { font-size: 18px; }
+.atom-info h3 { font-size: 21px; }
+.atom-info h4 { font-size: 13px; }
+.shell-row small, .chemistry-family small { font-size: 12px; }
+.history-panel p { font-size: 13px; line-height: 1.7; }
+.modal-navigation { font-size: 12px; }
+.fine-print, .chemistry-note, .atom-info .fine-print { font-size: 13px; line-height: 1.7; }
+.hydrate-coefficient { display: inline-block; margin-left: .02em; font-size: .78em; vertical-align: baseline; }
+
+/* 18. Иконки Lucide с CDN. Текстовые подписи остаются для скринридеров. */
+.ui-icon, .nav-icon img, .search-icon img, .tool-switch img, .primary-button img,
+.filter-chip img, .cell-favorite-icon, .inline-icon, .result-check, .tool-error-icon {
+  display: inline-block; width: 17px; height: 17px; object-fit: contain; vertical-align: middle;
+  filter: var(--icon-filter, invert(1) brightness(1.7));
+}
+:root[data-theme="light"] { --icon-filter: none; }
+.nav-icon img { width: 18px; height: 18px; }
+.search-icon { width: 17px; height: 17px; display: inline-flex; flex: 0 0 17px; }
+.search-icon img { width: 17px; height: 17px; }
+.icon-button { display: inline-grid; place-items: center; }
+.icon-button .ui-icon, .modal-icon-button .ui-icon { width: 18px; height: 18px; }
+.modal-icon-button { display: inline-grid; place-items: center; }
+.filter-chip { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
+.primary-button img { width: 16px; height: 16px; filter: none; }
+.cell-favorite-icon { position: absolute; top: 5px; right: 5px; width: 12px; height: 12px; }
+.result-check { width: 22px; height: 22px; flex: 0 0 22px; filter: none; }
+.tool-error-icon { width: 20px; height: 20px; flex: 0 0 20px; filter: none; }
+.quiz-glyph img { width: 68px; height: 68px; opacity: .24; filter: var(--icon-filter, invert(1) brightness(1.7)); }
+.compare-add-search > span { width: 19px; height: 19px; display: inline-flex; flex: 0 0 19px; align-items: center; justify-content: center; }
+.compare-add-search > span img { width: 18px; height: 18px; filter: var(--icon-filter, invert(1) brightness(1.7)); }
+
+/* 19. Инструменты: сетка рабочей области и внутренняя раскладка панелей */
+.tools-layout { display: grid; grid-template-columns: minmax(230px, .34fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.tools-index { position: sticky; top: 90px; display: grid; gap: 7px; padding: 13px; border: 1px solid var(--line); background: var(--panel); }
+.tools-index-title { padding: 7px 8px 10px; color: var(--muted); line-height: 1.5; }
+.quick-examples > span, .result-overline { line-height: 1.5; }
+.tool-switch { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px; text-align: left; border: 1px solid transparent; background: transparent; color: var(--soft); cursor: pointer; }
+.tool-switch:hover { background: var(--panel-2); border-color: var(--line); }
+.tool-switch span { display: grid; gap: 2px; }
+.tool-switch b { font-size: 14px; font-weight: 700; }
+.tool-switch small { color: var(--muted); font-size: 12px; }
+.tool-switch img { width: 21px; height: 21px; flex: 0 0 21px; opacity: .9; }
+.tools-content { min-width: 0; }
+.tool-panel { padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); }
+.tool-panel-heading { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 25px; }
+.tool-number { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; font-size: 13px; font-weight: 800; }
+.tool-panel-heading h2 { margin: 0 0 5px; font-size: clamp(21px, 2.4vw, 29px); }
+.tool-panel-heading p { max-width: 65ch; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.tool-form { display: grid; gap: 11px; }
+.field-label { display: grid; gap: 7px; color: var(--muted); }
+.field-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+.tool-input { width: 100%; min-width: 0; min-height: 45px; padding: 10px 13px; border: 1px solid var(--line-strong);
+  border-radius: 10px; background: var(--bg-2); color: var(--text); outline: none; font-size: 14px; font-weight: 600; }
+.formula-input { font-size: 17px; letter-spacing: .02em; }
+.tool-form .primary-button, .mini-tool-form .primary-button { min-height: 45px; padding: 0 18px; }
+.quick-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 5px; }
+.quick-examples > span { margin-right: 3px; color: var(--muted); }
+.quick-examples button { padding: 7px 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--soft); font-size: 13px; font-weight: 700; cursor: pointer; }
+.quick-examples button:hover { border-color: var(--accent); color: var(--text); }
+.tool-result { margin-top: 22px; min-height: 116px; padding: 18px; border: 1px solid var(--line); background: var(--panel-2); }
+.result-placeholder { min-height: 78px; display: grid; justify-items: center; align-content: center; gap: 7px; color: var(--muted); text-align: center; }
+.result-placeholder img { width: 25px; height: 25px; opacity: .6; filter: var(--icon-filter, invert(1) brightness(1.5)); }
+.result-placeholder b { color: var(--soft); font-size: 14px; }
+.result-placeholder span { font-size: 13px; }
+.result-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.result-overline { color: var(--success); }
+.result-top h3 { margin: 5px 0 3px; font-size: 21px; }
+.result-top p { margin: 0; color: var(--muted); font-size: 13px; }
+.result-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; }
+.result-value { min-width: 0; padding: 12px; border: 1px solid var(--line); background: var(--panel); }
+.result-value > span { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+.result-value > b { display: block; overflow-wrap: anywhere; color: var(--text); font-size: 18px; font-weight: 800; }
+.chemical-result-formula { font-size: 23px; }
+.breakdown-wrap { overflow-x: auto; margin-top: 15px; }
+.breakdown-table { width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; }
+.breakdown-table th, .breakdown-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.breakdown-table th { font-size: 11px; font-weight: 800; }
+.tool-error { display: flex; align-items: flex-start; gap: 11px; padding: 12px; }
+.tool-error div { display: grid; gap: 3px; }
+.tool-error b { font-size: 14px; }
+.tool-error span { color: var(--soft); font-size: 12px; line-height: 1.5; }
+.tool-note { margin: 15px 0 0; padding: 11px 13px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.tool-grid-form { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: end; gap: 14px; }
+.tool-grid-form > .primary-button { min-height: 45px; }
+.solution-tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.mini-tool-form { display: grid; gap: 12px; min-width: 0; padding: 17px; border: 1px solid var(--line); background: var(--panel-2); }
+.mini-tool-form h3 { margin: 0 0 3px; font-size: 16px; }
+.inline-result { display: grid; gap: 5px; min-height: 65px; align-content: center; padding: 11px; background: var(--bg-2); color: var(--muted); font-size: 13px; }
+.inline-result b { font-size: 19px; }
+.inline-result small { font-size: 12px; }
+.balanced-equation { display: block; font-size: 17px; line-height: 1.5; }
+.balanced-arrow { padding: 0 5px; color: var(--muted); }
+.tool-result-actions { margin-top: 13px; }
+.tool-result-actions .secondary-button { padding: 9px 12px; font-size: 12px; }
+
+/* 20. Публичные страницы: шапка, текст документа, подвал */
+.skip-link { position: fixed; z-index: 1000; top: 12px; left: 12px; padding: 11px 15px; transform: translateY(-150%); font-weight: 800; }
+.skip-link:focus { transform: translateY(0); }
+.footer-brand { display: grid; gap: 2px; }
+.footer-brand > span { font-weight: 800; letter-spacing: .1em; }
+.footer-brand small { font-size: 12px; color: var(--muted); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 13px; }
+.footer-links a { color: var(--muted); }
+.footer-links a:hover { color: var(--accent-text); }
+.public-document { min-height: 100vh; display: flex; flex-direction: column; }
+.document-header { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 25px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+.document-brand { display: inline-flex; align-items: center; gap: 12px; }
+.document-brand > span:last-child { display: grid; gap: 2px; }
+.document-brand b { font-size: 13px; letter-spacing: .13em; }
+.document-brand small { color: var(--muted); font-size: 12px; }
+.document-back { padding: 10px 14px; border: 1px solid var(--line); font-size: 12px; font-weight: 700; }
+.document-main { width: min(860px, calc(100% - 48px)); margin: 0 auto; padding: 65px 0 90px; flex: 1; }
+.document-main h1 { margin: 14px 0 15px; font-size: clamp(38px, 6vw, 62px); line-height: 1.1; }
+.document-main h1 em { font-style: normal; }
+.document-lead { max-width: 70ch; margin: 0 0 44px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+.document-section { margin: 0 0 30px; padding: 0 0 27px; border-bottom: 1px solid var(--line); }
+.document-section h2 { margin: 0 0 12px; font-size: 21px; letter-spacing: -.035em; }
+.document-section p, .document-section li { color: var(--soft); font-size: 14px; line-height: 1.8; }
+.document-section p { margin: 0 0 12px; }
+.document-section ul { padding-left: 22px; margin: 10px 0 0; }
+.document-section li { padding-left: 4px; margin: 5px 0; }
+.document-section a { text-decoration: underline; text-underline-offset: 3px; }
+.document-footer { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 20px 0 26px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.document-footer nav { display: flex; flex-wrap: wrap; gap: 14px; }
+.error-document .document-main { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 70vh; }
+.error-document .primary-button { margin-top: 12px; min-height: 45px; padding: 0 18px; }
+
+/* 21. Модель атома на обороте карточки */
+.back-visual { position: relative; isolation: isolate; overflow: hidden; }
+.back-visual::before, .back-visual::after {
+  left: 50%; top: 50%; width: min(66%, 270px); height: min(48%, 185px);
+  transform: translate(-50%, -50%) rotate(42deg); z-index: 0; pointer-events: none;
+}
+.back-visual::after { transform: translate(-50%, -50%) rotate(-42deg); }
+.back-orbit-orb { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: grid; place-items: center; margin: 0; }
+.back-orbit-orb .atom-svg { display: block; width: min(84%, 340px); max-width: 340px; max-height: 340px; height: auto; overflow: visible; flex: 0 0 auto; }
+.back-visual .atom-shell { stroke-width: 1.5; stroke-dasharray: 4 5; }
+.back-visual .atom-electron { stroke-width: 1.2; }
+.back-visual .atom-shell-label { font-size: 11px; }
+.back-visual .atom-core-label { font-size: 9px; letter-spacing: 1px; }
+.back-visual .nucleon { stroke-width: .65; }
+.back-visual .nucleus-legend { position: absolute; left: 18px; top: 15px; z-index: 3; display: flex; flex-wrap: wrap; gap: 12px; font-weight: 650; letter-spacing: .025em; }
+.back-visual .nucleus-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.back-visual .nucleus-legend i { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; }
+.back-visual-caption { position: absolute; left: 18px; bottom: 14px; z-index: 3; font-size: 12px; font-weight: 700; letter-spacing: .075em; line-height: 1.35; text-transform: uppercase; }
+.electron-orbit { animation: none; }
+
+/* 22. Адаптивность */
+@media (max-width: 1050px) {
+  .tools-layout { grid-template-columns: 1fr; }
+  .tools-index { position: static; grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .tools-index-title { grid-column: 1/-1; }
+  .tool-switch { min-width: 0; align-items: flex-start; }
+}
+@media (max-width: 720px) {
+  body { font-size: 15px; }
+  .content-wrap { padding: 29px 18px 42px; }
+  .lead { font-size: 15px; }
+  .side-label, .breadcrumbs { font-size: 11px; }
+  .tools-index { grid-template-columns: repeat(2, minmax(0,1fr)); padding: 9px; }
+  .tool-switch { padding: 10px 8px; gap: 8px; }
+  .tool-switch b { font-size: 13px; }
+  .tool-panel { padding: 16px; }
+  .tool-panel-heading { gap: 11px; margin-bottom: 18px; }
+  .tool-panel-heading p { font-size: 13px; }
+  .tool-number { width: 36px; height: 36px; flex-basis: 36px; }
+  .field-row { grid-template-columns: 1fr; }
+  .field-row .primary-button { width: 100%; }
+  .tool-grid-form, .solution-tools-grid { grid-template-columns: 1fr; }
+  .tool-grid-form > .primary-button { width: 100%; }
+  .result-values { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .site-footer { align-items: flex-start; font-size: 12px; }
+  .footer-links { gap: 8px 13px; }
+  .property-grid { grid-template-columns: 1fr 1fr; }
+  .element-cell .cell-name { display: none; }
+}
+@media (max-width: 640px) {
+  .back-visual { min-height: 220px; }
+  .back-orbit-orb .atom-svg { width: min(82%, 230px); max-height: 215px; }
+  .back-visual .nucleus-legend { left: 12px; top: 11px; gap: 9px; font-size: 11px; }
+  .back-visual-caption { left: 12px; bottom: 11px; font-size: 11px; }
+  .back-details { padding: 18px 16px; }
+  .back-details h3 { font-size: 29px; }
+  .back-details p { font-size: 13px; }
+  .back-config { font-size: 15px; }
+  .back-note { font-size: 12px; max-height: none; overflow: visible; height: auto; }
+}
+@media (max-width: 620px) {
+  .document-header, .document-footer { width: calc(100% - 32px); }
+  .document-main { width: calc(100% - 32px); padding: 42px 0 55px; }
+  .document-header { padding: 16px 0; }
+  .document-back { font-size: 11px; padding: 9px 10px; }
+  .document-lead { font-size: 15px; margin-bottom: 32px; }
+  .document-section h2 { font-size: 19px; }
+  .document-section p, .document-section li { font-size: 13px; }
+  .document-footer { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 420px) {
+  .result-values { grid-template-columns: 1fr; }
+  .tool-switch img { width: 18px; height: 18px; flex-basis: 18px; }
+}
+
+/* 23. Уважение к настройке «меньше движения» */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms; animation-iteration-count: 1; transition-duration: .01ms; }
+}
+
+/* 24. Защита от копирования интерфейса: текст нельзя выделить мышью,
+   но в полях ввода выделение и вставка работают как обычно. */
+html, body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, select, [contenteditable="true"], [contenteditable=""] {
+  -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+}

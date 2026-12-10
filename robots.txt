@@ -1,4 +1,11 @@
+# robots.txt для Elenetaria
+# Служебная страница 404 и файлы шаблонов в индексации не нужны.
+
 User-agent: *
 Allow: /
+Disallow: /404.html
+Disallow: /sitemap.xml.template
 
-# После выбора постоянного домена добавь строку Sitemap: https://YOUR-DOMAIN/sitemap.xml
+# После выбора постоянного домена раскомментируй строку ниже,
+# а sitemap.xml.template переименуй в sitemap.xml.
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml
