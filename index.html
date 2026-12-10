@@ -15,24 +15,25 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Elenetaria">
   <meta property="og:title" content="Elenetaria — интерактивная химическая энциклопедия">
-  <meta property="og:description" content="Периодическая система, строение атомов, химические расчёты и учебные инструменты.">
+  <meta property="og:description" content="Таблица 118 элементов, строение атомов, расчёты и задания, чтобы проверить себя.">
   <meta property="og:image" content="assets/social-card.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Elenetaria — химическая энциклопедия">
-  <meta name="twitter:description" content="Периодическая система и интерактивные инструменты для изучения химии.">
+  <meta name="twitter:title" content="Elenetaria — периодическая таблица и химические расчёты">
+  <meta name="twitter:description" content="Таблица элементов, модель атома и расчёты для школьной химии.">
   <meta name="twitter:image" content="assets/social-card.png">
   <meta name="author" content="Elenetaria — учебный проект">
-  <meta name="description" content="Elenetaria — интерактивная периодическая система химических элементов, модель атома, справочник, сравнение и химический конструктор.">
+  <meta name="description" content="Периодическая таблица всех 118 элементов: карточки атомов, сравнение, расчёты и короткие задания. Работает в браузере, без установки.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <title>Elenetaria — периодическая система элементов</title>
+  <title>Elenetaria — периодическая таблица и справочник по химии</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/polish.css">
   <link rel="stylesheet" href="assets/css/public.css">
+  <link rel="stylesheet" href="assets/css/fluent.css">
   <script defer src="assets/data/elements.js"></script>
   <script defer src="assets/js/icons.js"></script>
   <script defer src="assets/js/app.js"></script>
@@ -45,7 +46,7 @@
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Any",
     "inLanguage": "ru",
-    "description": "Интерактивная периодическая система химических элементов, справочник и учебные расчётные инструменты."
+    "description": "Периодическая таблица химических элементов, справочник и учебные расчёты."
   }
   </script>
 </head>
@@ -72,130 +73,130 @@
       <div class="side-label">МОЁ</div>
       <button class="nav-item" id="favorites-shortcut"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/heart.svg" alt="" loading="lazy"></span> Избранные элементы <span class="nav-count" id="favorite-count">0</span></button>
       <div class="sidebar-bottom">
-        <div class="status-card"><span class="status-dot"></span><div><strong>Основные функции офлайн</strong><small>После первого открытия</small></div></div>
-        <div class="sidebar-foot"><span>EDITION 1.3.0</span><span>2026</span></div>
+        <div class="status-card"><span class="status-dot"></span><div><strong>Работает офлайн</strong><small>После первого открытия</small></div></div>
+        <div class="sidebar-foot"><span>версия 1.3.1</span><span>2026</span></div>
       </div>
     </aside>
 
     <main class="main-area" id="main-content">
       <header class="topbar">
         <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Открыть меню"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/menu.svg" alt=""></button>
-        <div class="breadcrumbs"><span>КАТАЛОГ</span><i>/</i><strong id="breadcrumb-current">Периодическая система</strong></div>
+        <div class="breadcrumbs"><span>Каталог</span><i>/</i><strong id="breadcrumb-current">Периодическая система</strong></div>
         <div class="top-actions">
           <label class="global-search"><span class="search-icon"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/search.svg" alt=""></span><input id="global-search" type="search" placeholder="Найти элемент…" autocomplete="off"><kbd>Ctrl K</kbd></label>
           <button class="icon-button" id="theme-toggle" title="Переключить тему" aria-label="Переключить тему"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/sun-moon.svg" alt=""></button>
-          <button class="avatar-button" id="study-shortcut" title="Открыть учебную практику" aria-label="Открыть учебную практику">E</button>
+          <button class="avatar-button" id="study-shortcut" title="Открыть практику" aria-label="Открыть практику">E</button>
         </div>
       </header>
 
       <div class="content-wrap">
         <section class="view" id="view-overview" hidden>
           <div class="page-heading overview-heading">
-            <div><div class="eyebrow"><span class="eyebrow-line"></span> ХИМИЯ БЕЗ СКУКИ</div><h1>Просматривай и изучай<br><em>вещества.</em></h1><p class="lead">Листай таблицу, заглядывай внутрь атомов, сравнивай элементы и проверяй себя — всё в одном месте и даже без интернета.</p></div>
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> С чего начать</div><h1>Просматривай и изучай<br><em>Периодическую таблицу: от водорода до оганесона</em></h1><p class="lead">Открывай карточки элементов, смотри, как устроен атом, сравнивай вещества и проверяй себя в коротких заданиях. После первого запуска работает даже без интернета.</p></div>
             <div class="orbital-emblem" aria-hidden="true"><div class="orbital-ring ring-a"></div><div class="orbital-ring ring-b"></div><div class="orbital-ring ring-c"></div><span>Δα</span><i></i></div>
           </div>
           <div class="overview-stats">
-            <article class="metric-card"><span class="metric-kicker">КАТАЛОГ</span><strong>118</strong><span>известных элементов</span><b class="metric-decoration">01</b></article>
-            <article class="metric-card"><span class="metric-kicker">СТРУКТУРА</span><strong>7</strong><span>периодов таблицы</span><b class="metric-decoration">02</b></article>
-            <article class="metric-card"><span class="metric-kicker">КЛАССИФИКАЦИЯ</span><strong>18</strong><span>групп элементов</span><b class="metric-decoration">03</b></article>
-            <article class="metric-card accent-metric"><span class="metric-kicker">ИНСТРУМЕНТЫ</span><strong>06</strong><span>химических инструментов</span><b class="metric-decoration">04</b></article>
+            <article class="metric-card"><span class="metric-kicker">Каталог</span><strong>118</strong><span>элементов</span><b class="metric-decoration">01</b></article>
+            <article class="metric-card"><span class="metric-kicker">Структура</span><strong>7</strong><span>периодов таблицы</span><b class="metric-decoration">02</b></article>
+            <article class="metric-card"><span class="metric-kicker">Классификация</span><strong>18</strong><span>групп элементов</span><b class="metric-decoration">03</b></article>
+            <article class="metric-card accent-metric"><span class="metric-kicker">Инструменты</span><strong>06</strong><span>химических инструментов</span><b class="metric-decoration">04</b></article>
           </div>
           <div class="overview-grid">
-            <article class="feature-panel feature-main"><div class="panel-kicker">01 / ИНТЕРАКТИВНЫЙ КАТАЛОГ</div><h2>Периодическая<br>система</h2><p>Все 118 элементов в единой таблице. Фильтруй по группам, ищи по символу и открывай подробные карточки.</p><button class="primary-button" data-go="table">Открыть таблицу <span>↗</span></button><div class="feature-symbols"><span>H</span><span>He</span><span>Li</span><span>Be</span><span>B</span></div></article>
-            <article class="feature-panel feature-atom"><div class="panel-kicker">02 / СТРОЕНИЕ ВЕЩЕСТВА</div><div class="mini-atom" aria-hidden="true"><i></i><i></i><i></i><b></b></div><h3>Модель атома</h3><p>Протоны, нейтроны, электронные оболочки и конфигурации.</p><button class="text-button" data-go="table">Выбрать элемент <span>→</span></button></article>
-            <article class="feature-panel feature-quiz"><div class="panel-kicker">03 / ЗАКРЕПЛЕНИЕ</div><div class="quiz-glyph" aria-hidden="true"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/circle-help.svg" alt="" loading="lazy"></div><h3>Проверь знания</h3><p>Небольшие задания по символам, номерам и периодическим закономерностям.</p><button class="text-button" data-go="practice">Перейти к практике <span>→</span></button></article>
+            <article class="feature-panel feature-main"><div class="panel-kicker">01 / Интерактивный каталог</div><h2>Периодическая<br>система</h2><p>Все 118 элементов в единой таблице. Фильтруй по группам, ищи по символу и открывай подробные карточки.</p><button class="primary-button" data-go="table">Открыть таблицу <span>↗</span></button><div class="feature-symbols"><span>H</span><span>He</span><span>Li</span><span>Be</span><span>B</span></div></article>
+            <article class="feature-panel feature-atom"><div class="panel-kicker">02 / Строение вещества</div><div class="mini-atom" aria-hidden="true"><i></i><i></i><i></i><b></b></div><h3>Модель атома</h3><p>Протоны, нейтроны, электронные оболочки и конфигурации.</p><button class="text-button" data-go="table">Выбрать элемент <span>→</span></button></article>
+            <article class="feature-panel feature-quiz"><div class="panel-kicker">03 / Закрепление</div><div class="quiz-glyph" aria-hidden="true"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/circle-help.svg" alt="" loading="lazy"></div><h3>Проверь знания</h3><p>Небольшие задания по символам, номерам и периодическим закономерностям.</p><button class="text-button" data-go="practice">Перейти к практике <span>→</span></button></article>
           </div>
-          <div class="section-heading"><div><div class="eyebrow">ПОДБОРКА</div><h2>Элементы для начала</h2></div><button class="text-button" data-go="table">Вся таблица <span>→</span></button></div>
+          <div class="section-heading"><div><div class="eyebrow">Для начала</div><h2>Элементы для начала</h2></div><button class="text-button" data-go="table">Вся таблица <span>→</span></button></div>
           <div class="starter-grid" id="starter-grid"></div>
         </section>
 
         <section class="view" id="view-table">
-          <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PERIODIC ARCHIVE / 01—118</div><h1>Периодическая <em>система.</em></h1><p class="lead">Нажми на любую ячейку — откроется карточка с историей, свойствами и моделью атома.</p></div><div class="table-heading-stats"><strong id="visible-count">118 / 118</strong><span>элементов в каталоге</span></div></div>
+          <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Элементы 1–118</div><h1>Периодическая <em>система.</em></h1><p class="lead">Нажми на ячейку, чтобы открыть карточку: свойства, строение атома и история открытия.</p></div><div class="table-heading-stats"><strong id="visible-count">118 / 118</strong><span>элементов в таблице</span></div></div>
           <div class="toolbar-panel">
             <div class="toolbar-top"><div class="table-search"><span class="search-icon"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/search.svg" alt=""></span><input id="table-search" type="search" placeholder="Название, символ, атомный номер…" autocomplete="off"><kbd>/</kbd></div><button class="filter-chip" id="favorites-filter" aria-pressed="false"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/heart.svg" alt=""> Избранное</button><button class="filter-chip" id="reset-filters"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/rotate-ccw.svg" alt=""> Сбросить фильтры</button></div>
             <div class="filter-row">
-              <label class="filter-control"><span>СЕМЕЙСТВО</span><select id="category-filter"><option value="all">Все категории</option><option value="alkali">Щелочные металлы</option><option value="alkaline">Щёлочноземельные металлы</option><option value="transition">Переходные металлы</option><option value="post">Постпереходные металлы</option><option value="metalloid">Полуметаллы</option><option value="nonmetal">Неметаллы</option><option value="halogen">Галогены</option><option value="noble">Благородные газы</option><option value="lanthanide">Лантаноиды</option><option value="actinide">Актиноиды</option></select></label>
-              <label class="filter-control"><span>БЛОК</span><select id="block-filter"><option value="all">Все блоки</option><option value="s">s-блок</option><option value="p">p-блок</option><option value="d">d-блок</option><option value="f">f-блок</option></select></label>
-              <label class="filter-control"><span>СОСТОЯНИЕ (20 °C)</span><select id="state-filter"><option value="all">Любое состояние</option><option value="Твёрдое">Твёрдое</option><option value="Жидкость">Жидкость</option><option value="Газ">Газ</option><option value="unknown">Не установлено</option></select></label>
-              <div class="filter-note" id="filter-note">Фильтры работают одновременно</div>
+              <label class="filter-control"><span>Семейство</span><select id="category-filter"><option value="all">Все категории</option><option value="alkali">Щелочные металлы</option><option value="alkaline">Щёлочноземельные металлы</option><option value="transition">Переходные металлы</option><option value="post">Постпереходные металлы</option><option value="metalloid">Полуметаллы</option><option value="nonmetal">Неметаллы</option><option value="halogen">Галогены</option><option value="noble">Благородные газы</option><option value="lanthanide">Лантаноиды</option><option value="actinide">Актиноиды</option></select></label>
+              <label class="filter-control"><span>Блок</span><select id="block-filter"><option value="all">Все блоки</option><option value="s">s-блок</option><option value="p">p-блок</option><option value="d">d-блок</option><option value="f">f-блок</option></select></label>
+              <label class="filter-control"><span>Состояние (20 °C)</span><select id="state-filter"><option value="all">Любое состояние</option><option value="Твёрдое">Твёрдое</option><option value="Жидкость">Жидкость</option><option value="Газ">Газ</option><option value="unknown">Не установлено</option></select></label>
+              <div class="filter-note" id="filter-note">Фильтры применяются вместе</div>
             </div>
           </div>
           <div class="table-scroll-wrap"><div class="periodic-board" id="periodic-board" aria-label="Периодическая таблица химических элементов"></div></div>
-          <div class="series-wrap"><div class="series-heading"><span>f-БЛОК</span><p>Вынесенные ряды лантаноидов и актиноидов</p></div><div class="series-row" id="lanthanide-row"></div><div class="series-row" id="actinide-row"></div></div>
+          <div class="series-wrap"><div class="series-heading"><span>f-блок</span><p>Лантаноиды и актиноиды вынесены отдельно, чтобы таблица не разъезжалась</p></div><div class="series-row" id="lanthanide-row"></div><div class="series-row" id="actinide-row"></div></div>
           <div class="table-footer"><div class="legend" id="legend"></div><span class="table-hint">Нажми на ячейку · <kbd>Enter</kbd> открыть · <kbd>Esc</kbd> закрыть</span></div>
         </section>
 
         <section class="view" id="view-compare" hidden>
-          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ANALYSIS / COMPARISON</div><h1>Сравнение <em>элементов.</em></h1><p class="lead">Добавь до трёх элементов и сравни их положение в таблице, строение атома и физические свойства.</p></div></div>
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Сравнение</div><h1>Сравнение <em>элементов.</em></h1><p class="lead">Добавь до трёх элементов и сравни их положение в таблице, строение атома и физические свойства.</p></div></div>
           <div class="compare-toolbar"><div><strong>Набор сравнения</strong><span id="compare-subtitle">Выбери элементы в таблице или через поиск</span></div><label class="compare-add-search"><span><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/plus.svg" alt="" loading="lazy"></span><input id="compare-search" type="search" placeholder="Добавить элемент…" autocomplete="off"></label></div>
           <div id="compare-suggestions" class="suggestions" hidden></div>
           <div id="compare-content" class="compare-content"></div>
         </section>
 
         <section class="view" id="view-lab" hidden>
-          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> CHEMISTRY LAB / FORMULA BUILDER</div><h1>Конструктор <em>соединений.</em></h1><p class="lead">Составь простую бинарную формулу по выбранным степеням окисления и проверь электронейтральность соединения.</p></div></div>
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Конструктор</div><h1>Конструктор <em>соединений.</em></h1><p class="lead">Выбери два элемента и их степени окисления — получится Формула простого бинарного соединения.</p></div></div>
           <div class="builder-layout">
             <div class="builder-panel">
-              <div class="builder-panel-top"><span class="panel-kicker">01 / COMPOUND INPUT</span><span class="builder-tag">BINARY COMPOUNDS</span></div>
+              <div class="builder-panel-top"><span class="panel-kicker">Исходные данные</span><span class="builder-tag">Два элемента</span></div>
               <div class="builder-select-grid">
-                <div class="builder-element-select"><label for="compound-element-a">ЭЛЕМЕНТ A</label><select id="compound-element-a"></select><div class="builder-oxidation"><label for="compound-oxidation-a">СТЕПЕНЬ ОКИСЛЕНИЯ</label><select id="compound-oxidation-a"></select></div></div>
+                <div class="builder-element-select"><label for="compound-element-a">Элемент A</label><select id="compound-element-a"></select><div class="builder-oxidation"><label for="compound-oxidation-a">Степень окисления</label><select id="compound-oxidation-a"></select></div></div>
                 <div class="builder-plus">+</div>
-                <div class="builder-element-select"><label for="compound-element-b">ЭЛЕМЕНТ B</label><select id="compound-element-b"></select><div class="builder-oxidation"><label for="compound-oxidation-b">СТЕПЕНЬ ОКИСЛЕНИЯ</label><select id="compound-oxidation-b"></select></div></div>
+                <div class="builder-element-select"><label for="compound-element-b">Элемент B</label><select id="compound-element-b"></select><div class="builder-oxidation"><label for="compound-oxidation-b">Степень окисления</label><select id="compound-oxidation-b"></select></div></div>
               </div>
               <button class="primary-button" id="build-compound">Составить формулу <span>↗</span></button>
-              <div class="builder-examples"><span>ПРИМЕРЫ</span><button data-compound-example="11,17,1,-1">Na + Cl</button><button data-compound-example="12,8,2,-2">Mg + O</button><button data-compound-example="26,8,3,-2">Fe + O</button><button data-compound-example="20,17,2,-1">Ca + Cl</button></div>
+              <div class="builder-examples"><span>Примеры</span><button data-compound-example="11,17,1,-1">Na + Cl</button><button data-compound-example="12,8,2,-2">Mg + O</button><button data-compound-example="26,8,3,-2">Fe + O</button><button data-compound-example="20,17,2,-1">Ca + Cl</button></div>
             </div>
-            <div class="builder-result" id="compound-output"><div class="builder-empty-mark">A<sup>+</sup> + B<sup>−</sup></div><span class="panel-kicker">02 / FORMULA RESULT</span><h2>Выбери два элемента — подберу формулу.</h2><p>Нужны степени окисления с разными знаками: например, +1 у натрия и −1 у хлора. Индексы я подберу сам.</p></div>
+            <div class="builder-result" id="compound-output"><div class="builder-empty-mark">A<sup>+</sup> + B<sup>−</sup></div><span class="panel-kicker">Результат</span><h2>Выбери два элемента — подберу формулу.</h2><p>Нужны степени окисления с разными знаками: например, +1 у натрия и −1 у хлора. Индексы я подберу сам.</p></div>
           </div>
-          <div class="builder-explanation"><span class="panel-kicker">КАК РАБОТАЕТ РАСЧЁТ</span><div class="builder-formula"><strong>Σ (n × степень окисления) = 0</strong><span>Суммарный заряд формульной единицы должен быть равен нулю.</span></div><p>Модуль положительной и отрицательной степеней окисления используется для подбора наименьшего целочисленного отношения атомов. Например, для Mg²⁺ и O²⁻ отношение равно 1:1, а для Fe³⁺ и O²⁻ — 2:3. Это учебная модель составления простых бинарных формул: она не предсказывает тип связи, молекулярную геометрию, устойчивость вещества или реальные условия его образования.</p>
+          <div class="builder-explanation"><span class="panel-kicker">Как это считается</span><div class="builder-formula"><strong>Σ (n × Степень окисления) = 0</strong><span>Суммарный заряд формулы равен нулю.</span></div><p>Индексы подбираются так, чтобы положительный и отрицательный заряды уравновесились. Для Mg²⁺ и O²⁻ это 1:1, для Fe³⁺ и O²⁻ — 2:3. Это учебная модель: она не говорит, какая связь возникнет, устойчиво ли вещество и получится ли оно на самом деле.</p>
           </div>
         </section>
 
         <section class="view" id="view-tools" hidden>
           <div class="page-heading">
-            <div><div class="eyebrow"><span class="eyebrow-line"></span> CHEMISTRY WORKBENCH / TOOLS</div><h1>Химические <em>инструменты.</em></h1><p class="lead">Практические расчёты для школьной химии: молярная масса, количество вещества, растворы, pH, изотопы и уравнения реакций.</p></div>
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> Расчёты</div><h1>Химические <em>инструменты.</em></h1><p class="lead">Шесть расчётов для школьной химии: молярная масса, количество вещества, растворы, pH, изотопы и коэффициенты в уравнениях.</p></div>
           </div>
           <div class="tools-layout">
-            <aside class="tools-index" aria-label="Инструменты химика">
-              <div class="tools-index-title">РАСЧЁТНЫЕ МОДУЛИ</div>
-              <button class="tool-switch active" data-tool="molar"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/scale.svg" alt="" loading="lazy"><span><b>Молярная масса</b><small>Расчёт по формуле вещества</small></span></button>
+            <aside class="tools-index" aria-label="Расчётные инструменты">
+              <div class="tools-index-title">Расчёты</div>
+              <button class="tool-switch active" data-tool="molar"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/scale.svg" alt="" loading="lazy"><span><b>Молярная масса</b><small>По формуле вещества</small></span></button>
               <button class="tool-switch" data-tool="amount"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/calculator.svg" alt="" loading="lazy"><span><b>Количество вещества</b><small>Масса, моли и частицы</small></span></button>
               <button class="tool-switch" data-tool="solution"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/flask-conical.svg" alt="" loading="lazy"><span><b>Растворы</b><small>Молярность и разбавление</small></span></button>
-              <button class="tool-switch" data-tool="ph"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/gauge.svg" alt="" loading="lazy"><span><b>Кислотность pH</b><small>Идеальная модель раствора</small></span></button>
-              <button class="tool-switch" data-tool="balance"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/scale.svg" alt="" loading="lazy"><span><b>Балансировка реакций</b><small>Подбор стехиометрических коэффициентов</small></span></button>
+              <button class="tool-switch" data-tool="ph"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/gauge.svg" alt="" loading="lazy"><span><b>Кислотность pH</b><small>Для разбавленных растворов</small></span></button>
+              <button class="tool-switch" data-tool="balance"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/scale.svg" alt="" loading="lazy"><span><b>Балансировка реакций</b><small>Коэффициенты в уравнении</small></span></button>
               <button class="tool-switch" data-tool="isotope"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/orbit.svg" alt="" loading="lazy"><span><b>Изотопный состав</b><small>Протоны, нейтроны, электроны</small></span></button>
             </aside>
             <div class="tools-content">
               <section class="tool-panel active" id="tool-molar" aria-labelledby="tool-molar-title">
-                <div class="tool-panel-heading"><span class="tool-number">01</span><div><h2 id="tool-molar-title">Молярная масса вещества</h2><p>Введи химическую формулу. Поддерживаются скобки и кристаллогидраты.</p></div></div>
+                <div class="tool-panel-heading"><span class="tool-number">01</span><div><h2 id="tool-molar-title">Молярная масса вещества</h2><p>Введи формулу — можно со скобками и кристаллогидратами.</p></div></div>
                 <form id="molar-form" class="tool-form">
-                  <label class="field-label" for="molar-formula">ФОРМУЛА ВЕЩЕСТВА</label>
+                  <label class="field-label" for="molar-formula">Формула ВЕЩЕСТВА</label>
                   <div class="field-row"><input id="molar-formula" class="tool-input formula-input" value="Ca(OH)2" placeholder="Например, Al2(SO4)3" autocomplete="off" required><button class="primary-button" type="submit">Рассчитать <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/arrow-up-right.svg" alt="" loading="lazy"></button></div>
-                  <div class="quick-examples"><span>ПРИМЕРЫ</span><button type="button" data-formula-example="H2O">H₂O</button><button type="button" data-formula-example="NaCl">NaCl</button><button type="button" data-formula-example="Al2(SO4)3">Al₂(SO₄)₃</button><button type="button" data-formula-example="CuSO4·5H2O">CuSO₄·5H₂O</button></div>
+                  <div class="quick-examples"><span>Примеры</span><button type="button" data-formula-example="H2O">H₂O</button><button type="button" data-formula-example="NaCl">NaCl</button><button type="button" data-formula-example="Al2(SO4)3">Al₂(SO₄)₃</button><button type="button" data-formula-example="CuSO4·5H2O">CuSO₄·5H₂O</button></div>
                 </form>
-                <div class="tool-result" id="molar-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/sigma.svg" alt="" loading="lazy"><b>Результат появится здесь</b><span>Формула будет разобрана на элементы и индексы.</span></div></div>
+                <div class="tool-result" id="molar-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/sigma.svg" alt="" loading="lazy"><b>Результат появится здесь</b><span>Формула разберётся на элементы и индексы.</span></div></div>
               </section>
 
               <section class="tool-panel" id="tool-amount" aria-labelledby="tool-amount-title" hidden>
-                <div class="tool-panel-heading"><span class="tool-number">02</span><div><h2 id="tool-amount-title">Количество вещества</h2><p>Пересчёт массы, молей и числа частиц для заданного вещества.</p></div></div>
+                <div class="tool-panel-heading"><span class="tool-number">02</span><div><h2 id="tool-amount-title">Количество вещества</h2><p>Переведи массу в моли и число частиц — или обратно.</p></div></div>
                 <form id="amount-form" class="tool-form tool-grid-form">
-                  <label class="field-label" for="amount-formula">ФОРМУЛА<input id="amount-formula" class="tool-input" value="H2O" required></label>
-                  <label class="field-label" for="amount-value">ИЗВЕСТНОЕ ЗНАЧЕНИЕ<input id="amount-value" class="tool-input" type="number" min="0" step="any" value="18" required></label>
-                  <label class="field-label" for="amount-unit">ЕДИНИЦА ИЗМЕРЕНИЯ<select id="amount-unit" class="tool-input"><option value="g">Масса, г</option><option value="mol">Количество, моль</option><option value="particles">Число частиц</option><option value="gas">Объём идеального газа, л (н.у.)</option></select></label>
+                  <label class="field-label" for="amount-formula">Формула<input id="amount-formula" class="tool-input" value="H2O" required></label>
+                  <label class="field-label" for="amount-value">Известное значение<input id="amount-value" class="tool-input" type="number" min="0" step="any" value="18" required></label>
+                  <label class="field-label" for="amount-unit">Единица измерения<select id="amount-unit" class="tool-input"><option value="g">Масса, г</option><option value="mol">Количество, моль</option><option value="particles">Число частиц</option><option value="gas">Объём идеального газа, л (н.у.)</option></select></label>
                   <button class="primary-button" type="submit">Пересчитать</button>
                 </form>
-                <p class="tool-note">Для объёма газа используется молярный объём 22,414 л/моль при 0 °C и 101,325 кПа. Частицы считаются формульными единицами или молекулами в зависимости от вещества.</p>
-                <div class="tool-result" id="amount-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/calculator.svg" alt="" loading="lazy"><b>Введите исходные данные</b></div></div>
+                <p class="tool-note">Объём газа считается при н.у. (0 °C и 101,325 кПа), молярный объём — 22,414 л/моль. Число частиц — это молекулы или формульные единицы, смотря что за вещество.</p>
+                <div class="tool-result" id="amount-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/calculator.svg" alt="" loading="lazy"><b>Введи исходные данные</b></div></div>
               </section>
 
               <section class="tool-panel" id="tool-solution" aria-labelledby="tool-solution-title" hidden>
-                <div class="tool-panel-heading"><span class="tool-number">03</span><div><h2 id="tool-solution-title">Растворы и концентрация</h2><p>Молярная концентрация и расчёт разбавления по формуле C₁V₁ = C₂V₂.</p></div></div>
+                <div class="tool-panel-heading"><span class="tool-number">03</span><div><h2 id="tool-solution-title">Растворы и концентрация</h2><p>Молярная концентрация и разбавление по формуле C₁V₁ = C₂V₂.</p></div></div>
                 <div class="solution-tools-grid">
                   <form id="concentration-form" class="mini-tool-form">
                     <h3>Молярная концентрация</h3>
-                    <label class="field-label" for="solution-moles">КОЛИЧЕСТВО ВЕЩЕСТВА, моль<input id="solution-moles" class="tool-input" type="number" min="0" step="any" value="0.5" required></label>
-                    <label class="field-label" for="solution-volume">ОБЪЁМ РАСТВОРА<input id="solution-volume" class="tool-input" type="number" min="0" step="any" value="250" required></label>
-                    <label class="field-label" for="solution-volume-unit">ЕДИНИЦА ОБЪЁМА<select id="solution-volume-unit" class="tool-input"><option value="ml">мл</option><option value="l">л</option></select></label>
+                    <label class="field-label" for="solution-moles">Количество вещества, моль<input id="solution-moles" class="tool-input" type="number" min="0" step="any" value="0.5" required></label>
+                    <label class="field-label" for="solution-volume">Объём раствора<input id="solution-volume" class="tool-input" type="number" min="0" step="any" value="250" required></label>
+                    <label class="field-label" for="solution-volume-unit">Единица объёма<select id="solution-volume-unit" class="tool-input"><option value="ml">мл</option><option value="l">л</option></select></label>
                     <button class="primary-button" type="submit">Найти концентрацию</button>
                     <div class="inline-result" id="concentration-result" aria-live="polite">Результат: —</div>
                   </form>
@@ -208,69 +209,69 @@
                     <div class="inline-result" id="dilution-result" aria-live="polite">Результат: —</div>
                   </form>
                 </div>
-                <p class="tool-note">Модель предполагает, что при разбавлении количество растворённого вещества сохраняется, а объёмы складываются без заметного изменения объёма при смешении.</p>
+                <p class="tool-note">Считаем, что при разбавлении количество вещества не меняется, а объёмы просто складываются. В реальности при смешении объём может немного меняться.</p>
               </section>
 
               <section class="tool-panel" id="tool-ph" aria-labelledby="tool-ph-title" hidden>
                 <div class="tool-panel-heading"><span class="tool-number">04</span><div><h2 id="tool-ph-title">Расчёт pH и pOH</h2><p>Оценка кислотности для разбавленных растворов сильных одноосновных кислот и оснований.</p></div></div>
                 <form id="ph-form" class="tool-form tool-grid-form">
-                  <label class="field-label" for="ph-type">ТИП РАСТВОРА<select id="ph-type" class="tool-input"><option value="acid">Сильная одноосновная кислота</option><option value="base">Сильное однокислотное основание</option></select></label>
+                  <label class="field-label" for="ph-type">Тип раствора<select id="ph-type" class="tool-input"><option value="acid">Сильная одноосновная кислота</option><option value="base">Сильное однокислотное основание</option></select></label>
                   <label class="field-label" for="ph-concentration">КОНЦЕНТРАЦИЯ, моль/л<input id="ph-concentration" class="tool-input" type="number" min="0.000000000001" step="any" value="0.01" required></label>
                   <button class="primary-button" type="submit">Рассчитать pH</button>
                 </form>
                 <div class="tool-result" id="ph-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/gauge.svg" alt="" loading="lazy"><b>Результат появится здесь</b></div></div>
-                <p class="tool-note">Используется приближение: полная диссоциация, активность заменяется концентрацией, температура 25 °C (pH + pOH = 14). Для концентрированных растворов, слабых электролитов и многоосновных кислот необходима другая модель.</p>
+                <p class="tool-note">Приближение: полная диссоциация, активность равна концентрации, 25 °C (pH + pOH = 14). Для концентрированных растворов, слабых электролитов и многоосновных кислот эта модель не подходит.</p>
               </section>
 
               <section class="tool-panel" id="tool-balance" aria-labelledby="tool-balance-title" hidden>
-                <div class="tool-panel-heading"><span class="tool-number">05</span><div><h2 id="tool-balance-title">Балансировка химических реакций</h2><p>Введи реагенты и продукты без коэффициентов. Разделитель — стрелка или знак равенства.</p></div></div>
+                <div class="tool-panel-heading"><span class="tool-number">05</span><div><h2 id="tool-balance-title">Балансировка химических реакций</h2><p>Введи реагенты и продукты без коэффициентов, раздели их стрелкой или знаком равенства.</p></div></div>
                 <form id="balance-form" class="tool-form">
-                  <label class="field-label" for="reaction-input">УРАВНЕНИЕ РЕАКЦИИ</label>
+                  <label class="field-label" for="reaction-input">Уравнение реакции</label>
                   <div class="field-row"><input id="reaction-input" class="tool-input formula-input" value="Fe + O2 -> Fe2O3" placeholder="H2 + O2 -> H2O" required><button class="primary-button" type="submit">Уравнять</button></div>
-                  <div class="quick-examples"><span>ПРИМЕРЫ</span><button type="button" data-reaction-example="H2 + O2 -> H2O">H₂ + O₂</button><button type="button" data-reaction-example="Al + O2 -> Al2O3">Al + O₂</button><button type="button" data-reaction-example="C3H8 + O2 -> CO2 + H2O">Горение пропана</button></div>
+                  <div class="quick-examples"><span>Примеры</span><button type="button" data-reaction-example="H2 + O2 -> H2O">H₂ + O₂</button><button type="button" data-reaction-example="Al + O2 -> Al2O3">Al + O₂</button><button type="button" data-reaction-example="C3H8 + O2 -> CO2 + H2O">Горение пропана</button></div>
                 </form>
-                <div class="tool-result" id="balance-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/scale.svg" alt="" loading="lazy"><b>Уравнение будет сбалансировано здесь</b></div></div>
-                <p class="tool-note">Модуль решает систему сохранения атомов. Он подбирает целые коэффициенты, но не определяет, протекает ли реакция в реальных условиях, и не учитывает электронный баланс ОВР отдельно.</p>
+                <div class="tool-result" id="balance-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/scale.svg" alt="" loading="lazy"><b>Здесь появится уравнение с коэффициентами</b></div></div>
+                <p class="tool-note">Модуль подбирает целые коэффициенты так, чтобы число атомов каждого элемента совпало слева и справа. Он не проверяет, идёт ли реакция на самом деле, и не разбирает электронный баланс ОВР.</p>
               </section>
 
               <section class="tool-panel" id="tool-isotope" aria-labelledby="tool-isotope-title" hidden>
-                <div class="tool-panel-heading"><span class="tool-number">06</span><div><h2 id="tool-isotope-title">Изотопный калькулятор</h2><p>Задай элемент и массовое число изотопа, чтобы определить состав нейтрального атома или иона.</p></div></div>
+                <div class="tool-panel-heading"><span class="tool-number">06</span><div><h2 id="tool-isotope-title">Изотопный калькулятор</h2><p>Выбери элемент и массовое число — получится состав атома или иона.»; field-label «Химический элемент.</p></div></div>
                 <form id="isotope-form" class="tool-form tool-grid-form">
-                  <label class="field-label" for="isotope-element">ХИМИЧЕСКИЙ ЭЛЕМЕНТ<select id="isotope-element" class="tool-input"></select></label>
-                  <label class="field-label" for="isotope-mass">МАССОВОЕ ЧИСЛО A<input id="isotope-mass" class="tool-input" type="number" min="1" step="1" value="12" required></label>
-                  <label class="field-label" for="isotope-charge">ЗАРЯД ИОНА<select id="isotope-charge" class="tool-input"><option value="0">0 · нейтральный атом</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="-1">−1</option><option value="-2">−2</option><option value="-3">−3</option></select></label>
+                  <label class="field-label" for="isotope-element">Химический элемент<select id="isotope-element" class="tool-input"></select></label>
+                  <label class="field-label" for="isotope-mass">Массовое число A<input id="isotope-mass" class="tool-input" type="number" min="1" step="1" value="12" required></label>
+                  <label class="field-label" for="isotope-charge">Заряд иона<select id="isotope-charge" class="tool-input"><option value="0">0 · нейтральный атом</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="-1">−1</option><option value="-2">−2</option><option value="-3">−3</option></select></label>
                   <button class="primary-button" type="submit">Рассчитать состав</button>
                 </form>
                 <div class="tool-result" id="isotope-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/orbit.svg" alt="" loading="lazy"><b>Состав изотопа появится здесь</b></div></div>
-                <p class="tool-note">Калькулятор определяет число частиц по заданным Z, A и заряду. Он не оценивает устойчивость изотопа и не утверждает, что любой введённый нуклид существует или доступен в природе.</p>
+                <p class="tool-note">Число частиц считается по Z, A и заряду. Калькулятор не проверяет, устойчив ли изотоп и существует ли он вообще.</p>
               </section>
             </div>
           </div>
         </section>
 
         <section class="view" id="view-practice" hidden>
-          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> TRAINING / KNOWLEDGE CHECK</div><h1>Учебная <em>практика.</em></h1><p class="lead">Проверь знание символов и атомных номеров. Вопросы генерируются из каталога элементов.</p></div></div>
-          <div class="practice-layout"><aside class="practice-intro"><div class="practice-stamp">Δα / LAB</div><span class="panel-kicker">УЧЕБНЫЙ МОДУЛЬ 01</span><h2>Периодическая<br>грамотность.</h2><p>Десять вопросов за раунд. После ответа показывается правильное решение и краткая справка об элементе.</p><div class="practice-rules"><span><b>10</b> вопросов в раунде</span><span><b>4</b> варианта ответа</span><span><b>∞</b> повторных попыток</span></div></aside><div class="quiz-panel" id="quiz-panel"></div></div>
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Практика</div><h1>Учебная <em>практика.</em></h1><p class="lead">Проверь, помнишь ли символы и атомные номера. Вопросы каждый раз собираются заново из всех 118 элементов.</p></div></div>
+          <div class="practice-layout"><aside class="practice-intro"><div class="practice-stamp">Δα</div><span class="panel-kicker">Викторина</span><h2>Проверь себя<br>по таблице.</h2><p>Десять вопросов за раунд. После каждого ответа — правильный вариант и короткая справка об элементе.</p><div class="practice-rules"><span><b>10</b> вопросов в раунде</span><span><b>4</b> варианта ответа</span><span><b>∞</b> повторных попыток</span></div></aside><div class="quiz-panel" id="quiz-panel"></div></div>
         </section>
 
         <section class="view" id="view-guide" hidden>
-          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> REFERENCE / CHEMISTRY BASICS</div><h1>Справочник <em>исследователя.</em></h1><p class="lead">Самое нужное, чтобы читать таблицу и понимать устройство атомов, ионов, химических связей и расчётов.</p></div></div>
-          <div class="guide-layout"><nav class="guide-index"><span>СОДЕРЖАНИЕ</span><a href="#guide-atom">Атом и частицы</a><a href="#guide-table">Периодическая система</a><a href="#guide-shells">Электронные оболочки</a><a href="#guide-trends">Периодические свойства</a><a href="#guide-mass">Изотопы и масса</a><a href="#guide-ions">Ионы и заряд</a><a href="#guide-bonds">Химическая связь</a><a href="#guide-stoich">Стехиометрия</a><a href="#guide-limits">О точности данных</a></nav><div class="guide-articles">
-            <article class="guide-article" id="guide-atom"><span class="article-no">01</span><div><h2>Атом и элементарные частицы</h2><p>Атом состоит из компактного ядра и электронной оболочки. В ядре находятся протоны с положительным зарядом и нейтроны без электрического заряда. Электроны имеют отрицательный заряд и занимают состояния вокруг ядра.</p><div class="particle-grid"><div><b class="particle proton">p⁺</b><strong>Протон</strong><small>Заряд +1 · ядро</small></div><div><b class="particle neutron">n⁰</b><strong>Нейтрон</strong><small>Заряд 0 · ядро</small></div><div><b class="particle electron">e⁻</b><strong>Электрон</strong><small>Заряд −1 · оболочка</small></div></div></div></article>
-            <article class="guide-article" id="guide-table"><span class="article-no">02</span><div><h2>Периодическая система</h2><p>Порядковый номер элемента равен заряду ядра в единицах элементарного заряда и числу протонов. В нейтральном атоме число электронов равно числу протонов.</p><div class="formula-card"><span>АТОМНЫЙ НОМЕР</span><strong>Z = p⁺ = e⁻</strong><small>для нейтрального атома</small></div><p>Горизонтальные строки называются периодами, вертикальные столбцы — группами. Элементы одной группы часто имеют сходное строение внешней электронной оболочки и химические свойства.</p></div></article>
-            <article class="guide-article" id="guide-shells"><span class="article-no">03</span><div><h2>Электронные оболочки</h2><p>Электроны распределяются по энергетическим уровням и подуровням. В упрощённой модели оболочки обозначают K, L, M, N, O, P и Q. На карточке элемента можно посмотреть распределение электронов по уровням и электронную конфигурацию.</p><div class="shell-key"><span>K <b>n = 1</b></span><span>L <b>n = 2</b></span><span>M <b>n = 3</b></span><span>N <b>n = 4</b></span><span>O <b>n = 5</b></span><span>P <b>n = 6</b></span><span>Q <b>n = 7</b></span></div><p class="fine-print">Схема оболочек служит учебной моделью. Она не изображает реальные траектории электронов: электронные состояния описываются квантовой механикой и орбиталями.</p></div></article>
-            <article class="guide-article" id="guide-trends"><span class="article-no">04</span><div><h2>Периодические свойства</h2><p>При движении по периоду слева направо эффективный заряд ядра обычно возрастает. Это влияет на атомные радиусы, энергию ионизации и электроотрицательность. При движении вниз по группе добавляются электронные слои, поэтому радиусы атомов обычно увеличиваются.</p><div class="trend-grid"><div><span>В ПЕРИОДЕ →</span><b>Радиус обычно уменьшается</b><small>Электроотрицательность обычно возрастает</small></div><div><span>В ГРУППЕ ↓</span><b>Радиус обычно увеличивается</b><small>Энергия ионизации обычно снижается</small></div></div></div></article>
-            <article class="guide-article" id="guide-mass"><span class="article-no">05</span><div><h2>Изотопы и массовое число</h2><p>Изотопы одного элемента имеют одинаковое число протонов, но разное число нейтронов. Массовое число A — целое число нуклонов в ядре: сумма протонов и нейтронов.</p><div class="formula-card"><span>МАССОВОЕ ЧИСЛО</span><strong>A = Z + N</strong><small>N = A − Z · число нейтронов</small></div><p>Относительная атомная масса природного элемента часто является средневзвешенным значением масс его изотопов. Поэтому округление атомной массы не всегда соответствует наиболее распространённому изотопу.</p></div></article>
-            <article class="guide-article" id="guide-ions"><span class="article-no">06</span><div><h2>Ионы и электрический заряд</h2><p>Ион образуется, когда атом или группа атомов теряет либо присоединяет электроны. При потере электронов возникает положительный катион, при присоединении — отрицательный анион. Число протонов при обычных химических процессах не меняется.</p><div class="formula-card"><span>ЗАРЯД ИОНА</span><strong>q = Z − Nₑ</strong><small>Z — число протонов · Nₑ — число электронов</small></div><p>Пример: Mg²⁺ содержит 12 протонов и 10 электронов; Cl⁻ — 17 протонов и 18 электронов. В соединении суммарный электрический заряд должен учитывать заряды всех частиц.</p></div></article>
-            <article class="guide-article" id="guide-bonds"><span class="article-no">07</span><div><h2>Основные типы химической связи</h2><p><strong>Ионная связь</strong> описывает электростатическое притяжение противоположно заряженных ионов; типичный учебный пример — NaCl. <strong>Ковалентная связь</strong> связана с общей электронной плотностью между атомами; примеры — H₂ и H₂O. <strong>Металлическая связь</strong> рассматривается как взаимодействие положительных атомных остовов с делокализованными электронами.</p><p>Эти типы — удобные модели. Реальные вещества могут сочетать признаки разных типов связи; классификация не заменяет анализа строения и свойств конкретного вещества.</p></div></article>
-            <article class="guide-article" id="guide-stoich"><span class="article-no">08</span><div><h2>Стехиометрия и химические уравнения</h2><p>Коэффициенты уравнения показывают соотношение количеств веществ. При балансировке сохраняется число атомов каждого элемента, а для ионных уравнений также сохраняется суммарный заряд. Индексы внутри формул изменять нельзя: это изменило бы само вещество.</p><div class="formula-card"><span>КОЛИЧЕСТВО ВЕЩЕСТВА</span><strong>n = m / M</strong><small>n — моль · m — масса · M — молярная масса</small></div><p>Число структурных частиц связано с количеством вещества постоянной Авогадро: N = n · Nₐ. Для раствора молярная концентрация определяется как c = n / V, где объём выражен в литрах при согласованных единицах.</p></div></article>
-            <article class="guide-article" id="guide-limits"><span class="article-no">09</span><div><h2>О точности данных</h2><p>Для ряда сверхтяжёлых элементов физические свойства не измерены напрямую или известны лишь с большой неопределённостью. Отсутствующее значение обозначается как «нет данных» — оно не заменяется вымышленным числом.</p><p>Модель ядра использует массовое число, округлённое из указанной атомной массы. Для радиоактивных элементов это приближение или условный массовый номер, а не утверждение о конкретном изотопе. Изотопный состав конкретного образца может отличаться.</p><p>Для сверки характеристик используй <a href="https://www.nist.gov/pml/periodic-table-elements" target="_blank" rel="noopener">таблицу атомных свойств NIST</a> и <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener">периодическую таблицу IUPAC</a>. Текущая локальная база ещё не содержит полной построчной библиографии.</p></div></article>
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Основы</div><h1>Краткий <em>справочник.</em></h1><p class="lead">Что нужно знать, чтобы читать таблицу: атомы, ионы, связи и базовые расчёты.</p></div></div>
+          <div class="guide-layout"><nav class="guide-index"><span>Содержание</span><a href="#guide-atom">Атом и частицы</a><a href="#guide-table">Периодическая система</a><a href="#guide-shells">Электронные оболочки</a><a href="#guide-trends">Периодические свойства</a><a href="#guide-mass">Изотопы и масса</a><a href="#guide-ions">Ионы и заряд</a><a href="#guide-bonds">Химическая связь</a><a href="#guide-stoich">Стехиометрия</a><a href="#guide-limits">О точности данных</a></nav><div class="guide-articles">
+            <article class="guide-article" id="guide-atom"><span class="article-no">01</span><div><h2>Атом и элементарные частицы</h2><p>В центре атома — ядро из протонов и нейтронов, вокруг него электроны. Протоны заряжены положительно, нейтроны нейтральны, электроны отрицательны. Почти вся масса собрана в ядре.</p><div class="particle-grid"><div><b class="particle proton">p⁺</b><strong>Протон</strong><small>Заряд +1 · ядро</small></div><div><b class="particle neutron">n⁰</b><strong>Нейтрон</strong><small>Заряд 0 · ядро</small></div><div><b class="particle electron">e⁻</b><strong>Электрон</strong><small>Заряд −1 · оболочка</small></div></div></div></article>
+            <article class="guide-article" id="guide-table"><span class="article-no">02</span><div><h2>Периодическая система</h2><p>Порядковый номер — это заряд ядра и число протонов. У нейтрального атома столько же электронов, сколько протонов.</p><div class="formula-card"><span>АТОМНЫЙ НОМЕР</span><strong>Z = p⁺ = e⁻</strong><small>для нейтрального атома</small></div><p>Строки — это периоды, столбцы — группы. У элементов одной группы похожее строение внешнего уровня, поэтому и свойства часто похожи.</p></div></article>
+            <article class="guide-article" id="guide-shells"><span class="article-no">03</span><div><h2>Электронные оболочки</h2><p>Электроны занимают энергетические уровни. В упрощённой модели их обозначают буквами K, L, M, N, O, P, Q. В карточке элемента видно, сколько электронов на каждом уровне, и полная конфигурация.</p><div class="shell-key"><span>K <b>n = 1</b></span><span>L <b>n = 2</b></span><span>M <b>n = 3</b></span><span>N <b>n = 4</b></span><span>O <b>n = 5</b></span><span>P <b>n = 6</b></span><span>Q <b>n = 7</b></span></div><p class="fine-print">Это учебная схема, а не реальные траектории электронов. На самом деле электроны описываются орбиталями и квантовой механикой, а не круговыми орбитами.</p></div></article>
+            <article class="guide-article" id="guide-trends"><span class="article-no">04</span><div><h2>Периодические свойства</h2><p>Вдоль периода слева направо ядро сильнее притягивает электроны, поэтому радиус обычно уменьшается, а электроотрицательность и энергия ионизации растут. Вниз по группе добавляются новые уровни, и радиус, наоборот, увеличивается.</p><div class="trend-grid"><div><span>В ПЕРИОДЕ →</span><b>Радиус обычно уменьшается</b><small>Электроотрицательность обычно возрастает</small></div><div><span>В ГРУППЕ ↓</span><b>Радиус обычно увеличивается</b><small>Энергия ионизации обычно снижается</small></div></div></div></article>
+            <article class="guide-article" id="guide-mass"><span class="article-no">05</span><div><h2>Изотопы и массовое число</h2><p>У изотопов одного элемента одинаковое число протонов, но разное число нейтронов. Массовое число A — это сумма протонов и нейтронов в ядре.</p><div class="formula-card"><span>Массовое число</span><strong>A = Z + N</strong><small>N = A − Z · число нейтронов</small></div><p>Атомная масса в таблице — средневзвешенная по природным изотопам. Поэтому, округлив её, не всегда получишь массовое число самого распространённого изотопа.</p></div></article>
+            <article class="guide-article" id="guide-ions"><span class="article-no">06</span><div><h2>Ионы и электрический заряд</h2><p>Ион получается, когда атом или группа атомов теряет или присоединяет электроны. Потерял электроны — стал положительным катионом, присоединил — отрицательным анионом. Число протонов в обычных химических реакциях не меняется.</p><div class="formula-card"><span>Заряд иона</span><strong>q = Z − Nₑ</strong><small>Z — число протонов · Nₑ — число электронов</small></div><p>Например, у Mg²⁺ 12 протонов и 10 электронов, у Cl⁻ — 17 протонов и 18 электронов. В целом соединение нейтрально: заряды всех ионов складываются в ноль.</p></div></article>
+            <article class="guide-article" id="guide-bonds"><span class="article-no">07</span><div><h2>Основные типы химической связи</h2><p><strong>Ионная связь</strong> — притяжение противоположно заряженных ионов, как в NaCl. <strong>Ковалентная связь</strong> — общие электроны между атомами, как в H₂ и H₂O. <strong>Металлическая связь</strong> — положительные остовы атомов в «облаке» общих электронов.</p><p>Это удобные модели, а не жёсткие категории. В реальных веществах признаки разных типов связи часто смешиваются.</p></div></article>
+            <article class="guide-article" id="guide-stoich"><span class="article-no">08</span><div><h2>Стехиометрия и химические уравнения</h2><p>Коэффициенты показывают, в каком соотношении реагируют вещества. При балансировке число атомов каждого элемента сохраняется, а в ионных уравнениях — ещё и суммарный заряд. Индексы внутри формул менять нельзя: получится другое вещество.</p><div class="formula-card"><span>КОЛИЧЕСТВО ВЕЩЕСТВА</span><strong>n = m / M</strong><small>n — моль · m — масса · M — молярная масса</small></div><p>Число частиц считается через постоянную Авогадро: N = n · Nₐ. Молярная концентрация раствора — c = n / V, объём в литрах.</p></div></article>
+            <article class="guide-article" id="guide-limits"><span class="article-no">09</span><div><h2>О точности данных</h2><p>У части сверхтяжёлых элементов свойства не измерены напрямую или известны очень приблизительно. Если значения нет, так и написано — «нет данных», выдуманных чисел здесь нет.</p><p>Число нейтронов в модели считается по округлённой атомной массе. Для радиоактивных элементов это приближение, а не указание на конкретный изотоп: реальный состав образца может отличаться.</p><p>Точные значения сверяй по <a href="https://www.nist.gov/pml/periodic-table-elements" target="_blank" rel="noopener">таблице NIST</a> и <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener">таблице IUPAC</a>. У нашей локальной базы пока нет построчной библиографии, так что это учебный справочник, а не аттестованный источник.</p></div></article>
           </div></div>
         </section>
       </div>
       <footer class="site-footer">
-        <div class="footer-brand"><span>ELENETARIA <i>Δα</i></span><small>Учебная цифровая энциклопедия химии</small></div>
-        <span>Каталог 118 элементов · Интерактивные учебные инструменты</span>
+        <div class="footer-brand"><span>ELENETARIA <i>Δα</i></span><small>Учебный справочник по химии</small></div>
+        <span>118 элементов · расчёты и практика</span>
         <nav class="footer-links" aria-label="Информация о проекте"><a href="about.html">О проекте</a><a href="sources.html">Источники</a><a href="privacy.html">Конфиденциальность</a><a href="accessibility.html">Доступность</a><a href="terms.html">Условия использования</a><a href="contact.html">Обратная связь</a></nav>
       </footer>
     </main>
@@ -280,20 +281,20 @@
     <div class="overlay-scrim" data-close-card></div>
     <div class="element-modal-position" id="element-modal-position">
       <div class="element-modal" id="element-modal" role="dialog" aria-modal="true" aria-labelledby="detail-name">
-        <div class="modal-topline"><span><i class="live-dot"></i> ELEMENT ARCHIVE / <b id="card-code">01</b></span><div class="modal-top-actions"><button class="modal-icon-button" id="favorite-button" aria-label="Добавить в избранное" aria-pressed="false"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/heart.svg" alt=""></button><button class="modal-icon-button" id="close-card" aria-label="Закрыть карточку"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/x.svg" alt=""></button></div></div>
+        <div class="modal-topline"><span><i class="live-dot"></i> Карточка элемента / <b id="card-code">01</b></span><div class="modal-top-actions"><button class="modal-icon-button" id="favorite-button" aria-label="Добавить в избранное" aria-pressed="false"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/heart.svg" alt=""></button><button class="modal-icon-button" id="close-card" aria-label="Закрыть карточку"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/x.svg" alt=""></button></div></div>
         <div class="flip-card" id="flip-card">
           <div class="flip-inner" id="flip-inner">
             <article class="flip-face flip-front">
               <div class="record-cover">
-                <div class="record-art" id="record-art"><div class="record-orbit orbit-1"></div><div class="record-orbit orbit-2"></div><div class="record-orbit orbit-3"></div><div class="record-disc"><div class="record-hole"><span id="record-symbol">H</span></div></div><span class="record-coordinate" id="record-coordinate">01 / PERIOD 01</span><span class="record-watermark">Δα</span></div>
-                <div class="record-details"><div class="record-kicker" id="record-kicker">NONMETAL · S-BLOCK</div><div class="record-serial" id="record-serial">NO. 001</div><h2 id="detail-name">Водород</h2><div class="record-english" id="detail-english">Hydrogen</div><div class="record-mass" id="detail-mass">1.008 u</div><div class="record-divider"></div><div class="record-stats"><div><span>АТОМНЫЙ НОМЕР</span><b id="record-z">01</b></div><div><span>ПЕРИОД</span><b id="record-period">01</b></div><div><span>ГРУППА</span><b id="record-group">01</b></div></div><div class="record-bottom"><span>PERIODIC COLLECTION</span><span>01 — 118</span></div></div>
-                <aside class="record-spine"><span class="spine-brand">ELENETARIA</span><b id="spine-symbol">H</b><span id="spine-category">НЕМЕТАЛЛ</span><i>Δα / CHEMISTRY</i></aside>
+                <div class="record-art" id="record-art"><div class="record-orbit orbit-1"></div><div class="record-orbit orbit-2"></div><div class="record-orbit orbit-3"></div><div class="record-disc"><div class="record-hole"><span id="record-symbol">H</span></div></div><span class="record-coordinate" id="record-coordinate">01 / период 01</span><span class="record-watermark">Δα</span></div>
+                <div class="record-details"><div class="record-kicker" id="record-kicker">НЕМЕТАЛЛ · S-БЛОК</div><div class="record-serial" id="record-serial">№ 001</div><h2 id="detail-name">Водород</h2><div class="record-english" id="detail-english">Hydrogen</div><div class="record-mass" id="detail-mass">1.008 u</div><div class="record-divider"></div><div class="record-stats"><div><span>АТОМНЫЙ НОМЕР</span><b id="record-z">01</b></div><div><span>Период</span><b id="record-period">01</b></div><div><span>Группа</span><b id="record-group">01</b></div></div><div class="record-bottom"><span>Справочник элементов</span><span>01 — 118</span></div></div>
+                <aside class="record-spine"><span class="spine-brand">ELENETARIA</span><b id="spine-symbol">H</b><span id="spine-category">НЕМЕТАЛЛ</span><i>Δα / химия</i></aside>
               </div>
-              <button class="flip-trigger" id="flip-trigger">ПЕРЕВЕРНУТЬ КАРТОЧКУ <span>↻</span></button>
+              <button class="flip-trigger" id="flip-trigger">Перевернуть карточку <span>↻</span></button>
             </article>
             <article class="flip-face flip-back">
-              <div class="back-cover"><div class="back-visual"><div class="back-orbit-orb" id="back-atom-visual"></div><div class="nucleus-legend" aria-label="Обозначения частиц"><span><i class="proton-dot"></i> p⁺</span><span><i class="neutron-dot"></i> n⁰</span><span><i class="electron-key"></i> e⁻</span></div><span class="back-visual-caption">УЧЕБНАЯ МОДЕЛЬ АТОМА · ОБОЛОЧКИ</span></div><div class="back-details"><span class="back-kicker">ОБОРОТНАЯ СТОРОНА / 01</span><h3>Внутреннее<br>строение.</h3><p id="back-summary">Строение атома и распределение частиц.</p><div class="particle-counts"><div><b id="back-protons">1</b><span>ПРОТОНЫ</span></div><div><b id="back-neutrons">0</b><span>НЕЙТРОНЫ</span></div><div><b id="back-electrons">1</b><span>ЭЛЕКТРОНЫ</span></div></div><div class="back-config-label">ЭЛЕКТРОННАЯ КОНФИГУРАЦИЯ</div><div class="back-config" id="back-config">1s¹</div><p class="back-note">Оболочки и электроны показаны условно, как учебная модель. Число нейтронов приближённо рассчитано по округлённой атомной массе; точный состав задаётся конкретным изотопом.</p></div><aside class="record-spine back-spine"><span class="spine-brand">ATOM DATA</span><b id="back-spine-symbol">H</b><span>STRUCTURE</span><i>Δα / SCIENCE</i></aside></div>
-              <button class="flip-trigger flip-back-trigger" id="flip-back-trigger">ВЕРНУТЬСЯ К ОБЛОЖКЕ <span>↻</span></button>
+              <div class="back-cover"><div class="back-visual"><div class="back-orbit-orb" id="back-atom-visual"></div><div class="nucleus-legend" aria-label="Обозначения частиц"><span><i class="proton-dot"></i> p⁺</span><span><i class="neutron-dot"></i> n⁰</span><span><i class="electron-key"></i> e⁻</span></div><span class="back-visual-caption">Учебная модель атома · оболочки</span></div><div class="back-details"><span class="back-kicker">Оборотная сторона / 01</span><h3>Внутреннее<br>строение.</h3><p id="back-summary">Строение атома и распределение частиц.</p><div class="particle-counts"><div><b id="back-protons">1</b><span>Протоны</span></div><div><b id="back-neutrons">0</b><span>Нейтроны</span></div><div><b id="back-electrons">1</b><span>Электроны</span></div></div><div class="back-config-label">Электронная конфигурация</div><div class="back-config" id="back-config">1s¹</div><p class="back-note">Оболочки и электроны показаны условно. Число нейтронов посчитано по округлённой атомной массе, а точный состав зависит от конкретного изотопа.</p></div><aside class="record-spine back-spine"><span class="spine-brand">Строение атома</span><b id="back-spine-symbol">H</b><span>состав</span><i>Δα / химия</i></aside></div>
+              <button class="flip-trigger flip-back-trigger" id="flip-back-trigger">Вернуться к обложке <span>↻</span></button>
             </article>
           </div>
         </div>

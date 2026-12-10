@@ -1,0 +1,381 @@
+/* 1. Токены: тёмная тема */
+:root {
+  color-scheme: dark;
+  --bg: #121417;
+  --bg-2: #23272E;
+  --panel: #1A1D22;
+  --panel-2: #23272E;
+  --panel-3: #2B313A;
+  --line: #313742;
+  --line-strong: #3D4450;
+  --text: #E7EBF0;
+  --soft: #C3CAD4;
+  --muted: #939CA8;
+  --accent: #F08A3C;
+  --accent-2: #F49B54;
+  --accent-fill: #F08A3C;
+  --accent-fill-hover: #F49B54;
+  --accent-fill-pressed: #D97B33;
+  --on-accent: #121417;
+  --accent-text: #F08A3C;
+  --accent-text-hover: #F49B54;
+  --success: #6CCB5F;
+  --warning: #FCE100;
+  --danger: #FF99A4;
+  --neutron: #8FA6BC;
+  --electron: #D5DBE3;
+  --focus: #E7EBF0;
+  --shadow: 0 32px 64px rgba(0,0,0,.24), 0 2px 21px rgba(0,0,0,.18);
+  --shadow-flyout: 0 8px 16px rgba(0,0,0,.14);
+  --radius: 8px;
+  --radius-control: 4px;
+  --glass-blur: none;
+  --glass-shadow: none;
+  --font-ui: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-data: var(--font-ui);
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-ui);
+}
+
+/* 2. Токены: светлая тема */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ECEEEF;
+  --bg-2: #E3E6E9;
+  --panel: #F7F8F9;
+  --panel-2: #E3E6E9;
+  --panel-3: #D9DDE2;
+  --line: #CFD4DA;
+  --line-strong: #B9C0C8;
+  --text: #181B20;
+  --soft: #3A414B;
+  --muted: #565E69;
+  --accent: #C85A17;
+  --accent-2: #A64C11;
+  --accent-fill: #B55113;
+  --accent-fill-hover: #A64C11;
+  --accent-fill-pressed: #8F400D;
+  --on-accent: #FFFFFF;
+  --accent-text: #A64C11;
+  --accent-text-hover: #8F400D;
+  --success: #0F7B0F;
+  --warning: #9D5D00;
+  --danger: #C42B1C;
+  --neutron: #56718A;
+  --electron: #3A424D;
+  --focus: #181B20;
+  --shadow: 0 32px 64px rgba(0,0,0,.18), 0 2px 21px rgba(0,0,0,.14);
+  --shadow-flyout: 0 8px 16px rgba(0,0,0,.10);
+}
+
+/* 3. База */
+html { scrollbar-color: var(--line-strong) var(--bg); }
+body { background: var(--bg); color: var(--text); line-height: 1.5; }
+body::before, .ambient { display: none !important; }
+::selection { background: color-mix(in srgb, var(--accent) 30%, var(--panel)); color: var(--text); }
+:focus-visible { outline: 2px solid var(--focus) !important; outline-offset: 2px !important; }
+.page-heading h1, .overview-heading h1, .document-main h1, .feature-panel h2,
+.practice-intro h2, .quiz-question h3, .tool-panel-heading h2, .record-details h2,
+.back-details h3, .compound-formula, .result-top h3, .empty-state h2,
+.section-heading h2, .guide-article h2, .atom-info h3 {
+  font-family: var(--font-display); font-weight: 600; letter-spacing: normal;
+}
+.page-heading h1 em, .overview-heading h1 em, .document-main h1 em { color: var(--text); }
+.record-hole span { letter-spacing: normal; }
+.compare-value, .property-card b, .record-stats b, .breakdown-table, .cell-number,
+.particle-counts b, .nucleon-stats b, .result-value > b { font-variant-numeric: tabular-nums; }
+
+/* 4. Боковая панель и верхняя панель */
+.sidebar { background: var(--bg); border-right: 1px solid var(--line); }
+:root[data-theme="light"] .sidebar { background: var(--bg); border-color: var(--line); }
+.topbar { background: var(--bg); border-bottom: 1px solid var(--line); }
+:root[data-theme="light"] .topbar { background: var(--bg); }
+.brand-mark { border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--accent); box-shadow: none; border-radius: var(--radius-control); }
+.brand-mark span { color: var(--muted); }
+.brand-copy strong { letter-spacing: .04em; }
+.brand-copy small, .side-label, .sidebar-foot, .nav-count { color: var(--muted); }
+.nav-item { position: relative; color: var(--muted); border-radius: var(--radius-control); }
+.nav-item:hover { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); }
+.nav-item.active { background: var(--panel-2); border-color: transparent; color: var(--text); }
+:root[data-theme="light"] .nav-item.active { color: var(--text); }
+.nav-item.active::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 16px; border-radius: 999px; background: var(--accent); }
+.nav-icon { color: var(--muted); }
+.nav-item.active .nav-icon { color: var(--text); }
+.status-card { background: var(--panel); border-color: var(--line); }
+.status-dot, .live-dot { background: var(--success); box-shadow: none; }
+.breadcrumbs { color: var(--muted); }
+.breadcrumbs i { color: var(--line-strong); }
+.avatar-button { background: var(--panel-2); border: 1px solid var(--line-strong); color: var(--text); }
+.icon-button:hover, .avatar-button:hover { border-color: var(--line-strong); color: var(--text); }
+
+/* 5. Кнопки, чипы, поля */
+.primary-button { background: var(--accent-fill); border: 1px solid transparent; color: var(--on-accent); border-radius: var(--radius-control); font-weight: 600; }
+.primary-button:hover { background: var(--accent-fill-hover); transform: none; filter: none; }
+.primary-button:active { background: var(--accent-fill-pressed); }
+.secondary-button { background: var(--panel); border: 1px solid var(--line-strong); color: var(--text); border-radius: var(--radius-control); }
+.secondary-button:hover { background: var(--panel-2); border-color: var(--line-strong); color: var(--text); transform: none; }
+.text-button { color: var(--accent-text); }
+.text-button:hover { color: var(--accent-text-hover); text-decoration: underline; text-underline-offset: 3px; }
+.filter-chip { background: var(--panel); border: 1px solid var(--line-strong); color: var(--text); border-radius: var(--radius-control); }
+.filter-chip:hover { background: var(--panel-2); border-color: var(--line-strong); color: var(--text); transform: none; }
+.filter-chip[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
+.global-search, .table-search, .compare-add-search { background: var(--panel-2); border: 1px solid var(--line); border-bottom-color: var(--line-strong); border-radius: var(--radius-control); color: var(--muted); }
+.global-search:focus-within, .table-search:focus-within, .compare-add-search:focus-within { border-bottom-color: var(--accent); box-shadow: 0 1px 0 0 var(--accent); }
+.global-search input::placeholder, .table-search input::placeholder, .compare-add-search input::placeholder { color: var(--muted); }
+.global-search kbd, .table-search kbd, .table-hint kbd { background: var(--panel-2); border-color: var(--line-strong); color: var(--muted); border-radius: var(--radius-control); }
+.tool-input:focus, .builder-element-select select:focus, .filter-control select:focus { border-color: var(--line); border-bottom-color: var(--accent); box-shadow: 0 1px 0 0 var(--accent); }
+.filter-control > span, .filter-note { color: var(--muted); }
+.filter-control select { background: var(--bg-2); border-color: var(--line); color: var(--soft); border-radius: var(--radius-control); }
+
+/* 6. Обзор */
+.eyebrow, .panel-kicker, .metric-kicker, .detail-kicker { color: var(--muted); }
+.eyebrow-line { background: var(--line-strong); }
+.table-heading-stats strong { color: var(--text); }
+.orbital-emblem { border-color: var(--line); background: var(--panel); }
+.orbital-emblem > span { color: var(--text); }
+.orbital-emblem > i { background: var(--accent); box-shadow: none; }
+.orbital-ring { border-color: var(--line-strong); }
+.ring-b, .ring-c { border-color: var(--line); }
+.metric-card { background: var(--panel); border-color: var(--line); }
+.metric-kicker, .metric-decoration { color: var(--muted); }
+.accent-metric { background: color-mix(in srgb, var(--accent) 10%, var(--panel)); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.feature-panel, .feature-main, .feature-atom, .feature-quiz { background: var(--panel); border-color: var(--line); }
+.feature-main .panel-kicker, .feature-panel .panel-kicker { color: var(--muted); }
+.feature-symbols span { border-color: var(--line-strong); background: var(--panel-2); color: var(--text); }
+.mini-atom, .mini-atom::before, .mini-atom::after { border-color: var(--line-strong); }
+.mini-atom i { background: var(--muted); }
+.mini-atom b { background: var(--accent); box-shadow: none; }
+.quiz-glyph { color: color-mix(in srgb, var(--text) 12%, transparent); }
+
+/* 7. Периодическая таблица */
+.element-cell, .starter-card, .compare-column, .record-art, .chemistry-family { --element-accent: var(--accent); --ea: var(--element-accent); --ea-ink: var(--element-accent); }
+:root[data-theme="light"] :is(.element-cell, .starter-card, .compare-column, .record-art, .chemistry-family) {
+  --ea: color-mix(in srgb, var(--element-accent) 60%, #181B20);
+  --ea-ink: color-mix(in srgb, var(--element-accent) 45%, #181B20);
+}
+.toolbar-panel { background: var(--panel); border-color: var(--line); }
+.element-cell { background: var(--panel); border: 1px solid color-mix(in srgb, var(--ea) 30%, var(--line)); border-radius: var(--radius-control); }
+.element-cell::before { width: 3px; background: var(--ea); opacity: 1; }
+.element-cell:hover, .element-cell:focus-visible { transform: none; background: color-mix(in srgb, var(--ea) 8%, var(--panel)); border-color: var(--ea); box-shadow: none; }
+.element-cell:active { transform: none; }
+.element-cell.is-selected { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cell-symbol { color: var(--ea); }
+.compact-cell .cell-symbol { font-size: 19px; }
+.cell-number, .cell-state { color: var(--muted); }
+.cell-name { color: var(--soft); }
+.cell-favorite { color: var(--accent); }
+.cell-favorite-icon { filter: invert(64%) sepia(52%) saturate(1600%) hue-rotate(342deg) brightness(97%) contrast(92%); }
+.group-heading { color: var(--muted); }
+.f-placeholder { border: 1px dashed var(--line-strong); background: var(--panel); color: var(--muted); border-radius: var(--radius-control); }
+.f-placeholder small { color: var(--muted); }
+.series-wrap { background: var(--panel); border-color: var(--line); }
+.series-heading > span, .series-empty { color: var(--muted); }
+.legend-item i { --ea: var(--legend-color); background: var(--ea); }
+:root[data-theme="light"] .legend-item i { --ea: color-mix(in srgb, var(--legend-color) 60%, #181B20); }
+.table-hint { color: var(--muted); }
+.table-scroll-wrap { scrollbar-color: var(--line-strong) transparent; }
+.starter-card { background: var(--panel); border-color: var(--line); border-radius: var(--radius-control); }
+.starter-card::before { background: var(--ea); }
+.starter-card:hover { transform: none; border-color: var(--ea); }
+
+/* 8. Сравнение */
+.compare-toolbar { background: var(--panel); border-color: var(--line); }
+.suggestions { background: var(--panel); border-color: var(--line-strong); box-shadow: var(--shadow-flyout); border-radius: var(--radius); }
+.suggestions button:hover { background: var(--panel-2); }
+.suggestions button b { color: var(--accent-text); }
+.compare-grid { background: var(--panel); border-color: var(--line); }
+.compare-label-head, .compare-element-head { background: var(--panel-2); }
+.compare-element-head::before { background: var(--ea); }
+.compare-element-head strong { color: var(--ea); }
+.compare-label { background: var(--panel); }
+.compare-value:nth-child(2n) { background: color-mix(in srgb, var(--text) 3%, transparent); }
+.empty-state { background: var(--panel); border-color: var(--line-strong); }
+.empty-glyph { border-color: var(--line-strong); background: var(--panel-2); color: var(--accent); }
+
+/* 9. Практика */
+.practice-intro { background: var(--panel); border-color: var(--line); }
+.practice-stamp { border-color: var(--line-strong); color: var(--muted); transform: none; }
+.practice-intro p, .practice-rules span { color: var(--muted); }
+.practice-rules { border-top-color: var(--line); }
+.practice-rules b { color: var(--accent-text); }
+.quiz-panel { background: var(--panel); border-color: var(--line); }
+.quiz-number { border-color: var(--line-strong); background: var(--panel-2); color: var(--text); }
+.quiz-progress-line b { color: var(--accent-text); }
+.quiz-progress, .result-meter { background: var(--panel-3); }
+.quiz-progress i, .result-meter i { background: var(--accent); }
+.question-tag { color: var(--muted); }
+.quiz-option { background: var(--panel-2); border-color: var(--line); border-radius: var(--radius-control); }
+.quiz-option:not(:disabled):hover { border-color: var(--line-strong); background: var(--panel-3); }
+.quiz-option > span { color: var(--muted); border-radius: var(--radius-control); }
+.answer-check { color: var(--success); }
+.answer-cross { color: var(--danger); }
+.quiz-feedback.correct { border-color: color-mix(in srgb, var(--success) 45%, var(--line)); background: color-mix(in srgb, var(--success) 7%, var(--panel)); }
+.quiz-feedback.incorrect { border-color: color-mix(in srgb, var(--danger) 45%, var(--line)); background: color-mix(in srgb, var(--danger) 7%, var(--panel)); }
+.result-score { color: var(--text); }
+
+/* 10. Справочник */
+.guide-index { background: var(--panel); border-color: var(--line); }
+.guide-index > span { color: var(--muted); }
+.guide-index a:hover { color: var(--text); background: var(--panel-2); }
+.guide-article { background: var(--panel); border-color: var(--line); }
+.article-no { color: var(--muted); }
+.particle.proton { background: var(--accent-fill); color: var(--on-accent); }
+.particle.neutron { background: var(--neutron); color: #121417; }
+:root[data-theme="light"] .particle.neutron { color: #FFFFFF; }
+.particle.electron { background: var(--electron); color: var(--bg); }
+.formula-card { border-color: var(--line-strong); background: var(--panel-2); }
+.formula-card strong { color: var(--accent); }
+.shell-key span { border-color: var(--line); color: var(--text); }
+.trend-grid span { color: var(--muted); }
+.fine-print { color: var(--muted); }
+
+/* 11. Карточка элемента и модель атома */
+.overlay-scrim { background: rgba(0,0,0,.45); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-theme="light"] .overlay-scrim { background: rgba(24,27,32,.35); }
+.element-overlay { transition: opacity .2s, visibility .2s; }
+.element-modal { background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow); }
+.modal-topline { color: var(--muted); }
+.modal-icon-button { border-color: var(--line); background: var(--panel-2); color: var(--muted); border-radius: var(--radius-control); }
+.modal-icon-button:hover { color: var(--text); border-color: var(--line-strong); background: var(--panel-3); }
+.modal-icon-button.is-favorite, .modal-icon-button.is-favorite:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.flip-inner { transition: transform .5s cubic-bezier(0.1, 0.9, 0.2, 1); }
+.record-cover, .back-cover { background: var(--panel); border-color: var(--line); border-radius: var(--radius-control); box-shadow: none; }
+.record-art { background: var(--panel-2); }
+.record-art::before { border-color: var(--line-strong); box-shadow: none; }
+.record-art::after { border-color: var(--line); }
+.record-orbit, .orbit-2 { border-color: var(--line-strong); }
+.orbit-3 { border-color: var(--line); }
+.record-disc { border-color: var(--line-strong); background: repeating-radial-gradient(circle at center, color-mix(in srgb, var(--text) 7%, transparent) 0 1px, transparent 2px 5px), radial-gradient(circle at 35% 30%, var(--panel-3), var(--bg) 70%); box-shadow: none; }
+.record-disc::before { border-color: var(--line); }
+.record-hole { border-color: var(--line-strong); background: var(--ea); color: #121417; box-shadow: none; }
+:root[data-theme="light"] .record-hole { color: #F7F8F9; }
+.record-coordinate, .record-watermark { color: var(--muted); }
+.record-details { background: var(--panel); }
+.record-kicker, .record-serial, .record-english, .record-bottom, .record-stats span { color: var(--muted); }
+.record-mass { color: var(--ea-ink); }
+.record-divider { background: var(--line); }
+.record-stats b { color: var(--text); }
+.record-spine, .back-spine { background: var(--panel-2); color: var(--text); border-left: 1px solid var(--line); }
+.spine-brand { color: var(--muted); }
+.flip-trigger { border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--text); border-radius: var(--radius-control); }
+.flip-trigger:hover { background: var(--panel-3); }
+.back-visual { background: var(--panel-2); }
+.back-visual::before, .back-visual::after { border-color: var(--line); }
+.back-visual > span, .back-visual-caption { color: var(--muted); }
+.back-atom-orb { border-color: var(--line-strong); box-shadow: none; }
+.nucleus-svg { filter: none; }
+.back-details { background: var(--panel); scrollbar-color: var(--line-strong) transparent; }
+.back-kicker, .back-config-label { color: var(--muted); }
+.back-details p { color: var(--muted); }
+.particle-counts > div { background: var(--panel-2); }
+.particle-counts b { color: var(--text); }
+.back-config { color: var(--accent-text); }
+.back-note { color: var(--muted) !important; }
+.atom-shell, .back-visual .atom-shell { stroke: color-mix(in srgb, var(--text) 30%, transparent); }
+.atom-electron, .back-visual .atom-electron { fill: var(--electron); stroke: var(--bg); filter: none; }
+.atom-shell-label, .atom-core-label, .back-visual .atom-shell-label, .back-visual .atom-core-label { fill: var(--muted); }
+.atom-svg radialGradient stop { stop-color: var(--muted); }
+.proton-dot { fill: var(--accent); }
+.neutron-dot { fill: var(--neutron); }
+.back-visual .nucleon { stroke: color-mix(in srgb, var(--text) 35%, transparent); }
+.nucleus-legend, .back-visual .nucleus-legend { color: var(--muted); }
+.nucleus-legend i.proton-dot, .atom-legend .proton-dot { background: var(--accent); }
+.nucleus-legend i.neutron-dot, .atom-legend .neutron-dot { background: var(--neutron); }
+.electron-key, .back-visual .nucleus-legend i.electron-key { background: var(--electron); box-shadow: none; }
+.detail-tabs { border-bottom-color: var(--line); }
+.detail-tab { color: var(--muted); }
+.detail-tab.active { color: var(--text); }
+.detail-tab.active::after { background: var(--accent); }
+.detail-intro p { color: var(--soft); }
+.detail-chips span { border-color: var(--line); background: var(--panel-2); color: var(--muted); }
+.property-card { background: var(--panel-2); border-color: var(--line); }
+.property-card span { color: var(--muted); }
+.property-card b { color: var(--text); }
+.detail-footnote { color: var(--muted); }
+.atom-stage { background: var(--panel-2); border-color: var(--line); }
+.nucleon-stats b { color: var(--text); }
+.atom-info h4 { color: var(--muted); }
+.shell-row > span { color: var(--text); }
+.shell-track { background: var(--panel-3); }
+.shell-track i { background: var(--accent); }
+.config-code { background: var(--panel-2); border-color: var(--line); color: var(--accent-text); }
+.atom-info .fine-print { color: var(--muted); }
+.chemistry-panel > p { color: var(--soft); }
+.chemistry-family { border-color: color-mix(in srgb, var(--ea) 35%, var(--line)); background: color-mix(in srgb, var(--ea) 8%, var(--panel)); }
+.chemistry-family strong { color: var(--ea-ink); }
+.oxidation-panel { background: var(--panel-2); border-color: var(--line); }
+.oxidation-panel b { color: var(--text); }
+.history-panel { background: var(--panel-2); border-color: var(--line); }
+.history-year { color: var(--accent); }
+.modal-nav-button { color: var(--muted); }
+.modal-nav-button:hover { color: var(--text); }
+.modal-navigation > span { color: var(--muted); }
+
+/* 12. Конструктор соединений */
+.builder-panel, .builder-result, .builder-explanation { background: var(--panel); border-color: var(--line); }
+.builder-tag { border-color: var(--line); color: var(--muted); }
+.builder-plus { color: var(--muted); }
+.builder-examples button { background: var(--panel-2); border-color: var(--line); color: var(--text); }
+.builder-examples button:hover { background: var(--panel-3); border-color: var(--line-strong); color: var(--text); }
+.builder-empty-mark { color: color-mix(in srgb, var(--text) 10%, transparent); }
+.compound-valid { color: var(--success); }
+.compound-valid i { background: var(--success); box-shadow: none; }
+.compound-formula { color: var(--accent); }
+.compound-equation { color: var(--text); }
+.compound-equation span { color: var(--muted); }
+.compound-equation b { color: var(--accent-text); }
+.compound-balance > div { background: var(--panel-2); }
+.compound-balance b { color: var(--text); }
+.builder-result > p strong { color: var(--text); }
+.builder-formula strong { color: var(--accent); }
+
+/* 13. Инструменты */
+.tools-index { background: var(--panel); border-color: var(--line); }
+.tool-switch { position: relative; border-radius: var(--radius-control); }
+.tool-switch.active { background: var(--panel-2); border-color: var(--line-strong); color: var(--text); }
+.tool-switch.active::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 16px; border-radius: 999px; background: var(--accent); }
+.tool-switch:active { transform: none; }
+.tool-number { background: var(--accent-fill); color: var(--on-accent); border-radius: var(--radius-control); }
+.tool-panel { background: var(--panel); border-color: var(--line); }
+.quick-examples button { background: var(--panel-2); border-color: var(--line); color: var(--soft); }
+.quick-examples button:hover { background: var(--panel-3); border-color: var(--line-strong); color: var(--text); }
+.tool-result { background: var(--panel-2); border-color: var(--line); }
+.result-overline { color: var(--success); }
+.result-check { color: var(--success); }
+.result-value { background: var(--panel); border-color: var(--line); }
+.chemical-result-formula { color: var(--accent); }
+.breakdown-table th { color: var(--muted); }
+.breakdown-table td b { color: var(--accent-text); }
+.tool-error { border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); background: color-mix(in srgb, var(--danger) 8%, var(--panel)); color: var(--danger); }
+.result-warning { color: var(--warning); }
+.tool-note { border-left-color: var(--line-strong); }
+.inline-result b { color: var(--accent); }
+.balanced-equation { color: var(--accent-text); }
+
+/* 14. Документы, подвал, уведомления */
+.skip-link { background: var(--panel); color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--radius-control); box-shadow: var(--shadow-flyout); }
+.document-back { border-color: var(--line); color: var(--soft); border-radius: var(--radius-control); }
+.document-back:hover { border-color: var(--line-strong); background: var(--panel-2); color: var(--text); }
+.document-section a { color: var(--accent-text); }
+.footer-links a:hover, .document-footer a:hover { color: var(--accent-text); }
+.toast { background: var(--panel-2); border: 1px solid var(--line-strong); color: var(--text); border-radius: var(--radius-control); box-shadow: var(--shadow-flyout); }
+.site-footer { color: var(--muted); }
+.site-footer > span:first-child { color: var(--muted); }
+.site-footer i { color: var(--accent-text); }
+
+/* 15. Геометрия Fluent: панели 8px, вложенные элементы и контролы 4px */
+.metric-card, .feature-panel, .toolbar-panel, .series-wrap, .compare-toolbar, .compare-grid,
+.practice-intro, .quiz-panel, .guide-index, .guide-article, .builder-panel, .builder-result,
+.builder-explanation, .tools-index, .tool-panel, .status-card, .history-panel, .oxidation-panel,
+.atom-stage, .tool-result, .mini-tool-form, .empty-state, .suggestions { border-radius: var(--radius); }
+.property-card, .result-value, .particle-grid > div, .trend-grid > div, .particle-counts > div,
+.nucleon-stats > div, .compound-balance > div, .formula-card, .config-code, .inline-result,
+.quiz-feedback, .tool-error, .builder-element-select, .chemistry-family, .detail-chips span,
+.shell-key span, .icon-button, .compare-remove, .document-back, .builder-examples button,
+.quick-examples button, .builder-tag { border-radius: var(--radius-control); }
+
+/* 16. Тени: только flyout и диалог; у панелей kaldırıldı */
+.feature-panel, .metric-card, .builder-panel, .builder-result, .builder-explanation,
+.quiz-panel, .practice-intro, .guide-article, .guide-index, .compare-toolbar, .series-wrap,
+.toolbar-panel, .property-card, .history-panel, .oxidation-panel, .atom-stage, .status-card,
+.tool-panel { box-shadow: none; }
