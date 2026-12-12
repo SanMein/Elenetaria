@@ -1,3 +1,5 @@
+This project is licensed under the Apache License 2.0 — see the LICENSE file for details.
+
 # Elenetaria — интерактивная химическая энциклопедия
 
 **Elenetaria** — учебное веб-приложение на HTML, CSS и JavaScript: периодическая система 118 элементов, карточки атомов, химические расчёты и справочные материалы. Проект не требует Node.js, npm, сборщика, базы данных или серверного API.
