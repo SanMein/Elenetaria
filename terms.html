@@ -2,16 +2,24 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function(){try{var s=JSON.parse(localStorage.getItem('elenetaria:theme')||'{}');if(typeof s==='string')s={mode:s};var p=new URLSearchParams(location.search);var fam=['wolfram','uranium','gold','silver','copper'];var f=p.get('theme-family')||s.family;var m=p.get('theme')||s.mode;var d=document.documentElement;d.setAttribute('data-theme-family',fam.indexOf(f)>=0?f:'wolfram');d.setAttribute('data-theme',['light','dark'].indexOf(m)>=0?m:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));}catch(e){document.documentElement.setAttribute('data-theme-family','wolfram');document.documentElement.setAttribute('data-theme','dark');}})();
+  </script>
   <meta name="theme-color" content="#121417">
   <meta name="description" content="Правила использования учебной версии Elenetaria.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/fluent.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
   <title>Условия использования — Elenetaria</title>
 </head>
 <body class="public-document">
   <a class="skip-link" href="#document-content">Перейти к содержимому</a>
-  <header class="document-header"><a class="document-brand" href="index.html"><span class="brand-mark">Δ<span>α</span></span><span><b>ELENETARIA</b><small>Химическая энциклопедия</small></span></a><a class="document-back" href="index.html">Вернуться в приложение</a></header>
+  <header class="document-header"><a class="document-brand" href="index.html"><span class="brand-mark">Δ<span>α</span></span><span><b>ELENETARIA</b><small>Химическая энциклопедия</small></span></a><a class="document-back" href="index.html">Вернуться в приложение</a><div class="theme-controls document-theme">
+  <label class="theme-family-control"><span class="visually-hidden">Семейство оформления</span><select id="theme-family" class="theme-select" aria-label="Семейство оформления">
+    <option value="wolfram">Вольфрам</option><option value="uranium">Уран</option><option value="gold">Золото</option><option value="silver">Серебро</option><option value="copper">Медь</option>
+  </select></label>
+  <button class="icon-button" id="theme-mode" type="button" aria-pressed="false" aria-label="Переключить светлый и тёмный режим" title="Переключить светлый и тёмный режим"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/sun-moon.svg" alt=""></button>
+</div></header>
   <main class="document-main" id="document-content">
     <div class="eyebrow"><span class="eyebrow-line"></span> Условия</div>
     <h1>Условия <em>использования.</em></h1>
@@ -25,6 +33,7 @@
     <section class="document-section"><h2>Изменения условий</h2><p>Условия могут меняться вместе с функциями сайта и подключёнными сервисами. Существенные изменения фиксируются в журнале изменений проекта.</p></section>
   </main>
   <footer class="document-footer"><span>ELENETARIA · Учебный проект</span><nav><a href="about.html">О проекте</a><a href="sources.html">Источники</a><a href="privacy.html">Конфиденциальность</a><a href="accessibility.html">Доступность</a><a href="terms.html">Условия использования</a><a href="contact.html">Обратная связь</a></nav></footer>
-  <script src="assets/js/site-protection.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+<script src="assets/js/site-protection.js" defer></script>
 </body>
 </html>

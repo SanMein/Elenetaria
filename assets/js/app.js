@@ -1,5 +1,3 @@
-/* Elenetaria — interactive periodic archive
-   No build step, framework, backend, or external runtime dependency. */
 (() => {
   'use strict';
 
@@ -13,13 +11,13 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const byZ = new Map(DATA.elements.map(element => [element.z, element]));
   const properties = DATA.properties;
+  const PROFILES = window.PERIODIC_PROFILES || { profiles:{}, fieldSources:{} };
+  const SOURCES = (window.ELENETARIA_SOURCES || {}).sources || {};
+  const profileOf = element => PROFILES.profiles[element.z] || {};
+  const crystalOptions = [...new Set(Object.values(PROFILES.profiles).map(profile => profile.crystal).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru'));
   const iconHTML = (name, className = 'ui-icon') => window.ElenetariaIcon ? window.ElenetariaIcon(name, className) : '';
   const categoryOrder = ['alkali','alkaline','transition','post','metalloid','nonmetal','halogen','noble','lanthanide','actinide'];
-  const categoryColors = {
-    alkali:'#e4a46f', alkaline:'#e8c77d', transition:'#b49af5', post:'#83b8e4',
-    metalloid:'#65c7bb', nonmetal:'#8ab7e9', halogen:'#d49bdd', noble:'#9aa9cf',
-    lanthanide:'#8fc5a3', actinide:'#d68b9e'
-  };
+  const categoryColors = Object.fromEntries(categoryOrder.map(kind => [kind, `var(--cat-${kind})`]));
   const categoryShort = {
     alkali:'Щелочной металл', alkaline:'Щёлочноземельный металл', transition:'Переходный металл',
     post:'Постпереходный металл', metalloid:'Полуметалл', nonmetal:'Неметалл',
@@ -33,7 +31,7 @@
   const superscript = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   const shellNames = ['K','L','M','N','O','P','Q'];
   const state = {
-    view:'table', query:'', category:'all', block:'all', physicalState:'all', favoritesOnly:false,
+    view:'table', query:'', category:'all', block:'all', physicalState:'all', crystal:'all', radioactivity:'all', favoritesOnly:false,
     favorites:new Set(readJSON('elenetaria:favorites', [])), compare:[], activeElement:null,
     detailTab:'overview', flipped:false, quiz:null, quizHistory:[], lastFocus:null, toastTimer:null
   };
@@ -107,13 +105,23 @@
   function elementMatches(element) {
     const q = state.query.trim().toLocaleLowerCase('ru');
     const p = properties[element.z] || {};
-    const matchesQuery = !q || [element.symbol, element.ru, element.en, String(element.z), element.category]
-      .some(value => String(value).toLocaleLowerCase('ru').includes(q));
+    const profile = profileOf(element);
+    const searchable = [element.symbol, element.ru, element.en, String(element.z), element.category,
+      properties[element.z]?.state || '', DATA.oxidation[element.z] || '',
+      profile.crystal || '', profile.discovery || '', profile.etymology || '',
+      profile.uses || '', profile.biologicalRole || '',
+      ...(profile.isotopes || []).map(isotope => isotope.label)];
+    const matchesQuery = !q || searchable.some(value => String(value).toLocaleLowerCase('ru').includes(q));
     const matchesCategory = state.category === 'all' || element.kind === state.category;
     const matchesBlock = state.block === 'all' || element.block === state.block;
     const matchesState = state.physicalState === 'all' || (state.physicalState === 'unknown' ? !p.state : p.state === state.physicalState);
     const matchesFav = !state.favoritesOnly || state.favorites.has(element.z);
-    return matchesQuery && matchesCategory && matchesBlock && matchesState && matchesFav;
+    const matchesCrystal = state.crystal === 'all' || profile.crystal === state.crystal;
+    const radioactive = Boolean(profile.halfLife);
+    const matchesRadioactivity = state.radioactivity === 'all'
+      || (state.radioactivity === 'radioactive' && radioactive)
+      || (state.radioactivity === 'stable' && !radioactive);
+    return matchesQuery && matchesCategory && matchesBlock && matchesState && matchesCrystal && matchesRadioactivity && matchesFav;
   }
   function setView(view) {
     if (!$('#view-' + view)) return;
@@ -189,7 +197,6 @@
     const shells = electronShells(element).filter((count, i) => count || i < element.period);
     const cx = 280, cy = 280;
     const nucleusR = Math.min(44, 18 + Math.sqrt(model.A) * 1.55);
-    // Keep every shell inside the viewBox, including period-7 elements.
     const ringGap = Math.min(28, 145 / Math.max(1, shells.length - 1));
     const firstShellRadius = 72;
     const outer = firstShellRadius + ringGap * Math.max(0, shells.length - 1);
@@ -208,7 +215,6 @@
       markup += `</g>`;
       markup += `<text class="atom-shell-label" x="${cx+radius+7}" y="${cy-4}">${shellNames[index]}</text>`;
     });
-    // Nucleons are laid out in a compact deterministic hexagonal cluster.
     const points = [];
     for (let row=-12; row<=12; row++) {
       for (let col=-12; col<=12; col++) {
@@ -291,9 +297,7 @@
     $('#record-group').textContent = groupLabel(element).padStart(2,'0');
     $('#spine-category').textContent = element.category.toUpperCase();
     $('#record-art').style.setProperty('--element-accent', categoryColors[element.kind]);
-    $('#record-art').style.setProperty('--element-accent-soft', `${categoryColors[element.kind]}33`);
-    // One centered SVG owns the nucleus, electron shells and electrons. This avoids
-    // independent CSS orbit coordinates drifting away from the nucleus.
+    $('#record-art').style.setProperty('--element-accent-soft', `color-mix(in srgb, ${categoryColors[element.kind]} 20%, transparent)`);
     $('#back-atom-visual').innerHTML = drawAtomSVG(element, `card-atom-${element.z}`);
     $('#back-protons').textContent = model.protons;
     $('#back-neutrons').textContent = model.neutrons;
@@ -309,6 +313,48 @@
     const shown = value === null || value === undefined ? 'Нет данных' : (typeof value === 'string' ? escapeHTML(value) : fmt(value));
     return `<div class="property-card"><span>${label}</span><b>${shown}${value === null || value === undefined ? '' : unit}</b></div>`;
   }
+  function sourceChip(field) {
+    const id = PROFILES.fieldSources[field];
+    const source = SOURCES[id];
+    if (!source) return '';
+    return ` <a class="source-chip" href="sources.html#src-${id}" title="${escapeHTML(source.title)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.short)}</a>`;
+  }
+  function profileCard(label, value, unit = '', field = '') {
+    const missing = value === null || value === undefined || value === '';
+    const shown = missing ? '<span class="data-empty">Нет данных</span>'
+      : (typeof value === 'string' ? escapeHTML(value) : fmt(value));
+    return `<div class="property-card"><span>${label}${missing ? '' : sourceChip(field)}</span><b>${shown}${missing || !unit ? '' : unit}</b></div>`;
+  }
+  const dataRow = (label, value, field, unit = '') => {
+    const missing = value === null || value === undefined || value === '';
+    const shown = missing ? '<span class="data-empty">Нет данных</span>'
+      : (typeof value === 'string' ? escapeHTML(value) : `${fmt(value)}${unit}`);
+    return `<div class="data-row"><dt>${label}${missing ? '' : sourceChip(field)}</dt><dd>${shown}</dd></div>`;
+  };
+  function formatConfig(config) {
+    if (!config) return 'Нет данных';
+    return config.replace(/([spdf])(\d+)/g, (match, orbital, digits) =>
+      orbital + digits.replace(/\d/g, digit => superscript[Number(digit)]));
+  }
+  function renderIsotopes(element) {
+    const profile = profileOf(element);
+    const isotopes = profile.isotopes || [];
+    if (!isotopes.length) {
+      return `<div class="data-group"><h4>Изотопы</h4><p class="data-note">В утверждённых таблицах изотопный состав для этого элемента не приведён.</p></div>`;
+    }
+    if (!isotopes.some(isotope => isotope.abundance !== null)) {
+      return `<div class="data-group"><h4>Изотопы${sourceChip('isotopes')}</h4><div class="detail-chips">${isotopes.map(isotope => `<span>${escapeHTML(isotope.label)}</span>`).join('')}</div><p class="data-note">Устойчивых изотопов нет: перечислены массовые числа известных изотопов, периоды полураспада — ниже.</p></div>`;
+    }
+    const abundances = isotopes.map(isotope => isotope.abundance || 0);
+    const max = Math.max(...abundances, 0.0001);
+    const strip = isotopes.map(isotope => {
+      const value = isotope.abundance;
+      const width = value === null || value === undefined ? 0 : Math.max(1, value / max * 100);
+      const label = value === null || value === undefined ? 'следы' : `${fmt(value, 4)} %`;
+      return `<div class="isotope-row"><span>${escapeHTML(isotope.label)}</span><span class="isotope-bar"><i style="width:${width}%"></i></span><small>${label}</small></div>`;
+    }).join('');
+    return `<div class="data-group"><h4>Природные изотопы и распространённость${sourceChip('isotopes')}</h4><div class="isotope-strip">${strip}</div></div>`;
+  }
   function renderDetailTab(element, tab) {
     state.detailTab = tab;
     $$('.detail-tab').forEach(button => {
@@ -319,23 +365,46 @@
       if (active) $('#detail-content').setAttribute('aria-labelledby', button.id);
     });
     const p = properties[element.z] || {};
+    const profile = profileOf(element);
     const model = atomicModel(element);
     const fact = DATA.facts[element.z] || 'Специальное описание для этого элемента пока не внесено в локальную базу. Основные справочные параметры приведены отдельно.';
     let html = '';
     if (tab === 'overview') {
-      html = `<div class="detail-intro"><span class="detail-kicker">ОБЩИЕ СВЕДЕНИЯ</span><p>${escapeHTML(fact)}</p><div class="detail-chips"><span>${escapeHTML(element.category)}</span><span>${element.block}-блок</span><span>${p.state || 'Состояние не установлено'}</span></div></div><div class="detail-grid">${propertyCard('Атомная масса',displayMass(element),' u')}${propertyCard('Электроотрицательность',p.en)}${propertyCard('Температура плавления',p.mp,' K')}${propertyCard('Температура кипения',p.bp,' K')}</div><div class="detail-footnote">Атомная масса приведена в относительных атомных единицах. Для радиоактивных элементов в квадратных скобках указан массовый номер.</div>`;
+      const isotopesShort = (profile.isotopes || []).slice(0, 3).map(isotope => isotope.label).join(', ');
+      html = `<div class="detail-intro"><span class="detail-kicker">ОБЩИЕ СВЕДЕНИЯ</span><p>${escapeHTML(fact)}</p><div class="detail-chips"><span>${escapeHTML(element.category)}</span><span>${element.block}-блок</span><span>${escapeHTML(p.state || 'Состояние не установлено')}</span><span>${escapeHTML(profile.crystal || 'Решётка: нет данных')}</span></div></div>
+      <div class="detail-grid">${profileCard('Атомная масса',displayMass(element),' u','mass')}${profileCard('Электроотрицательность',p.en,'','electronegativity')}${profileCard('Температура плавления',p.mp,' K','melting')}${profileCard('Температура кипения',p.bp,' K','boiling')}</div>
+      <div class="detail-footnote">Атомная масса приведена в относительных атомных единицах. Для элементов без устойчивых изотопов в квадратных скобках указано массовое число наиболее долгоживущего изотопа. ${isotopesShort ? `Природные изотопы: ${escapeHTML(isotopesShort)}.` : ''}</div>`;
     } else if (tab === 'atom') {
       const shells = electronShells(element);
       const shellHTML = shells.map((value,index) => value ? `<div class="shell-row"><span>${shellNames[index]} <small>n=${index+1}</small></span><div class="shell-track"><i style="width:${Math.min(100,value/Math.max(2,Math.max(...shells))*100)}%"></i></div><b>${value}</b></div>` : '').join('');
-      html = `<div class="atom-detail-layout"><div class="atom-stage">${drawAtomSVG(element,`detail-${element.z}`)}<div class="atom-legend"><span><i class="proton-dot"></i> Протон</span><span><i class="neutron-dot"></i> Нейтрон</span><span><i class="electron-key"></i> Электрон</span></div></div><div class="atom-info"><span class="detail-kicker">NUCLEAR STRUCTURE / MODEL</span><h3>Строение атома</h3><div class="nucleon-stats"><div><b>${model.protons}</b><span>Протоны</span></div><div><b>${model.neutrons}</b><span>Нейтроны</span></div><div><b>${model.electrons}</b><span>Электроны</span></div></div><h4>Электронные оболочки</h4>${shellHTML}<h4>Конфигурация</h4><code class="config-code">${escapeHTML(shortConfig(element))}</code><p class="fine-print">На схеме используется учебная модель оболочек. Точные состояния электронов описываются квантовыми орбиталями, а не круговыми траекториями. Количество нейтронов рассчитано по массовому числу, указанному в справочной записи.</p></div></div>`;
+      const radii = `<div class="property-grid">${profileCard('Атомный радиус',profile.radiusAtomic,' пм','radiusAtomic')}${profileCard('Ковалентный радиус',profile.radiusCovalent,' пм','radiusCovalent')}${profileCard('Радиус Ван-дер-Ваальса',profile.radiusVdw,' пм','radiusVdw')}</div>`;
+      html = `<div class="atom-detail-layout"><div class="atom-stage">${drawAtomSVG(element,`detail-${element.z}`)}<div class="atom-legend"><span><i class="proton-dot"></i> Протон</span><span><i class="neutron-dot"></i> Нейтрон</span><span><i class="electron-key"></i> Электрон</span></div></div><div class="atom-info"><span class="detail-kicker">NUCLEAR STRUCTURE / MODEL</span><h3>Строение атома</h3><div class="nucleon-stats"><div><b>${model.protons}</b><span>Протоны</span></div><div><b>${model.neutrons}</b><span>Нейтроны</span></div><div><b>${model.electrons}</b><span>Электроны</span></div></div><h4>Электронные оболочки</h4>${shellHTML}<h4>Конфигурация${sourceChip('config')}</h4><code class="config-code">${escapeHTML(formatConfig(profile.config || electronConfiguration(element)))}</code><p class="fine-print">На схеме используется учебная модель оболочек. Точные состояния электронов описываются квантовыми орбиталями, а не круговыми траекториями.</p></div></div><div class="detail-lower"><span class="detail-kicker">РАДИУСЫ АТОМА</span>${radii}</div>`;
     } else if (tab === 'properties') {
-      html = `<span class="detail-kicker">PHYSICAL & ATOMIC PROPERTIES</span><div class="property-grid">${propertyCard('Физическое состояние (20 °C)',p.state || 'Нет данных')}${propertyCard('Плотность',p.density,' г/см³')}${propertyCard('Температура плавления',p.mp,' K')}${propertyCard('Температура кипения',p.bp,' K')}${propertyCard('Электроотрицательность (Полинг)',p.en)}${propertyCard('Первая энергия ионизации',p.ie,' эВ')}${propertyCard('Сродство к электрону',p.ea,' эВ')}${propertyCard('Атомная масса',displayMass(element),' u')}</div><div class="detail-footnote">Значения, отсутствующие в локальной справочной базе, не экстраполируются. Температуры приведены в кельвинах. Электроотрицательность — по шкале Полинга.</div>`;
+      html = `<span class="detail-kicker">PHYSICAL &amp; ATOMIC PROPERTIES</span><div class="property-grid">
+        ${profileCard('Агрегатное состояние (20 °C)',p.state || '','', 'state')}
+        ${profileCard('Плотность',p.density,' г/см³','density')}
+        ${profileCard('Температура плавления',p.mp,' K','melting')}
+        ${profileCard('Температура кипения',p.bp,' K','boiling')}
+        ${profileCard('Удельная теплоёмкость',profile.heatCapacity,' Дж/(г·K)','heatCapacity')}
+        ${profileCard('Теплопроводность',profile.conductivity,' Вт/(м·K)','conductivity')}
+        ${profileCard('Электроотрицательность (Полинг)',p.en,'','electronegativity')}
+        ${profileCard('Первая энергия ионизации',p.ie,' эВ','ionizationEnergy')}
+        ${profileCard('Сродство к электрону',p.ea,' эВ','electronAffinity')}
+        ${profileCard('Атомный радиус',profile.radiusAtomic,' пм','radiusAtomic')}
+        ${profileCard('Ковалентный радиус',profile.radiusCovalent,' пм','radiusCovalent')}
+        ${profileCard('Радиус Ван-дер-Ваальса',profile.radiusVdw,' пм','radiusVdw')}
+      </div><div class="data-group"><dl class="data-table">${dataRow('Кристаллическая решётка', profile.crystal, 'crystal')}${dataRow('Атомная масса', displayMass(element), 'mass', ' u')}</dl></div><div class="detail-footnote">Значения, отсутствующие в утверждённых источниках, не экстраполируются и не оцениваются: в ячейке стоит «Нет данных». Температуры приведены в кельвинах. Энергии ионизации — первая ступень; последующие ступени приведены в базе NIST ASD.</div>`;
     } else if (tab === 'chemistry') {
       const desc = DATA.descriptions[element.kind] || 'Краткое описание семейства не внесено.';
-      html = `<span class="detail-kicker">CHEMICAL BEHAVIOUR</span><div class="chemistry-panel"><div class="chemistry-family" style="--element-accent:${categoryColors[element.kind]}"><span>СЕМЕЙСТВО</span><strong>${escapeHTML(element.category)}</strong><small>${element.blockName} · ${element.group ? `группа ${element.group}` : 'группа не указана'}</small></div><p>${escapeHTML(desc)}</p><div class="oxidation-panel"><span>ИЗВЕСТНЫЕ СТЕПЕНИ ОКИСЛЕНИЯ</span><b>${escapeHTML(DATA.oxidation[element.z] || 'Нет данных')}</b></div><div class="chemistry-note">Степени окисления приведены как справочный перечень. Реальная устойчивость и набор значений зависят от химического соединения и условий.</div></div>`;
+      html = `<span class="detail-kicker">CHEMICAL BEHAVIOUR</span><div class="chemistry-panel"><div class="chemistry-family" style="--element-accent:${categoryColors[element.kind]}"><span>СЕМЕЙСТВО</span><strong>${escapeHTML(element.category)}</strong><small>${element.blockName} · ${element.group ? `группа ${element.group}` : 'группа не указана'}</small></div><p>${escapeHTML(desc)}</p><div class="oxidation-panel"><span>ИЗВЕСТНЫЕ СТЕПЕНИ ОКИСЛЕНИЯ${sourceChip('oxidation')}</span><b>${escapeHTML(DATA.oxidation[element.z] || 'Нет данных')}</b></div><div class="chemistry-note">Степени окисления приведены как справочный перечень. Реальная устойчивость и набор значений зависят от соединения и условий.</div></div>`;
+    } else if (tab === 'isotopes') {
+      html = `<span class="detail-kicker">ISOTOPES &amp; RADIOACTIVITY</span>${renderIsotopes(element)}<div class="data-group"><h4>Радиоактивность и период полураспада</h4><dl class="data-table">${dataRow('Период полураспада', profile.halfLife, 'halfLife')}</dl></div><p class="data-note">Распространённость приведена в атомных процентах по данным CIAAW. Для элементов без устойчивых изотопов указаны массовые числа и периоды полураспада по NUBASE. «Следы» означает присутствие ниже точности таблицы.</p>`;
     } else if (tab === 'history') {
       const year = p.year || 'Нет данных';
-      html = `<span class="detail-kicker">DISCOVERY & HISTORY</span><div class="history-panel"><div class="history-year">${escapeHTML(year)}</div><div><h3>История открытия</h3><p>${year === 'Древность' ? 'Элемент и/или его соединения были известны людям с древних времён; точная дата открытия не устанавливается.' : year === 'Нет данных' ? 'В доступной локальной базе год открытия не указан.' : `В справочной записи указан ${year} год открытия элемента.`}</p><p class="fine-print">История открытия в этой версии ограничена годом или отметкой о древнем происхождении. Имена первооткрывателей и история наименования не добавляются без отдельной проверенной записи.</p></div></div>`;
+      const discovery = profile.discovery || (year === 'Нет данных' ? null : year);
+      html = `<span class="detail-kicker">DISCOVERY &amp; HISTORY</span><div class="history-panel"><div class="history-year">${escapeHTML(year)}</div><div><h3>История открытия</h3><p>${year === 'Древность' ? 'Элемент и его соединения известны с древности; точная дата открытия не устанавливается.' : year === 'Нет данных' ? 'В доступной локальной базе год открытия не указан.' : `Год открытия — ${escapeHTML(year)}.`}</p><p class="fine-print">${escapeHTML(discovery || 'Автор открытия в утверждённых источниках не указан.')}</p></div></div>
+      <div class="data-group"><h4>Этимология названия</h4><dl class="data-table">${dataRow('Происхождение названия', profile.etymology, 'etymology')}</dl></div>
+      <div class="data-group"><h4>Применение и биологическая роль</h4><dl class="data-table">${dataRow('Применение', profile.uses, 'uses')}${dataRow('Биологическая роль', profile.biologicalRole, 'biologicalRole')}</dl><p class="data-note">Эти две строки помечены источником «справ.»: они не входят в утверждённый перечень IUPAC, CIAAW, NIST и CRC и приведены как общие справочные сведения.</p></div>`;
     }
     $('#detail-content').innerHTML = `${html}${derivedHTML(element, tab)}<div class="detail-action-row"><button class="secondary-button" data-add-compare="${element.z}">${iconHTML('arrow-left-right','inline-icon')} Добавить к сравнению</button></div>`;
   }
@@ -530,9 +599,10 @@
     $('#category-filter').addEventListener('change',event=>{state.category=event.target.value;renderTable();});
     $('#block-filter').addEventListener('change',event=>{state.block=event.target.value;renderTable();});
     $('#state-filter').addEventListener('change',event=>{state.physicalState=event.target.value;renderTable();});
+    $('#crystal-filter').addEventListener('change',event=>{state.crystal=event.target.value;renderTable();});
+    $('#radioactivity-filter').addEventListener('change',event=>{state.radioactivity=event.target.value;renderTable();});
     $('#favorites-filter').addEventListener('click',()=>{state.favoritesOnly=!state.favoritesOnly;renderTable();});
-    $('#reset-filters').addEventListener('click',()=>{state.query='';state.category='all';state.block='all';state.physicalState='all';state.favoritesOnly=false;$('#table-search').value='';$('#global-search').value='';$('#category-filter').value='all';$('#block-filter').value='all';$('#state-filter').value='all';renderTable();});
-    $('#theme-toggle').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=dark?'light':'dark';document.querySelector('meta[name=theme-color]').content=dark?'#ECEEEF':'#121417';writeJSON('elenetaria:theme',dark?'light':'dark');});
+    $('#reset-filters').addEventListener('click',()=>{state.query='';state.category='all';state.block='all';state.physicalState='all';state.crystal='all';state.radioactivity='all';state.favoritesOnly=false;$('#table-search').value='';$('#global-search').value='';$('#category-filter').value='all';$('#block-filter').value='all';$('#state-filter').value='all';$('#crystal-filter').value='all';$('#radioactivity-filter').value='all';renderTable();});
     $('#menu-toggle').addEventListener('click',()=>$('#sidebar').classList.toggle('mobile-open'));
     document.addEventListener('click',event=>{
       const go=event.target.closest('[data-go]');if(go){setView(go.dataset.go);return;}
@@ -572,7 +642,7 @@
     $('#compound-element-b').addEventListener('change',()=>updateOxidationSelect('compound-element-b','compound-oxidation-b',-1));
     $('#build-compound').addEventListener('click',buildCompound);
     $$('.builder-examples [data-compound-example]').forEach(button=>button.addEventListener('click',()=>setCompoundExample(button.dataset.compoundExample)));
-    
+
     $('#quiz-panel').addEventListener('click',event=>{if(event.target.closest('#start-quiz'))startQuiz();if(event.target.closest('#quiz-next'))nextQuiz();});
     document.addEventListener('keydown',event=>{
       if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();$('#global-search').focus();$('#global-search').select();}
@@ -595,9 +665,20 @@
     });
   }
   function init() {
-    const savedTheme=readJSON('elenetaria:theme','dark');
-    document.documentElement.dataset.theme=savedTheme;
+    document.addEventListener('elenetaria:themechange',()=>{ renderLegend(); });
+    const crystalFilter = $('#crystal-filter');
+    if (crystalFilter) crystalFilter.insertAdjacentHTML('beforeend', crystalOptions.map(name => `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join(''));
     renderLegend();renderTable();renderStarters();renderCompare();renderCompoundLab();renderQuiz();bindEvents();updateCounts();
+    const params = new URLSearchParams(location.search);
+    const deepElement = Number(params.get('element'));
+    if (deepElement && byZ.has(deepElement)) {
+      setView('table');
+      openElement(deepElement, null);
+      const deepTab = params.get('tab');
+      if (deepTab && ['overview','atom','properties','chemistry','isotopes','history'].includes(deepTab)) {
+        renderDetailTab(byZ.get(deepElement), deepTab);
+      }
+    }
     const route=location.hash.replace('#','');
     if(['overview','table','compare','lab','tools','practice','guide'].includes(route))setView(route);
     else setView('table');

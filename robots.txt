@@ -1,6 +1,3 @@
-# robots.txt для Elenetaria
-# Служебная страница 404 и файлы шаблонов в индексации не нужны.
-
 User-agent: *
 Allow: /
 Disallow: /404.html

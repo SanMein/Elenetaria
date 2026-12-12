@@ -1,15 +1,74 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121417"><meta name="description" content="Откуда данные в Elenetaria и где проходят границы расчётов."><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function(){try{var s=JSON.parse(localStorage.getItem('elenetaria:theme')||'{}');if(typeof s==='string')s={mode:s};var p=new URLSearchParams(location.search);var fam=['wolfram','uranium','gold','silver','copper'];var f=p.get('theme-family')||s.family;var m=p.get('theme')||s.mode;var d=document.documentElement;d.setAttribute('data-theme-family',fam.indexOf(f)>=0?f:'wolfram');d.setAttribute('data-theme',['light','dark'].indexOf(m)>=0?m:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));}catch(e){document.documentElement.setAttribute('data-theme-family','wolfram');document.documentElement.setAttribute('data-theme','dark');}})();
+  </script><meta name="theme-color" content="#121417"><meta name="description" content="Откуда данные в Elenetaria и где проходят границы расчётов."><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/fluent.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
   <title>Источники и методика — Elenetaria</title></head>
-<body class="public-document"><a class="skip-link" href="#document-content">Перейти к содержимому</a><header class="document-header"><a class="document-brand" href="index.html"><span class="brand-mark">Δ<span>α</span></span><span><b>ELENETARIA</b><small>Химическая энциклопедия</small></span></a><a class="document-back" href="index.html">Вернуться в приложение</a></header>
-<main class="document-main" id="document-content"><div class="eyebrow"><span class="eyebrow-line"></span> Источники</div><h1>Источники <em>и методика.</em></h1><p class="document-lead">Здесь написано, на что мы опираемся и где заканчивается точность расчётов. Ссылка на источник не значит, что каждая запись уже сверена с ним построчно.</p>
-<section class="document-section"><h2>Периодическая система и атомные свойства</h2><p><a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener noreferrer">IUPAC — Periodic Table of Elements</a>. Официальная таблица и стандартные атомные веса от Международного союза теоретической и прикладной химии.</p><p><a href="https://www.nist.gov/pml/periodic-table-elements" target="_blank" rel="noopener noreferrer">NIST — Periodic Table of the Elements</a>. Таблица физических и атомных параметров от Национального института стандартов и технологий США.</p></section>
-<section class="document-section"><h2>Иконки и шрифт</h2><p>Иконки интерфейса предоставляются библиотекой <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer">Lucide</a> версии 1.88.0 через CDN jsDelivr. Шрифт системный: Segoe UI на Windows, на других системах — свой стандартный. Если сеть недоступна, часть иконок может не показаться, но текст и расчёты работают.</p></section>
-<section class="document-section"><h2>Методические допущения</h2><ul><li>Число нейтронов в карточке — это массовое число минус атомный номер. Округлённая атомная масса не всегда совпадает с самым распространённым изотопом.</li><li>Оболочки — упрощённая картинка энергетических уровней, а не реальные орбитали.</li><li>Молярная масса считается по атомным массам из локальной базы. Для изотопно-обогащённых веществ нужны изотопные массы, а не средние.</li><li>Объём газа считается при 0 °C и 101,325 кПа, молярный объём 22,414 л/моль.</li><li>pH считается для сильного одноосновного электролита: полная диссоциация, разбавленный водный раствор, 25 °C.</li><li>Балансировщик уравнивает число атомов, но не говорит, пойдёт ли реакция и как именно.</li></ul></section>
-<section class="document-section"><h2>Статус проверки</h2><p>В базе есть параметры всех 118 элементов, но без построчной библиографии это учебный справочник, а не аттестованная база. Для лаборатории и любой ответственной работы сверяйте каждое значение с первоисточником.</p></section>
+<body class="public-document"><a class="skip-link" href="#document-content">Перейти к содержимому</a><header class="document-header"><a class="document-brand" href="index.html"><span class="brand-mark">Δ<span>α</span></span><span><b>ELENETARIA</b><small>Химическая энциклопедия</small></span></a><a class="document-back" href="index.html">Вернуться в приложение</a><div class="theme-controls document-theme">
+  <label class="theme-family-control"><span class="visually-hidden">Семейство оформления</span><select id="theme-family" class="theme-select" aria-label="Семейство оформления">
+    <option value="wolfram">Вольфрам</option><option value="uranium">Уран</option><option value="gold">Золото</option><option value="silver">Серебро</option><option value="copper">Медь</option>
+  </select></label>
+  <button class="icon-button" id="theme-mode" type="button" aria-pressed="false" aria-label="Переключить светлый и тёмный режим" title="Переключить светлый и тёмный режим"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/sun-moon.svg" alt=""></button>
+</div></header>
+<main class="document-main" id="document-content"><div class="eyebrow"><span class="eyebrow-line"></span> Источники</div><h1>Источники <em>и методика.</em></h1><p class="document-lead">Каждое поле карточки элемента помечено сокращением источника — по этой метке можно вернуться к записи в списке ниже. Если в утверждённых источниках значения нет, поле остаётся пустым: оценки и «похожие» данные не подставляются.</p>
+<section class="document-section"><h2>Источники данных по элементам</h2>
+<div class="source-list">
+<article class="source-item" id="src-iupac-name">
+      <div class="source-item-head"><h3>IUPAC. Periodic Table of Elements (2021) и Nomenclature of Inorganic Chemistry</h3><span class="source-status">утверждённый</span></div>
+      <p>Русское и английское название, символ, атомный номер, период, группа и блок элемента.</p>
+      <p class="fine-print"><a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener noreferrer">iupac.org/what-we-do/periodic-table-of-elements/</a></p>
+    </article>
+<article class="source-item" id="src-ciaaw-aw">
+      <div class="source-item-head"><h3>CIAAW. Atomic weights of the elements 2021</h3><span class="source-status">утверждённый</span></div>
+      <p>Стандартная атомная масса и её интервал для элементов с переменным изотопным составом.</p>
+      <p class="fine-print"><a href="https://ciaaw.org/atomic-weights.htm" target="_blank" rel="noopener noreferrer">ciaaw.org/atomic-weights.htm</a></p>
+    </article>
+<article class="source-item" id="src-nist-asd">
+      <div class="source-item-head"><h3>NIST Atomic Spectra Database</h3><span class="source-status">утверждённый</span></div>
+      <p>Электронная конфигурация и первая энергия ионизации; последующие ступени ионизации — в той же базе.</p>
+      <p class="fine-print"><a href="https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html" target="_blank" rel="noopener noreferrer">physics.nist.gov/PhysRefData/ASD/ionEnergy.html</a></p>
+    </article>
+<article class="source-item" id="src-nist-webbook">
+      <div class="source-item-head"><h3>NIST Chemistry WebBook, SRD 69</h3><span class="source-status">утверждённый</span></div>
+      <p>Температуры плавления и кипения, фазовые переходы.</p>
+      <p class="fine-print"><a href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener noreferrer">webbook.nist.gov/chemistry/</a></p>
+    </article>
+<article class="source-item" id="src-crc">
+      <div class="source-item-head"><h3>CRC Handbook of Chemistry and Physics, 97-е издание</h3><span class="source-status">утверждённый</span></div>
+      <p>Агрегатное состояние, плотность, кристаллическая решётка, атомный, ковалентный и ван-дер-ваальсов радиус, удельная теплоёмкость, теплопроводность, электроотрицательность, сродство к электрону, степени окисления, год и автор открытия.</p>
+      <p class="fine-print"><a href="https://hbcp.chemnetbase.com/" target="_blank" rel="noopener noreferrer">hbcp.chemnetbase.com/</a></p>
+    </article>
+<article class="source-item" id="src-ciaaw-iso">
+      <div class="source-item-head"><h3>CIAAW. Isotopic compositions of the elements 2019</h3><span class="source-status">утверждённый</span></div>
+      <p>Природные изотопы и их распространённость в атомных процентах.</p>
+      <p class="fine-print"><a href="https://ciaaw.org/isotopic-abundances.htm" target="_blank" rel="noopener noreferrer">ciaaw.org/isotopic-abundances.htm</a></p>
+    </article>
+<article class="source-item" id="src-nubase">
+      <div class="source-item-head"><h3>NUBASE2020 — Nuclear properties</h3><span class="source-status">утверждённый</span></div>
+      <p>Радиоактивность: массовые числа изотопов, периоды полураспада, отсутствие устойчивых изотопов.</p>
+      <p class="fine-print"><a href="https://www-nds.iaea.org/amdc/" target="_blank" rel="noopener noreferrer">www-nds.iaea.org/amdc/</a></p>
+    </article>
+<article class="source-item" id="src-iupac-etym">
+      <div class="source-item-head"><h3>IUPAC. Пояснения к названиям элементов</h3><span class="source-status">утверждённый</span></div>
+      <p>Этимология названий: язык-источник и смысл.</p>
+      <p class="fine-print"><a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener noreferrer">iupac.org/what-we-do/periodic-table-of-elements/</a></p>
+    </article>
+<article class="source-item" id="src-ref">
+      <div class="source-item-head"><h3>Общие справочные сведения о применении и биологической роли</h3><span class="source-status">дополнительный</span></div>
+      <p>Применение элемента и его биологическая роль. Эти два поля не входят в утверждённый перечень и помечены в карточке меткой «справ.».</p>
+      <p class="fine-print"><span class="fine-print">без внешней ссылки</span></p>
+    </article>
+</div>
+</section>
+<section class="document-section"><h2>Что подписано каким источником</h2><ul><li><b>IUPAC</b> — названия, символы, положение в таблице, этимология.</li><li><b>CIAAW</b> — атомная масса и изотопный состав.</li><li><b>NIST ASD</b> — электронная конфигурация и энергии ионизации.</li><li><b>NIST WebBook</b> — температуры плавления и кипения.</li><li><b>CRC</b> — плотность, решётка, радиусы, теплоёмкость, теплопроводность, электроотрицательность, сродство к электрону, степени окисления, автор и год открытия.</li><li><b>NUBASE</b> — периоды полураспада и радиоактивность.</li><li><b>справ.</b> — применение и биологическая роль: дополнительные сведения вне утверждённого перечня.</li></ul></section>
+<section class="document-section"><h2>Где данных нет</h2><ul><li>Для сверхтяжёлых элементов (примерно с 104-го) не измерены плотность, температуры плавления и кипения, радиусы и теплопроводность: в карточке стоит «Нет данных».</li><li>Для элементов без устойчивых изотопов указаны массовые числа и периоды полураспада известных изотопов, а не распространённость.</li><li>Энергии ионизации приведены только для первой ступени; последующие ступени в локальную базу не внесены.</li><li>Атомная масса элементов с переменным изотопным составом приведена как стандартное значение CIAAW без интервала неопределённости.</li></ul></section>
+<section class="document-section"><h2>Инструменты и их допущения</h2><ul><li>Молярная масса считается по атомным массам из локальной базы; для изотопно-обогащённых веществ нужны изотопные массы.</li><li>Объём газа — при 0 °C и 101,325 кПа, молярный объём 22,414 л/моль.</li><li>pH сильных электролитов — полная диссоциация; pH слабых кислот — по Ka с квадратным уравнением, активности заменены концентрациями, 25 °C.</li><li>Ионные уравнения строятся по таблице растворимости типичных солей; сильные кислоты, щёлочи и растворимые соли записываются ионами, осадки, газы, вода и слабые электролиты — молекулами.</li><li>Стехиометрия предполагает полное протекание реакции по уравнению; выход задаётся отдельно.</li><li>Средняя атомная масса считается по целым массовым числам, поэтому отличается от табличной на десятые доли.</li><li>Конвертер переводит единицы внутри одной категории; температура считается со сдвигом шкалы.</li><li>Балансировщик уравнивает число атомов, но не предсказывает направление и механизм реакции.</li></ul></section>
+<section class="document-section"><h2>Иконки и шрифт</h2><p>Иконки интерфейса — библиотека <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer">Lucide</a> версии 1.88.0 через CDN jsDelivr. Шрифты системные: Segoe UI на Windows, на других системах — стандартные. Без сети часть иконок не отображается, но текст и расчёты работают.</p></section>
+<section class="document-section"><h2>Статус проверки</h2><p>Скрипт <code>scripts/check-project.mjs</code> проверяет структуру данных, наличие источника у каждого поля, расчёты, десять тем и контраст по §9 спек. Это учебный справочник: перед ответственной работой сверяйте значения с первоисточником.</p></section>
 </main><footer class="document-footer"><span>ELENETARIA · Учебный проект</span><nav><a href="about.html">О проекте</a><a href="sources.html">Источники</a><a href="privacy.html">Конфиденциальность</a><a href="accessibility.html">Доступность</a><a href="terms.html">Условия использования</a><a href="contact.html">Обратная связь</a></nav></footer>
-  <script src="assets/js/site-protection.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+<script src="assets/js/site-protection.js" defer></script>
 </body></html>

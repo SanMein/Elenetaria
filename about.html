@@ -2,25 +2,34 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function(){try{var s=JSON.parse(localStorage.getItem('elenetaria:theme')||'{}');if(typeof s==='string')s={mode:s};var p=new URLSearchParams(location.search);var fam=['wolfram','uranium','gold','silver','copper'];var f=p.get('theme-family')||s.family;var m=p.get('theme')||s.mode;var d=document.documentElement;d.setAttribute('data-theme-family',fam.indexOf(f)>=0?f:'wolfram');d.setAttribute('data-theme',['light','dark'].indexOf(m)>=0?m:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));}catch(e){document.documentElement.setAttribute('data-theme-family','wolfram');document.documentElement.setAttribute('data-theme','dark');}})();
+  </script>
   <meta name="theme-color" content="#121417"><meta name="description" content="Что такое Elenetaria и как она устроена.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/fluent.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
   <title>О проекте — Elenetaria</title>
 </head>
 <body class="public-document">
   <a class="skip-link" href="#document-content">Перейти к содержимому</a>
-  <header class="document-header"><a class="document-brand" href="index.html"><span class="brand-mark">Δ<span>α</span></span><span><b>ELENETARIA</b><small>Химическая энциклопедия</small></span></a><a class="document-back" href="index.html">Вернуться в приложение</a></header>
+  <header class="document-header"><a class="document-brand" href="index.html"><span class="brand-mark">Δ<span>α</span></span><span><b>ELENETARIA</b><small>Химическая энциклопедия</small></span></a><a class="document-back" href="index.html">Вернуться в приложение</a><div class="theme-controls document-theme">
+  <label class="theme-family-control"><span class="visually-hidden">Семейство оформления</span><select id="theme-family" class="theme-select" aria-label="Семейство оформления">
+    <option value="wolfram">Вольфрам</option><option value="uranium">Уран</option><option value="gold">Золото</option><option value="silver">Серебро</option><option value="copper">Медь</option>
+  </select></label>
+  <button class="icon-button" id="theme-mode" type="button" aria-pressed="false" aria-label="Переключить светлый и тёмный режим" title="Переключить светлый и тёмный режим"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/sun-moon.svg" alt=""></button>
+</div></header>
   <main class="document-main" id="document-content">
     <div class="eyebrow"><span class="eyebrow-line"></span> О проекте</div><h1>О <em>проекте.</em></h1>
     <p class="document-lead">Elenetaria — учебный справочник по химии: периодическая таблица, карточки элементов и несколько расчётов для школьных задач.</p>
     <section class="document-section"><h2>Назначение</h2><p>Чтобы разбираться в элементах, повторять основы и пробовать расчёты. Работает с компьютера, планшета и телефона.</p></section>
-    <section class="document-section"><h2>Что доступно</h2><ul><li>Периодическая таблица 118 элементов с поиском и фильтрами.</li><li>Карточки элементов: строение атома, свойства, история открытия.</li><li>Модель ядра и электронных оболочек — с оговорками, где это упрощение.</li><li>Сравнение элементов, конструктор формул и викторина.</li><li>Расчёты: молярная масса, количество вещества, концентрация, pH, изотопы, коэффициенты реакций.</li></ul></section>
+    <section class="document-section"><h2>Что доступно</h2><ul><li>Периодическая таблица 118 элементов с поиском и фильтрами.</li><li>Карточки элементов: строение атома, свойства, история открытия.</li><li>Модель ядра и электронных оболочек — с оговорками, где это упрощение.</li><li>Сравнение элементов, конструктор формул и викторина.</li><li>Расчёты: молярная масса, количество вещества, концентрация, pH сильных и слабых кислот, балансировка, изотопы, ионные уравнения, эмпирическая формула, стехиометрия с выходом, средняя атомная масса и конвертер единиц.</li><li>Пять семейств оформления — вольфрам, уран, золото, серебро и медь — в светлом и тёмном режиме; выбор запоминается.</li></ul></section>
     <section class="document-section"><h2>Технологии</h2><p>Обычные HTML, CSS и JavaScript — без сборки и без сервера. Данные элементов лежат в локальном файле. После первого открытия по HTTPS или localhost часть файлов кэшируется и работает офлайн.</p></section>
     <section class="document-section"><h2>Ограничения</h2><p>Расчёты здесь — учебные модели. Они не заменяют лабораторные измерения и профессиональные программы. У каждого инструмента написано, при каких допущениях он работает.</p></section>
     <section class="document-section"><h2>Исходный код и сообщения об ошибках</h2><p>Код и журнал изменений — в <a href="https://github.com/SanMein/Elenetaria" target="_blank" rel="noopener noreferrer">репозитории на GitHub</a>. Об ошибках и идеях можно написать в Issues.</p></section>
   </main>
   <footer class="document-footer"><span>ELENETARIA · Учебный проект</span><nav><a href="about.html">О проекте</a><a href="sources.html">Источники</a><a href="privacy.html">Конфиденциальность</a><a href="accessibility.html">Доступность</a><a href="terms.html">Условия использования</a><a href="contact.html">Обратная связь</a></nav></footer>
-  <script src="assets/js/site-protection.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+<script src="assets/js/site-protection.js" defer></script>
 </body>
 </html>

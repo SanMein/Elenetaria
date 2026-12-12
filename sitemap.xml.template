@@ -1,46 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Шаблон карты сайта Elenetaria.
-  Перед публикацией:
-    1. замени все https://YOUR-DOMAIN/ на фактический адрес сайта;
-    2. проверь даты в lastmod;
-    3. переименуй файл в sitemap.xml;
-    4. раскомментируй строку Sitemap: в robots.txt.
-  Страница 404.html и служебные файлы в карту не входят.
--->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://YOUR-DOMAIN/</loc>
+    <loc>https://sanmein.github.io/Elenetaria/</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN/about.html</loc>
+    <loc>https://sanmein.github.io/Elenetaria/about.html</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN/sources.html</loc>
+    <loc>https://sanmein.github.io/Elenetaria/sources.html</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN/privacy.html</loc>
+    <loc>https://sanmein.github.io/Elenetaria/privacy.html</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN/accessibility.html</loc>
+    <loc>https://sanmein.github.io/Elenetaria/accessibility.html</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN/terms.html</loc>
+    <loc>https://sanmein.github.io/Elenetaria/terms.html</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN/contact.html</loc>
+    <loc>https://sanmein.github.io/Elenetaria/contact.html</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>0.4</priority>
   </url>
