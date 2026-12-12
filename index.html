@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function(){try{var s=JSON.parse(localStorage.getItem('elenetaria:theme')||'{}');if(typeof s==='string')s={mode:s};var p=new URLSearchParams(location.search);var fam=['wolfram','uranium','gold','silver','copper'];var f=p.get('theme-family')||s.family;var m=p.get('theme')||s.mode;var d=document.documentElement;d.setAttribute('data-theme-family',fam.indexOf(f)>=0?f:'wolfram');d.setAttribute('data-theme',['light','dark'].indexOf(m)>=0?m:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));}catch(e){document.documentElement.setAttribute('data-theme-family','wolfram');document.documentElement.setAttribute('data-theme','dark');}})();
+  </script>
   <meta name="theme-color" content="#121417">
   <meta name="application-name" content="Elenetaria">
   <meta name="mobile-web-app-capable" content="yes">
@@ -27,11 +30,13 @@
   <meta name="description" content="Периодическая таблица всех 118 элементов: карточки атомов, сравнение, расчёты и короткие задания. Работает в браузере, без установки.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="manifest" href="manifest.webmanifest" id="app-manifest">
   <title>Elenetaria — периодическая таблица и справочник по химии</title>
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/fluent.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
   <script defer src="assets/data/elements.js"></script>
+  <script defer src="assets/data/sources.js"></script>
+  <script defer src="assets/data/element-profiles.js"></script>
   <script defer src="assets/js/icons.js"></script>
   <script defer src="assets/js/app.js"></script>
   <script defer src="assets/js/tools.js"></script>
@@ -62,7 +67,7 @@
         <button class="nav-item active" data-view="table"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/table.svg" alt="" loading="lazy"></span> Периодическая система <span class="nav-count">118</span></button>
         <button class="nav-item" data-view="compare"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/arrow-left-right.svg" alt="" loading="lazy"></span> Сравнение <span class="nav-count" id="compare-count">0</span></button>
         <button class="nav-item" data-view="lab"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/flask-conical.svg" alt="" loading="lazy"></span> Конструктор соединений</button>
-        <button class="nav-item" data-view="tools"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/calculator.svg" alt="" loading="lazy"></span> Инструменты <span class="nav-count">06</span></button>
+        <button class="nav-item" data-view="tools"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/calculator.svg" alt="" loading="lazy"></span> Инструменты <span class="nav-count">12</span></button>
         <button class="nav-item" data-view="practice"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/graduation-cap.svg" alt="" loading="lazy"></span> Практика</button>
         <button class="nav-item" data-view="guide"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/book-open.svg" alt="" loading="lazy"></span> Справочник</button>
       </nav>
@@ -71,7 +76,7 @@
       <button class="nav-item" id="favorites-shortcut"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/heart.svg" alt="" loading="lazy"></span> Избранные элементы <span class="nav-count" id="favorite-count">0</span></button>
       <div class="sidebar-bottom">
         <div class="status-card"><span class="status-dot"></span><div><strong>Работает офлайн</strong><small>После первого открытия</small></div></div>
-        <div class="sidebar-foot"><span>версия 1.3.1</span><span>2026</span></div>
+        <div class="sidebar-foot"><span>версия 1.3.2</span><span>2026</span></div>
       </div>
     </aside>
 
@@ -81,7 +86,12 @@
         <div class="breadcrumbs"><span>Каталог</span><i>/</i><strong id="breadcrumb-current">Периодическая система</strong></div>
         <div class="top-actions">
           <label class="global-search"><span class="search-icon"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/search.svg" alt=""></span><input id="global-search" type="search" placeholder="Найти элемент…" autocomplete="off" aria-label="Поиск по таблице элементов"><kbd>Ctrl K</kbd></label>
-          <button class="icon-button" id="theme-toggle" title="Переключить тему" aria-label="Переключить тему"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/sun-moon.svg" alt=""></button>
+          <div class="theme-controls">
+  <label class="theme-family-control"><span class="visually-hidden">Семейство оформления</span><select id="theme-family" class="theme-select" aria-label="Семейство оформления">
+    <option value="wolfram">Вольфрам</option><option value="uranium">Уран</option><option value="gold">Золото</option><option value="silver">Серебро</option><option value="copper">Медь</option>
+  </select></label>
+  <button class="icon-button" id="theme-mode" type="button" aria-pressed="false" aria-label="Переключить светлый и тёмный режим" title="Переключить светлый и тёмный режим"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/sun-moon.svg" alt=""></button>
+</div>
           <button class="avatar-button" id="study-shortcut" title="Открыть практику" aria-label="Открыть практику">E</button>
         </div>
       </header>
@@ -96,7 +106,7 @@
             <article class="metric-card"><span class="metric-kicker">Каталог</span><strong>118</strong><span>элементов</span><b class="metric-decoration">01</b></article>
             <article class="metric-card"><span class="metric-kicker">Структура</span><strong>7</strong><span>периодов таблицы</span><b class="metric-decoration">02</b></article>
             <article class="metric-card"><span class="metric-kicker">Классификация</span><strong>18</strong><span>групп элементов</span><b class="metric-decoration">03</b></article>
-            <article class="metric-card accent-metric"><span class="metric-kicker">Инструменты</span><strong>06</strong><span>химических инструментов</span><b class="metric-decoration">04</b></article>
+            <article class="metric-card accent-metric"><span class="metric-kicker">Инструменты</span><strong>12</strong><span>химических инструментов</span><b class="metric-decoration">04</b></article>
           </div>
           <div class="overview-grid">
             <article class="feature-panel feature-main"><div class="panel-kicker">01 / Интерактивный каталог</div><h2>Периодическая<br>система</h2><p>Все 118 элементов в единой таблице. Фильтруй по группам, ищи по символу и открывай подробные карточки.</p><button class="primary-button" data-go="table">Открыть таблицу <span>↗</span></button><div class="feature-symbols"><span>H</span><span>He</span><span>Li</span><span>Be</span><span>B</span></div></article>
@@ -115,6 +125,8 @@
               <label class="filter-control"><span>Семейство</span><select id="category-filter"><option value="all">Все категории</option><option value="alkali">Щелочные металлы</option><option value="alkaline">Щёлочноземельные металлы</option><option value="transition">Переходные металлы</option><option value="post">Постпереходные металлы</option><option value="metalloid">Полуметаллы</option><option value="nonmetal">Неметаллы</option><option value="halogen">Галогены</option><option value="noble">Благородные газы</option><option value="lanthanide">Лантаноиды</option><option value="actinide">Актиноиды</option></select></label>
               <label class="filter-control"><span>Блок</span><select id="block-filter"><option value="all">Все блоки</option><option value="s">s-блок</option><option value="p">p-блок</option><option value="d">d-блок</option><option value="f">f-блок</option></select></label>
               <label class="filter-control"><span>Состояние (20 °C)</span><select id="state-filter"><option value="all">Любое состояние</option><option value="Твёрдое">Твёрдое</option><option value="Жидкость">Жидкость</option><option value="Газ">Газ</option><option value="unknown">Не установлено</option></select></label>
+              <label class="filter-control"><span>Кристаллическая решётка</span><select id="crystal-filter"><option value="all">Любая решётка</option></select></label>
+              <label class="filter-control"><span>Радиоактивность</span><select id="radioactivity-filter"><option value="all">Все элементы</option><option value="stable">Без радиоактивных изотопов в записи</option><option value="radioactive">С указанным периодом полураспада</option></select></label>
               <div class="filter-note" id="filter-note">Фильтры применяются вместе</div>
             </div>
           </div>
@@ -151,7 +163,7 @@
 
         <section class="view" id="view-tools" hidden>
           <div class="page-heading">
-            <div><div class="eyebrow"><span class="eyebrow-line"></span> Расчёты</div><h1>Химические <em>инструменты.</em></h1><p class="lead">Шесть расчётов для школьной химии: молярная масса, количество вещества, растворы, pH, изотопы и коэффициенты в уравнениях.</p></div>
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> Расчёты</div><h1>Химические <em>инструменты.</em></h1><p class="lead">Двенадцать расчётов: молярная масса, количество вещества, растворы, pH сильных и слабых кислот, балансировка, изотопы, ионные уравнения, эмпирическая формула, стехиометрия с выходом, средняя атомная масса и конвертер единиц.</p></div>
           </div>
           <div class="tools-layout">
             <aside class="tools-index" aria-label="Расчётные инструменты">
@@ -162,6 +174,12 @@
               <button class="tool-switch" data-tool="ph"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/gauge.svg" alt="" loading="lazy"><span><b>Кислотность pH</b><small>Для разбавленных растворов</small></span></button>
               <button class="tool-switch" data-tool="balance"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/scale.svg" alt="" loading="lazy"><span><b>Балансировка реакций</b><small>Коэффициенты в уравнении</small></span></button>
               <button class="tool-switch" data-tool="isotope"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/orbit.svg" alt="" loading="lazy"><span><b>Изотопный состав</b><small>Протоны, нейтроны, электроны</small></span></button>
+              <button class="tool-switch" data-tool="ionic"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/arrow-left-right.svg" alt="" loading="lazy"><span><b>Ионные уравнения</b><small>Полное и сокращённое</small></span></button>
+              <button class="tool-switch" data-tool="ka"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/gauge.svg" alt="" loading="lazy"><span><b>pH слабой кислоты</b><small>Через константу Ka</small></span></button>
+              <button class="tool-switch" data-tool="empirical"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/sigma.svg" alt="" loading="lazy"><span><b>Эмпирическая формула</b><small>По массовым долям</small></span></button>
+              <button class="tool-switch" data-tool="stoich"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/scale.svg" alt="" loading="lazy"><span><b>Стехиометрия</b><small>Ограничивающий реагент и выход</small></span></button>
+              <button class="tool-switch" data-tool="avmass"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/orbit.svg" alt="" loading="lazy"><span><b>Средняя атомная масса</b><small>По изотопному составу</small></span></button>
+              <button class="tool-switch" data-tool="convert"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/calculator.svg" alt="" loading="lazy"><span><b>Конвертер единиц</b><small>Масса, объём, давление…</small></span></button>
             </aside>
             <div class="tools-content">
               <section class="tool-panel active" id="tool-molar" aria-labelledby="tool-molar-title">
@@ -242,6 +260,83 @@
                 <div class="tool-result" id="isotope-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/orbit.svg" alt="" loading="lazy"><b>Состав изотопа появится здесь</b></div></div>
                 <p class="tool-note">Число частиц считается по Z, A и заряду. Калькулятор не проверяет, устойчив ли изотоп и существует ли он вообще.</p>
               </section>
+
+              <section class="tool-panel" id="tool-ionic" aria-labelledby="tool-ionic-title" hidden>
+                <div class="tool-panel-heading"><span class="tool-number">07</span><div><h2 id="tool-ionic-title">Ионные уравнения</h2><p>Молекулярное уравнение превращается в полное и сокращённое ионное — с зарядами ионов.</p></div></div>
+                <form id="ionic-form" class="tool-form">
+                  <label class="field-label" for="ionic-reaction">Молекулярное уравнение</label>
+                  <div class="field-row"><input id="ionic-reaction" class="tool-input formula-input" value="AgNO3 + NaCl -> AgCl + NaNO3" placeholder="BaCl2 + Na2SO4 -> BaSO4 + NaCl" autocomplete="off" required><button class="primary-button" type="submit">Показать ионы</button></div>
+                  <div class="quick-examples"><span>Примеры</span><button type="button" data-ionic-example="AgNO3 + NaCl -> AgCl + NaNO3">AgNO₃ + NaCl</button><button type="button" data-ionic-example="HCl + NaOH -> NaCl + H2O">HCl + NaOH</button><button type="button" data-ionic-example="CaCO3 + HCl -> CaCl2 + H2O + CO2">CaCO₃ + HCl</button></div>
+                </form>
+                <div class="tool-result" id="ionic-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/arrow-left-right.svg" alt="" loading="lazy"><b>Здесь появятся полное и сокращённое уравнения</b></div></div>
+                <p class="tool-note">Сильные кислоты, щёлочи и растворимые соли записываются ионами; слабые электролиты, осадки, газы и вода — молекулами. Растворимость определяется по таблице для типичных солей; для редких соединений инструмент честно сообщит, что не может разложить вещество.</p>
+              </section>
+
+              <section class="tool-panel" id="tool-ka" aria-labelledby="tool-ka-title" hidden>
+                <div class="tool-panel-heading"><span class="tool-number">08</span><div><h2 id="tool-ka-title">pH слабой кислоты</h2><p>Расчёт по константе диссоциации Ka с квадратным уравнением, а не по упрощённой формуле.</p></div></div>
+                <form id="ka-form" class="tool-form tool-grid-form">
+                  <label class="field-label" for="ka-acid">Кислота<select id="ka-acid" class="tool-input"></select></label>
+                  <label class="field-label" for="ka-value">Ka, моль/л<input id="ka-value" class="tool-input" type="number" min="1e-20" step="any" value="1.8e-5" required></label>
+                  <label class="field-label" for="ka-concentration">Концентрация, моль/л<input id="ka-concentration" class="tool-input" type="number" min="0" step="any" value="0.1" required></label>
+                  <button class="primary-button" type="submit">Рассчитать pH</button>
+                </form>
+                <div class="tool-result" id="ka-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/gauge.svg" alt="" loading="lazy"><b>Результат появится здесь</b></div></div>
+                <p class="tool-note">Учитывается равновесие HA ⇌ H⁺ + A⁻: решается x² + Ka·x − Ka·C = 0. Активности заменены концентрациями, температура 25 °C.</p>
+              </section>
+
+              <section class="tool-panel" id="tool-empirical" aria-labelledby="tool-empirical-title" hidden>
+                <div class="tool-panel-heading"><span class="tool-number">09</span><div><h2 id="tool-empirical-title">Эмпирическая формула</h2><p>По массовым долям элементов находят простейшую формулу вещества.</p></div></div>
+                <form id="empirical-form" class="tool-form">
+                  <label class="field-label" for="empirical-input">Массовые доли, % — по одному элементу в строке или через точку с запятой</label>
+                  <div class="field-row"><input id="empirical-input" class="tool-input formula-input" value="C 40; H 6,7; O 53,3" placeholder="C 40; H 6,7; O 53,3" autocomplete="off" required><button class="primary-button" type="submit">Найти формулу</button></div>
+                  <div class="quick-examples"><span>Примеры</span><button type="button" data-empirical-example="C 40; H 6,7; O 53,3">Уксусная кислота</button><button type="button" data-empirical-example="N 26,2; H 7,5; Cl 66,3">Хлорид аммония</button><button type="button" data-empirical-example="Fe 69,9; O 30,1">Оксид железа</button></div>
+                </form>
+                <div class="tool-result" id="empirical-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/sigma.svg" alt="" loading="lazy"><b>Формула появится здесь</b></div></div>
+                <p class="tool-note">Моли считаются на 100 г вещества, затем делятся на наименьшее значение. Округление до целых выполняется только при отношении, близком к целому; иначе инструмент предупреждает о неточных исходных данных.</p>
+              </section>
+
+              <section class="tool-panel" id="tool-stoich" aria-labelledby="tool-stoich-title" hidden>
+                <div class="tool-panel-heading"><span class="tool-number">10</span><div><h2 id="tool-stoich-title">Стехиометрия: ограничивающий реагент и выход</h2><p>Уравнение, количества реагентов и выход продукта — с расчётом по недостатку.</p></div></div>
+                <form id="stoich-form" class="tool-form">
+                  <label class="field-label" for="stoich-reaction">Уравнение реакции</label>
+                  <div class="field-row"><input id="stoich-reaction" class="tool-input formula-input" value="Fe2O3 + CO -> Fe + CO2" placeholder="N2 + H2 -> NH3" autocomplete="off" required></div>
+                  <div class="tool-grid-two">
+                    <div><span class="field-label">Количества реагентов</span><div id="stoich-reactants"></div></div>
+                    <div><label class="field-label" for="stoich-product">Целевой продукт<select id="stoich-product" class="tool-input"></select></label><label class="field-label" for="stoich-yield">Выход продукта, %<input id="stoich-yield" class="tool-input" type="number" min="0" max="100" step="any" value="85" required></label></div>
+                  </div>
+                  <button class="primary-button" type="submit">Рассчитать</button>
+                </form>
+                <div class="tool-result" id="stoich-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/scale.svg" alt="" loading="lazy"><b>Расчёт появится здесь</b></div></div>
+                <p class="tool-note">Количества задаются в граммах или молях. Ограничивающий реагент определяется по наименьшему отношению «моли / коэффициент». Расчёт предполагает полное протекание реакции по уравнению.</p>
+              </section>
+
+              <section class="tool-panel" id="tool-avmass" aria-labelledby="tool-avmass-title" hidden>
+                <div class="tool-panel-heading"><span class="tool-number">11</span><div><h2 id="tool-avmass-title">Средняя атомная масса</h2><p>Взвешенное среднее по изотопному составу — с проверкой против табличного значения.</p></div></div>
+                <form id="avmass-form" class="tool-form tool-grid-form">
+                  <label class="field-label" for="avmass-input">Изотопы: массовое число и доля, %<input id="avmass-input" class="tool-input" value="35 75,78; 37 24,22" required></label>
+                  <label class="field-label" for="avmass-element">Сравнить с элементом<select id="avmass-element" class="tool-input"></select></label>
+                  <button class="primary-button" type="submit">Рассчитать</button>
+                </form>
+                <div class="tool-result" id="avmass-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/orbit.svg" alt="" loading="lazy"><b>Средняя масса появится здесь</b></div></div>
+                <p class="tool-note">Сумма долей должна быть 100 %. Точный расчёт использует массы изотопов, поэтому значение может отличаться от табличного на десятые доли.</p>
+              </section>
+
+              <section class="tool-panel" id="tool-convert" aria-labelledby="tool-convert-title" hidden>
+                <div class="tool-panel-heading"><span class="tool-number">12</span><div><h2 id="tool-convert-title">Конвертер единиц</h2><p>Масса, объём, количество вещества, давление, энергия, длина и температура.</p></div></div>
+                <form id="convert-form" class="tool-form">
+                  <label class="field-label" for="convert-category">Категория</label>
+                  <div class="field-row"><select id="convert-category" class="tool-input"></select><button class="primary-button" type="submit">Перевести</button></div>
+                  <div class="tool-grid-two" style="margin-top:8px">
+                    <label class="field-label" for="convert-value">Значение<input id="convert-value" class="tool-input" type="number" step="any" value="1" required></label>
+                    <div class="tool-grid-two">
+                      <label class="field-label" for="convert-from">Из<select id="convert-from" class="tool-input"></select></label>
+                      <label class="field-label" for="convert-to">В<select id="convert-to" class="tool-input"></select></label>
+                    </div>
+                  </div>
+                </form>
+                <div class="tool-result" id="convert-result" aria-live="polite"><div class="result-placeholder"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/calculator.svg" alt="" loading="lazy"><b>Результат появится здесь</b></div></div>
+                <p class="tool-note">Перевод внутри одной категории: температура считается со сдвигом шкалы, остальные единицы — умножением на коэффициент.</p>
+              </section>
             </div>
           </div>
         </section>
@@ -296,7 +391,7 @@
           </div>
         </div>
         <div class="detail-lower">
-          <div class="detail-tabs" role="tablist" aria-label="Разделы карточки элемента"><button class="detail-tab active" id="detail-tab-overview" data-detail-tab="overview" role="tab" aria-selected="true" aria-controls="detail-content" tabindex="0">Обзор</button><button class="detail-tab" id="detail-tab-atom" data-detail-tab="atom" role="tab" aria-selected="false" aria-controls="detail-content" tabindex="-1">Атом</button><button class="detail-tab" id="detail-tab-properties" data-detail-tab="properties" role="tab" aria-selected="false" aria-controls="detail-content" tabindex="-1">Свойства</button><button class="detail-tab" id="detail-tab-chemistry" data-detail-tab="chemistry" role="tab" aria-selected="false" aria-controls="detail-content" tabindex="-1">Химия</button><button class="detail-tab" id="detail-tab-history" data-detail-tab="history" role="tab" aria-selected="false" aria-controls="detail-content" tabindex="-1">История</button></div>
+          <div class="detail-tabs" role="tablist" aria-label="Разделы карточки элемента"><button class="detail-tab active" id="detail-tab-overview" data-detail-tab="overview" role="tab" aria-selected="true" aria-controls="detail-content" tabindex="0">Обзор</button><button class="detail-tab" id="detail-tab-atom" data-detail-tab="atom" role="tab" aria-selected="false" aria-controls="detail-content" tabindex="-1">Атом</button><button class="detail-tab" id="detail-tab-properties" data-detail-tab="properties" role="tab" aria-selected="false" aria-controls="detail-content" tabindex="-1">Свойства</button><button class="detail-tab" id="detail-tab-chemistry" data-detail-tab="chemistry" role="tab" aria-selected="false" aria-controls="detail-content" tabindex="-1">Химия</button><button class="detail-tab" id="detail-tab-isotopes" data-detail-tab="isotopes" role="tab" aria-selected="false" aria-controls="detail-content" tabindex="-1">Изотопы</button><button class="detail-tab" id="detail-tab-history" data-detail-tab="history" role="tab" aria-selected="false" aria-controls="detail-content" tabindex="-1">История</button></div>
           <div class="detail-content" id="detail-content" role="tabpanel" aria-labelledby="detail-tab-overview" tabindex="0"></div>
         </div>
         <div class="modal-navigation"><button id="previous-element" class="modal-nav-button">← <span>Предыдущий</span></button><span id="modal-position-label">01 / 118</span><button id="next-element" class="modal-nav-button"><span>Следующий</span> →</button></div>
@@ -304,6 +399,7 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/js/site-protection.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+<script src="assets/js/site-protection.js" defer></script>
 </body>
 </html>

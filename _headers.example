@@ -1,5 +1,3 @@
-# Example only: apply on a host that supports static _headers files (e.g. Netlify).
-# GitHub Pages does not apply this file. Keep CSP in sync with actual external providers.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

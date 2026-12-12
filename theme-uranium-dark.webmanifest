@@ -1,0 +1,49 @@
+{
+  "name": "Elenetaria — Уран, тёмная тема",
+  "short_name": "Elenetaria Уран",
+  "description": "Периодическая система и расчёты по химии. Оформление: Уран, тёмный режим.",
+  "lang": "ru",
+  "start_url": "./#overview",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0D110E",
+  "theme_color": "#0D110E",
+  "categories": [
+    "education",
+    "science",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Периодическая система",
+      "short_name": "Таблица",
+      "url": "./#table"
+    },
+    {
+      "name": "Химические инструменты",
+      "short_name": "Инструменты",
+      "url": "./#tools"
+    },
+    {
+      "name": "Справочник",
+      "short_name": "Справочник",
+      "url": "./#guide"
+    }
+  ],
+  "id": "elenetaria-uranium-dark"
+}

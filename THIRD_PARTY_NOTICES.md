@@ -2,16 +2,16 @@
 
 ## Лицензия проекта
 
-Исходный код Elenetaria распространяется по **Apache License 2.0** — полный текст в файле [`LICENSE`](LICENSE). Лицензия распространяется на код и тексты проекта и не отменяет условия сторонних ресурсов, перечисленных ниже.
+Исходный код Elenetaria распространяется по **Apache License 2.0** — полный текст в файле [`LICENSE`](https://www.genspark.ai/genteam/genspark/channel/LICENSE). Лицензия распространяется на код и тексты проекта и не отменяет условия сторонних ресурсов, перечисленных ниже.
 
 ## Lucide Static 1.88.0
 
 Проект загружает отдельные SVG-иконки из пакета `lucide-static` версии `1.88.0` через jsDelivr CDN. Lucide распространяется по лицензии ISC; некоторые исходные иконки происходят из Feather Icons и сохраняют условия MIT, указанные в лицензии Lucide.
 
-- Проект: https://lucide.dev/
-- Репозиторий и полный текст лицензии: https://github.com/lucide-icons/lucide/blob/main/LICENSE
-- Пакет: https://www.npmjs.com/package/lucide-static
-- CDN: https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/
+- Проект: [https://lucide.dev/](https://lucide.dev/)
+- Репозиторий и полный текст лицензии: [https://github.com/lucide-icons/lucide/blob/main/LICENSE](https://github.com/lucide-icons/lucide/blob/main/LICENSE)
+- Пакет: [https://www.npmjs.com/package/lucide-static](https://www.npmjs.com/package/lucide-static)
+- CDN: [https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/](https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/)
 
 Версия закреплена в двух местах — `assets/js/icons.js` и разметке страниц. При обновлении меняй обе точки синхронно, иначе часть иконок останется от прежней версии.
 
@@ -19,7 +19,7 @@
 
 ## jsDelivr
 
-Иконки запрашиваются с CDN jsDelivr. Сам по себе CDN не распространяет контент проекта, но видит технические данные запроса (IP-адрес, user-agent, запрошенный файл) по своим правилам: https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net
+Иконки запрашиваются с CDN jsDelivr. Сам по себе CDN не распространяет контент проекта, но видит технические данные запроса (IP-адрес, user-agent, запрошенный файл) по своим правилам: [https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net)
 
 Без доступа к сети иконки не загружаются; текст, расчёты и база элементов при этом работают.
 

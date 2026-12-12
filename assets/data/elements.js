@@ -1,9 +1,3 @@
-/*
- * Elenetaria — periodic element reference data.
- * Static reference data for 118 elements.
- * Derived isotope/nucleus values are explicitly
- * labelled as a teaching model in the UI. Missing experimental values remain missing.
- */
 (() => {
   const rows = `
 1|H|Водород|Hydrogen|1.008
@@ -192,7 +186,6 @@
     return { z:n, symbol, ru, en, mass, massValue:Number(mass), period, group, block, kind, category:names[kind], blockName:blocks[block] };
   });
 
-  // Curated, commonly taught oxidation states. Empty values are deliberately not inferred.
   const oxidation = {
     1:'−1, +1',2:'0',3:'+1',4:'+2',5:'−3, +3',6:'−4, +2, +4',7:'−3, +1, +2, +3, +4, +5',8:'−2, −1, +1, +2',9:'−1',10:'0',
     11:'+1',12:'+2',13:'+3',14:'−4, +2, +4',15:'−3, +3, +5',16:'−2, +2, +4, +6',17:'−1, +1, +3, +5, +7',18:'0',
@@ -207,8 +200,6 @@
     104:'+4',105:'+5',106:'+6',107:'+7',108:'+8',109:'+1, +3, +6',110:'+2, +4, +6',111:'+1, +3',112:'+2',113:'+1, +3',114:'+2, +4',115:'+1, +3',116:'+2, +4',117:'−1, +1, +3, +5',118:'0, +2, +4'
   };
 
-  // Selected reference values retained from the original project and normalized for display.
-  // Values are not extrapolated to elements for which the source contains no entry.
   const properties = {
     1:{state:'Газ',en:2.20,ie:13.598,ea:0.754,mp:14.01,bp:20.28,density:0.0000899,year:'1766'},
     2:{state:'Газ',en:null,ie:24.587,ea:null,mp:0.95,bp:4.22,density:0.0001785,year:'1868'},

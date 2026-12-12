@@ -1,4 +1,3 @@
-/* Lucide icon helper. Icons are served by a pinned jsDelivr package version. */
 (() => {
   'use strict';
   const CDN = 'https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/';
