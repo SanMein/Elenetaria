@@ -119,7 +119,7 @@ try {
         await sleep(1400);
         // Проход по всем разделам: каждый рендерится своим кодом.
         await session.evaluate(`(async () => {
-          const views = ['overview','table','compare','lab','tools','practice','guide'];
+          const views = ['overview','table','compare','lab','tools','practice','guide','references'];
           for (const view of views) {
             document.querySelector('[data-view="' + view + '"]')?.click();
             await new Promise(r => setTimeout(r, 120));
@@ -130,6 +130,17 @@ try {
         })()`);
         const cells = await session.evaluate('document.querySelectorAll(".periodic-board .element-cell, .series-row .element-cell").length');
         if (cells !== 118) report.problems.push(`${family}/${mode} ${size.name}: отрисовано ${cells} ячеек вместо 118`);
+        const referenceCounts = await session.evaluate(`(async () => {
+          document.querySelector('[data-view="references"]')?.click();
+          await new Promise(r => setTimeout(r, 220));
+          return ['solubility-table','acids-table','bases-table','en-table','potentials-table','indicators-table','isotopes-table']
+            .map(id => [id, document.querySelectorAll('#' + id + ' tbody tr').length]);
+        })()`);
+        for (const [id, count] of referenceCounts || []) {
+          if (!count) report.problems.push(family + '/' + mode + ' ' + size.name + ': table ' + id + ' is not rendered');
+        }
+        await session.evaluate(`document.querySelector('[data-view="table"]')?.click()`);
+        await sleep(180);
         // Карточка элемента и все вкладки.
         await session.evaluate(`(async () => {
           const cell = document.querySelector('.element-cell[data-element="92"]');

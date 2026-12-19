@@ -412,6 +412,49 @@ if (themesOk) {
   else pass(`Контраст §9: основной текст ≥ 7:1, вторичный ≥ 4.5:1 во всех 10 темах (${report.join('; ')})`);
 }
 
+/* ---------- 12. Справочные таблицы и локализация ---------- */
+try {
+  const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  const references = fs.readFileSync(path.join(ROOT, 'assets/data/reference-tables.js'), 'utf8');
+  const locale = fs.readFileSync(path.join(ROOT, 'assets/js/i18n.js'), 'utf8');
+  const plan = fs.readFileSync(path.join(ROOT, 'docs/MICHANES-ENGINE-PLAN.md'), 'utf8');
+  const requiredIds = [
+    'solubility-table','acids-table','bases-table','en-table',
+    'potentials-table','indicators-table','isotopes-table'
+  ];
+  let tablesOk = true;
+  for (const id of requiredIds) {
+    if (!index.includes('id="' + id + '"')) {
+      tablesOk = false;
+      fail('В index.html отсутствует контейнер справочной таблицы: ' + id);
+    }
+  }
+  if (!references.includes('standardPotentials: standardPotentials') || !references.includes('indicators: indicators')) {
+    tablesOk = false;
+    fail('В reference-tables.js отсутствуют данные электродных потенциалов или индикаторов');
+  }
+  if (!app.includes('refs.standardPotentials') || !app.includes('refs.indicators') || !app.includes('isotope-summary-table')) {
+    tablesOk = false;
+    fail('app.js не содержит отрисовку всех новых справочных таблиц');
+  }
+  if (tablesOk) pass('Справочные таблицы: все семь контейнеров, наборы данных и механизмы отображения найдены');
+
+  if (!index.includes('id="language-toggle"') || !index.includes('assets/js/i18n.js') ||
+      !locale.includes('elenetaria:language') || !locale.includes('Switch to Russian')) {
+    fail('Переключатель русской и английской локализации не подключён полностью');
+  } else {
+    pass('Локализация: переключатель языка и сценарий локализации подключены');
+  }
+
+  const planned = ['βάρος','σειρά','μερίδια','συγκέντρωση','στοιχειομετρία','αέρια','διάλυμα','διάλυση','ανάμειξη','ρυθμιστικά'];
+  const missing = planned.filter(value => !plan.includes(value));
+  if (missing.length) fail('В плане Μηχανές отсутствуют подразделы: ' + missing.join(', '));
+  else pass('План Μηχανές: все десять расчётных направлений перечислены');
+} catch (error) {
+  fail('Проверка новых разделов: ' + error.message);
+}
+
 /* ---------- 12. APP_SHELL ---------- */
 try {
   const swSource = fs.readFileSync(path.join(ROOT, 'service-worker.js'), 'utf8');

@@ -72,11 +72,11 @@
   const bases = [
     { formula: 'NaOH', name: 'Гидроксид натрия', type: 'сильное', solubility: 'растворим', group: 'щелочной металл' },
     { formula: 'KOH', name: 'Гидроксид калия', type: 'сильное', solubility: 'растворим', group: 'щелочной металл' },
-    { formula: 'LiOH', name: 'Гидроксид лития', type: 'слабое', solubility: 'растворим', group: 'щелочной металл' },
-    { formula: 'Ca(OH)2', name: 'Гидроксид кальция', type: 'слабое', solubility: 'малорастворим', group: 'щёлочноземельный металл' },
+    { formula: 'LiOH', name: 'Гидроксид лития', type: 'сильное', solubility: 'растворим', group: 'щелочной металл' },
+    { formula: 'Ca(OH)2', name: 'Гидроксид кальция', type: 'сильное', solubility: 'малорастворим', group: 'щёлочноземельный металл' },
     { formula: 'Ba(OH)2', name: 'Гидроксид бария', type: 'сильное', solubility: 'растворим', group: 'щёлочноземельный металл' },
-    { formula: 'Mg(OH)2', name: 'Гидроксид магния', type: 'слабое', solubility: 'нерастворим', group: 'щёлочноземельный металл' },
-    { formula: 'NH3·H2O', name: 'Гидроксид аммония', type: 'слабое', solubility: 'растворим', group: 'аммиак' },
+    { formula: 'Mg(OH)2', name: 'Гидроксид магния', type: 'сильное', solubility: 'практически нерастворим', group: 'щёлочноземельный металл' },
+    { formula: 'NH3·H2O', name: 'Аммиак (водный раствор)', type: 'слабое', solubility: 'смешивается с водой', group: 'аммиак' },
     { formula: 'Al(OH)3', name: 'Гидроксид алюминия', type: 'амфотерное', solubility: 'нерастворим', group: 'постпереходный металл' },
     { formula: 'Zn(OH)2', name: 'Гидроксид цинка', type: 'амфотерное', solubility: 'нерастворим', group: 'переходный металл' },
     { formula: 'Fe(OH)2', name: 'Гидроксид железа(II)', type: 'слабое', solubility: 'нерастворим', group: 'переходный металл' },
@@ -103,10 +103,59 @@
     112: null, 113: null, 114: null, 115: null, 116: null, 117: null, 118: null
   };
 
+
+  // Стандартные потенциалы восстановления относительно стандартного водородного электрода.
+  // Водные растворы, 25 °C; значения приведены в вольтах.
+  const standardPotentials = [
+    { reaction: 'F₂ + 2e⁻ → 2F⁻', potential: 2.866 },
+    { reaction: 'H₂O₂ + 2H₃O⁺ + 2e⁻ → 4H₂O', potential: 1.776 },
+    { reaction: 'MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O', potential: 1.507 },
+    { reaction: 'Cl₂ + 2e⁻ → 2Cl⁻', potential: 1.35827 },
+    { reaction: 'O₂ + 4H⁺ + 4e⁻ → 2H₂O', potential: 1.229 },
+    { reaction: 'Br₂ + 2e⁻ → 2Br⁻', potential: 1.0873 },
+    { reaction: 'Ag⁺ + e⁻ → Ag', potential: 0.7996 },
+    { reaction: 'Fe³⁺ + e⁻ → Fe²⁺', potential: 0.771 },
+    { reaction: 'I₂ + 2e⁻ → 2I⁻', potential: 0.5355 },
+    { reaction: 'Cu²⁺ + 2e⁻ → Cu', potential: 0.337 },
+    { reaction: '2H₃O⁺ + 2e⁻ → H₂ + 2H₂O', potential: 0.000 },
+    { reaction: 'Pb²⁺ + 2e⁻ → Pb', potential: -0.1262 },
+    { reaction: 'Sn²⁺ + 2e⁻ → Sn', potential: -0.1375 },
+    { reaction: 'Ni²⁺ + 2e⁻ → Ni', potential: -0.257 },
+    { reaction: 'Co²⁺ + 2e⁻ → Co', potential: -0.280 },
+    { reaction: 'Cd²⁺ + 2e⁻ → Cd', potential: -0.4030 },
+    { reaction: 'Fe²⁺ + 2e⁻ → Fe', potential: -0.447 },
+    { reaction: 'Cr³⁺ + 3e⁻ → Cr', potential: -0.744 },
+    { reaction: 'Zn²⁺ + 2e⁻ → Zn', potential: -0.7618 },
+    { reaction: 'Al³⁺ + 3e⁻ → Al', potential: -1.662 },
+    { reaction: 'Mg²⁺ + 2e⁻ → Mg', potential: -2.372 },
+    { reaction: 'Na⁺ + e⁻ → Na', potential: -2.710 },
+    { reaction: 'Ca²⁺ + 2e⁻ → Ca', potential: -2.868 },
+    { reaction: 'K⁺ + e⁻ → K', potential: -2.931 },
+    { reaction: 'Li⁺ + e⁻ → Li', potential: -3.040 }
+  ];
+
+  // Диапазоны перехода и цвета индикаторов приведены как ориентировочные справочные значения.
+  const indicators = [
+    { name: 'Тимоловый синий (кислая область)', range: '1,2–2,8', lowColor: 'Красный', highColor: 'Жёлтый', lowHex: '#d34b45', highHex: '#e5c747' },
+    { name: 'Метиловый оранжевый', range: '3,1–4,4', lowColor: 'Красный', highColor: 'Жёлтый', lowHex: '#d34b45', highHex: '#e5c747' },
+    { name: 'Бромкрезоловый зелёный', range: '3,8–5,4', lowColor: 'Жёлтый', highColor: 'Синий', lowHex: '#e5c747', highHex: '#438bd0' },
+    { name: 'Метиловый красный', range: '4,2–6,3', lowColor: 'Красный', highColor: 'Жёлтый', lowHex: '#d34b45', highHex: '#e5c747' },
+    { name: 'Бромкрезоловый пурпурный', range: '5,2–6,8', lowColor: 'Жёлтый', highColor: 'Пурпурный', lowHex: '#e5c747', highHex: '#9860b8' },
+    { name: 'Лакмус', range: '5,0–8,0', lowColor: 'Красный', highColor: 'Синий', lowHex: '#d34b45', highHex: '#438bd0' },
+    { name: 'Бромтимоловый синий', range: '6,0–7,6', lowColor: 'Жёлтый', highColor: 'Синий', lowHex: '#e5c747', highHex: '#438bd0' },
+    { name: 'Феноловый красный', range: '6,8–8,4', lowColor: 'Жёлтый', highColor: 'Красный', lowHex: '#e5c747', highHex: '#d34b45' },
+    { name: 'Крезоловый красный (щелочная область)', range: '7,2–8,8', lowColor: 'Жёлтый', highColor: 'Красный', lowHex: '#e5c747', highHex: '#d34b45' },
+    { name: 'Тимоловый синий (щелочная область)', range: '8,0–9,6', lowColor: 'Жёлтый', highColor: 'Синий', lowHex: '#e5c747', highHex: '#438bd0' },
+    { name: 'Фенолфталеин', range: '8,3–10,0', lowColor: 'Бесцветный', highColor: 'Малиновый', lowHex: '#d8dce2', highHex: '#d75d91' },
+    { name: 'Ализариновый жёлтый R', range: '10,1–12,0', lowColor: 'Жёлтый', highColor: 'Оранжево-красный', lowHex: '#e5c747', highHex: '#d86a32' }
+  ];
+
   window.ELENETARIA_REFERENCES = {
     solubility: { cations: solubilityCations, anions: solubilityAnions, matrix: solubilityMatrix },
     acids: acids,
     bases: bases,
-    electronegativity: electronegativity
+    electronegativity: electronegativity,
+    standardPotentials: standardPotentials,
+    indicators: indicators
   };
 })();

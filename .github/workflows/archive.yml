@@ -1,0 +1,35 @@
+name: Проверка и архив Elenetaria
+
+on:
+  push:
+    branches:
+      - patch/0.3.3-chemistry-tables-i18n
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить исходный код
+        uses: actions/checkout@v4
+
+      - name: Настроить Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Проверить проект
+        run: node scripts/check-project.mjs
+
+      - name: Создать полный архив репозитория
+        run: git archive --format=zip --prefix=Elenetaria/ HEAD -o Elenetaria-0.3.3-patch.zip
+
+      - name: Сохранить архив сборки
+        uses: actions/upload-artifact@v4
+        with:
+          name: elenetaria-0.3.3-patch
+          path: Elenetaria-0.3.3-patch.zip
+          retention-days: 7
