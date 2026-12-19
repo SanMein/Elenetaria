@@ -8,6 +8,9 @@
     if (!language) language = localStorage.getItem(KEY) === 'en' ? 'en' : 'ru';
   } catch { language = language || 'ru'; }
 
+  document.documentElement.lang = language;
+  document.documentElement.dataset.language = language;
+
   const dictionary = {
     'Перейти к содержимому':'Skip to content',
     'Анонс':'Announcement',
