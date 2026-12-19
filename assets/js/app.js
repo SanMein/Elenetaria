@@ -128,13 +128,14 @@
     state.view = view;
     $$('.view').forEach(section => { section.hidden = section.id !== `view-${view}`; });
     $$('.nav-item[data-view]').forEach(button => button.classList.toggle('active', button.dataset.view === view));
-    const labels = {overview:'Обзор',table:'Периодическая система',compare:'Сравнение',lab:'Конструктор соединений',tools:'Химические инструменты',practice:'Практика',guide:'Справочник'};
+    const labels = {overview:'Обзор',table:'Периодическая система',compare:'Сравнение',lab:'Конструктор соединений',tools:'Химические инструменты',practice:'Практика',guide:'Справочник',references:'Таблицы'};
     $('#breadcrumb-current').textContent = labels[view] || 'Каталог';
     $('#sidebar').classList.remove('mobile-open');
     if (view === 'compare') renderCompare();
     if (view === 'lab') renderCompoundLab();
     if (view === 'overview') renderStarters();
     if (view === 'table') renderTable();
+    if (view === 'references') renderReferences();
     history.replaceState(null, '', `#${view}`);
     window.scrollTo({top:0, behavior:'smooth'});
   }
@@ -590,6 +591,74 @@
     $('#global-search').value=value;
     if(state.view!=='table')setView('table');else renderTableSoon();
   }
+  function renderReferences() {
+    const refs = window.ELENETARIA_REFERENCES;
+    if (!refs) return;
+
+    // Таблица растворимости
+    const sol = refs.solubility;
+    if (sol) {
+      const header = `<tr><th class="sol-cation-head">Катион \\ Анион</th>${sol.anions.map(a => `<th>${a.label}</th>`).join('')}</tr>`;
+      const rows = sol.cations.map(c => {
+        const cells = sol.anions.map(a => {
+          const val = sol.matrix[c.id]?.[a.id] || '—';
+          const cls = val === 'р' ? 'sol-r' : val === 'н' ? 'sol-n' : val === 'м' ? 'sol-m' : val === 'л' ? 'sol-l' : '';
+          const title = `${c.name} + ${a.name}: ${val === 'р' ? 'растворим' : val === 'н' ? 'нерастворим' : val === 'м' ? 'малорастворим' : val === 'л' ? 'разлагается' : 'нет данных'}`;
+          return `<td class="sol-cell ${cls}" title="${title}">${val}</td>`;
+        }).join('');
+        return `<tr><th class="sol-cation">${c.label}</th>${cells}</tr>`;
+      }).join('');
+      const el = $('#solubility-table');
+      if (el) el.innerHTML = `<table class="data-table sol-table"><thead>${header}</thead><tbody>${rows}</tbody></table>`;
+    }
+
+    // Справочник кислот
+    if (refs.acids) {
+      const rows = refs.acids.map((a, i) => `<tr>
+        <td class="mono">${String(i+1).padStart(2,'0')}</td>
+        <td><code class="formula">${a.formula}</code></td>
+        <td>${a.name}</td>
+        <td class="is-num mono">${a.pKa1 !== null ? a.pKa1 : '—'}</td>
+        <td class="is-num mono">${a.pKa2 !== null ? a.pKa2 : '—'}</td>
+        <td><span class="badge ${a.type === 'сильная' ? 'is-success' : 'is-warning'}">${a.type}</span></td>
+        <td class="is-secondary">${a.category}</td>
+      </tr>`).join('');
+      const el = $('#acids-table');
+      if (el) el.innerHTML = `<table class="data-table"><thead><tr><th>#</th><th>Формула</th><th>Название</th><th class="is-num">pK<sub>a1</sub></th><th class="is-num">pK<sub>a2</sub></th><th>Тип</th><th>Категория</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    // Справочник оснований
+    if (refs.bases) {
+      const rows = refs.bases.map((b, i) => `<tr>
+        <td class="mono">${String(i+1).padStart(2,'0')}</td>
+        <td><code class="formula">${b.formula}</code></td>
+        <td>${b.name}</td>
+        <td><span class="badge ${b.type === 'сильное' ? 'is-success' : b.type === 'амфотерное' ? 'is-accent' : 'is-warning'}">${b.type}</span></td>
+        <td>${b.solubility}</td>
+        <td class="is-secondary">${b.group}</td>
+      </tr>`).join('');
+      const el = $('#bases-table');
+      if (el) el.innerHTML = `<table class="data-table"><thead><tr><th>#</th><th>Формула</th><th>Название</th><th>Тип</th><th>Растворимость</th><th>Группа</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    // Шкала электроотрицательности
+    if (refs.electronegativity && DATA?.elements) {
+      const rows = DATA.elements.map(el => {
+        const val = refs.electronegativity[el.z];
+        const barWidth = val !== null && val !== undefined ? (val / 4) * 100 : 0;
+        const barClass = val === null || val === undefined ? 'en-empty' : val >= 3 ? 'en-high' : val >= 2 ? 'en-mid' : 'en-low';
+        return `<tr>
+          <td class="mono">${String(el.z).padStart(3,'0')}</td>
+          <td><strong>${el.symbol}</strong></td>
+          <td>${el.ru}</td>
+          <td class="is-num mono">${val !== null && val !== undefined ? val.toFixed(2) : '—'}</td>
+          <td><div class="en-bar ${barClass}" style="width:${barWidth}%"></div></td>
+        </tr>`;
+      }).join('');
+      const el = $('#en-table');
+      if (el) el.innerHTML = `<table class="data-table"><thead><tr><th>Z</th><th>Символ</th><th>Элемент</th><th class="is-num">χ (Полинг)</th><th>Шкала</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+  }
   function bindEvents() {
     $$('.nav-item[data-view]').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));
     $('.brand').addEventListener('click',event=>{event.preventDefault();setView('table');});
@@ -711,7 +780,7 @@
       }
     }
     const route=location.hash.replace('#','');
-    if(['overview','table','compare','lab','tools','practice','guide'].includes(route))setView(route);
+    if(['overview','table','compare','lab','tools','practice','guide','references'].includes(route))setView(route);
     else setView('table');
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./service-worker.js').catch(() => {});
   }

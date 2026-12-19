@@ -58,3 +58,45 @@ body.modal-open{overflow:hidden}.element-overlay{position:fixed;inset:0;z-index:
 /* Electronic configuration in element cells */
 .cell-config{display:block;max-width:100%;margin-top:2px;overflow:hidden;color:var(--line-strong);font:7px var(--font-data);text-overflow:ellipsis;white-space:nowrap;opacity:.85}
 .compact-cell .cell-config{font-size:6px;margin-top:1px}
+
+/* Reference tables section */
+.references-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.ref-nav-link{padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--soft);font-size:12px;text-decoration:none;transition:border-color .16s,color .16s,background .16s}
+.ref-nav-link:hover{border-color:var(--accent);color:var(--text);background:var(--bg-hover)}
+
+.reference-section{margin-bottom:32px;scroll-margin-top:80px}
+.reference-header{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.reference-header .article-no{flex-shrink:0;font:11px var(--font-data);color:var(--accent);padding-top:2px}
+.reference-header h2{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--text)}
+.reference-header p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.reference-header p b{color:var(--text);font-weight:600}
+
+.reference-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:11px;color:var(--muted)}
+.reference-legend span{display:flex;align-items:center;gap:6px}
+.legend-dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+/* Solubility table */
+.sol-table th,.sol-table td{text-align:center;min-width:44px}
+.sol-table .sol-cation-head{text-align:left;min-width:120px;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.sol-table .sol-cation{text-align:left;font-weight:600;background:var(--panel-2)}
+.sol-cell{font-family:var(--font-data);font-weight:600;font-size:12px;cursor:default}
+.sol-cell.sol-r{color:var(--status-success);background:color-mix(in srgb,var(--status-success) 8%,transparent)}
+.sol-cell.sol-n{color:var(--status-danger);background:color-mix(in srgb,var(--status-danger) 8%,transparent)}
+.sol-cell.sol-m{color:var(--status-warning);background:color-mix(in srgb,var(--status-warning) 8%,transparent)}
+.sol-cell.sol-l{color:var(--text-secondary);background:color-mix(in srgb,var(--text-secondary) 6%,transparent)}
+
+/* Formula code */
+code.formula{font-family:var(--font-data);font-size:12px;background:var(--panel-2);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
+
+/* Electronegativity bar */
+.en-bar{height:8px;border-radius:2px;min-width:2px;transition:width .3s var(--ease-mechanical)}
+.en-bar.en-high{background:var(--status-danger)}
+.en-bar.en-mid{background:var(--status-warning)}
+.en-bar.en-low{background:var(--status-success)}
+.en-bar.en-empty{background:var(--line);width:100%!important;opacity:.3}
+
+@media (max-width:720px){
+  .references-nav{gap:6px}
+  .ref-nav-link{padding:5px 10px;font-size:11px}
+  .sol-table th,.sol-table td{min-width:36px;font-size:10px}
+}

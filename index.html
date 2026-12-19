@@ -37,6 +37,7 @@
   <script defer src="assets/data/elements.js"></script>
   <script defer src="assets/data/sources.js"></script>
   <script defer src="assets/data/element-profiles.js"></script>
+  <script defer src="assets/data/reference-tables.js"></script>
   <script defer src="assets/js/icons.js"></script>
   <script defer src="assets/js/app.js"></script>
   <script defer src="assets/js/tools.js"></script>
@@ -104,6 +105,7 @@
         <button class="nav-item" data-view="tools"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/calculator.svg" alt="" loading="lazy"></span> Инструменты <span class="nav-count">12</span></button>
         <button class="nav-item" data-view="practice"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/graduation-cap.svg" alt="" loading="lazy"></span> Практика</button>
         <button class="nav-item" data-view="guide"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/book-open.svg" alt="" loading="lazy"></span> Справочник</button>
+        <button class="nav-item" data-view="references"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/table-2.svg" alt="" loading="lazy"></span> Таблицы</button>
       </nav>
       <div class="sidebar-rule"></div>
       <div class="side-label">МОЁ</div>
@@ -393,6 +395,42 @@
             <article class="guide-article" id="guide-stoich"><span class="article-no">08</span><div><h2>Стехиометрия и химические уравнения</h2><p>Коэффициенты показывают, в каком соотношении реагируют вещества. При балансировке число атомов каждого элемента сохраняется, а в ионных уравнениях — ещё и суммарный заряд. Индексы внутри формул менять нельзя: получится другое вещество.</p><div class="formula-card"><span>КОЛИЧЕСТВО ВЕЩЕСТВА</span><strong>n = m / M</strong><small>n — моль · m — масса · M — молярная масса</small></div><p>Число частиц считается через постоянную Авогадро: N = n · Nₐ. Молярная концентрация раствора — c = n / V, объём в литрах.</p></div></article>
             <article class="guide-article" id="guide-limits"><span class="article-no">09</span><div><h2>О точности данных</h2><p>У части сверхтяжёлых элементов свойства не измерены напрямую или известны очень приблизительно. Если значения нет, так и написано — «нет данных», выдуманных чисел здесь нет.</p><p>Число нейтронов в модели считается по округлённой атомной массе. Для радиоактивных элементов это приближение, а не указание на конкретный изотоп: реальный состав образца может отличаться.</p><p>Точные значения сверяй по <a href="https://www.nist.gov/pml/periodic-table-elements" target="_blank" rel="noopener">таблице NIST</a> и <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener">таблице IUPAC</a>. У нашей локальной базы пока нет построчной библиографии, так что это учебный справочник, а не аттестованный источник.</p></div></article>
           </div></div>
+        </section>
+
+        <section class="view" id="view-references" hidden>
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Справочные таблицы</div><h1>Таблицы <em>и справочники.</em></h1><p class="lead">Растворимость, кислоты, основания и электроотрицательность элементов.</p></div></div>
+          <div class="references-nav">
+            <a href="#ref-solubility" class="ref-nav-link">Растворимость</a>
+            <a href="#ref-acids" class="ref-nav-link">Кислоты</a>
+            <a href="#ref-bases" class="ref-nav-link">Основания</a>
+            <a href="#ref-en" class="ref-nav-link">Электроотрицательность</a>
+          </div>
+
+          <article class="reference-section" id="ref-solubility">
+            <div class="reference-header"><span class="article-no">01</span><div><h2>Таблица растворимости</h2><p>Растворимость солей в воде при 20–25 °C. <b>р</b> — растворим, <b>н</b> — нерастворим, <b>м</b> — малорастворим, <b>л</b> — разлагается водой.</p></div></div>
+            <div class="table-scroll-wrap"><div id="solubility-table"></div></div>
+            <div class="reference-legend">
+              <span><i class="legend-dot" style="background:var(--status-success)"></i> растворим</span>
+              <span><i class="legend-dot" style="background:var(--status-danger)"></i> нерастворим</span>
+              <span><i class="legend-dot" style="background:var(--status-warning)"></i> малорастворим</span>
+              <span><i class="legend-dot" style="background:var(--text-secondary)"></i> разлагается</span>
+            </div>
+          </article>
+
+          <article class="reference-section" id="ref-acids">
+            <div class="reference-header"><span class="article-no">02</span><div><h2>Справочник кислот</h2><p>Основные кислоты с константами диссоциации pK<sub>a</sub> при 25 °C.</p></div></div>
+            <div class="table-scroll-wrap"><div id="acids-table"></div></div>
+          </article>
+
+          <article class="reference-section" id="ref-bases">
+            <div class="reference-header"><span class="article-no">03</span><div><h2>Справочник оснований</h2><p>Гидроксиды металлов и аммиак: сила, растворимость, принадлежность к группе.</p></div></div>
+            <div class="table-scroll-wrap"><div id="bases-table"></div></div>
+          </article>
+
+          <article class="reference-section" id="ref-en">
+            <div class="reference-header"><span class="article-no">04</span><div><h2>Шкала электроотрицательности</h2><p>Значения по Полингу. Чем выше значение, тем сильнее атом притягивает электроны.</p></div></div>
+            <div class="table-scroll-wrap"><div id="en-table"></div></div>
+          </article>
         </section>
       </div>
       <footer class="site-footer">
