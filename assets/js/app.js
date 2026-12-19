@@ -652,7 +652,6 @@
         const details = $('#michanes-details');
         const expanded = michanesToggle.getAttribute('aria-expanded') === 'true';
         michanesToggle.setAttribute('aria-expanded', String(!expanded));
-        michanesToggle.textContent = expanded ? 'Подробнее' : 'Свернуть';
         if (details) details.hidden = expanded;
       });
     }
@@ -668,6 +667,12 @@
     }
 
     document.addEventListener('click', event => {
+      const michanesDetails = $('#michanes-details');
+      const michanesNotice = $('#michanes-notice');
+      if (michanesDetails && michanesNotice && !michanesDetails.hidden && !michanesNotice.contains(event.target)) {
+        michanesDetails.hidden = true;
+        michanesToggle?.setAttribute('aria-expanded', 'false');
+      }
       const voithosDetails = $('#voithos-details');
       const voithosNotice = $('#voithos-notice');
       if (voithosDetails && voithosNotice && !voithosDetails.hidden && !voithosNotice.contains(event.target)) {
