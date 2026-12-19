@@ -57,36 +57,29 @@
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
 
-  <div class="project-notice" id="michanes-notice" role="region" aria-label="Анонс будущего проекта">
-    <div class="notice-inner">
-      <span class="notice-badge">Анонс</span>
-      <div class="notice-copy">
+  <div class="project-mini-notices">
+    <div class="project-mini-notice" id="michanes-notice" role="region" aria-label="Анонс проекта Elenetaria Μηχανές">
+      <button class="mini-notice-toggle" id="michanes-toggle" type="button" aria-expanded="false" aria-controls="michanes-details" title="Анонс проекта Elenetaria Μηχανές">
+        <span class="mini-notice-dot" aria-hidden="true"></span>
+        <span class="mini-notice-label">Μηχανές</span>
+      </button>
+      <div class="mini-notice-details" id="michanes-details" hidden>
         <strong>Elenetaria Μηχανές</strong>
-        <span>Готовится простая химическая лаборатория с собственным движком вычислительных инструментов, конструкторов расчётов, законов, растворов и химических реакций.</span>
+        <p>Простая химическая лаборатория с собственным движком вычислительных инструментов, конструкторов расчётов, законов, растворов и реакций.</p>
+        <p class="mini-notice-status">Статус: в планировании.</p>
       </div>
-      <button class="notice-toggle" id="michanes-toggle" type="button" aria-expanded="false" aria-controls="michanes-details">Подробнее</button>
     </div>
-    <div class="notice-details" id="michanes-details" hidden>
-      <p><strong>Что планируется:</strong></p>
-      <ul>
-        <li>Движок вычислительных инструментов для расчётов по формулам и законам химии</li>
-        <li>Конструкторы для построения уравнений реакций и расчёта стехиометрии</li>
-        <li>Модули работы с растворами: концентрация, разбавление, pH</li>
-        <li>База знаний о химических реакциях и их классификация</li>
-      </ul>
-      <p class="notice-status">Статус: в планировании. Версия проекта будет привязана к дорожной карте Elenetaria.</p>
-    </div>
-  </div>
 
-  <div class="project-mini-notice" id="voithos-notice" role="region" aria-label="Анонс проекта с AI-ассистентом">
-    <button class="mini-notice-toggle" id="voithos-toggle" type="button" aria-expanded="false" aria-controls="voithos-details" title="Анонс проекта Elenetaria Βοηθός">
-      <span class="mini-notice-dot" aria-hidden="true"></span>
-      <span class="mini-notice-label">Βοηθός</span>
-    </button>
-    <div class="mini-notice-details" id="voithos-details" hidden>
-      <strong>Elenetaria Βοηθός</strong>
-      <p>Проект на базе AI: химический ассистент для изучения периодической системы, расчётов и объяснений.</p>
-      <p class="mini-notice-status">Ориентир: ближе к версии 0.6.</p>
+    <div class="project-mini-notice" id="voithos-notice" role="region" aria-label="Анонс проекта с AI-ассистентом">
+      <button class="mini-notice-toggle" id="voithos-toggle" type="button" aria-expanded="false" aria-controls="voithos-details" title="Анонс проекта Elenetaria Βοηθός">
+        <span class="mini-notice-dot" aria-hidden="true"></span>
+        <span class="mini-notice-label">Βοηθός</span>
+      </button>
+      <div class="mini-notice-details" id="voithos-details" hidden>
+        <strong>Elenetaria Βοηθός</strong>
+        <p>Проект на базе AI: химический ассистент для изучения периодической системы, расчётов и объяснений.</p>
+        <p class="mini-notice-status">Ориентир: ближе к версии 0.6.</p>
+      </div>
     </div>
   </div>
 
@@ -398,12 +391,15 @@
         </section>
 
         <section class="view" id="view-references" hidden>
-          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Справочные таблицы</div><h1>Таблицы <em>и справочники.</em></h1><p class="lead">Растворимость, кислоты, основания и электроотрицательность элементов.</p></div></div>
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Справочные таблицы</div><h1>Таблицы <em>и справочники.</em></h1><p class="lead">Растворимость, кислоты, основания, электроотрицательность, электродные потенциалы, индикаторы и изотопы.</p></div></div>
           <div class="references-nav">
             <a href="#ref-solubility" class="ref-nav-link">Растворимость</a>
             <a href="#ref-acids" class="ref-nav-link">Кислоты</a>
             <a href="#ref-bases" class="ref-nav-link">Основания</a>
             <a href="#ref-en" class="ref-nav-link">Электроотрицательность</a>
+            <a href="#ref-potentials" class="ref-nav-link">Электродные потенц.</a>
+            <a href="#ref-indicators" class="ref-nav-link">Индикаторы</a>
+            <a href="#ref-isotopes" class="ref-nav-link">Изотопы</a>
           </div>
 
           <article class="reference-section" id="ref-solubility">
@@ -430,6 +426,21 @@
           <article class="reference-section" id="ref-en">
             <div class="reference-header"><span class="article-no">04</span><div><h2>Шкала электроотрицательности</h2><p>Значения по Полингу. Чем выше значение, тем сильнее атом притягивает электроны.</p></div></div>
             <div class="table-scroll-wrap"><div id="en-table"></div></div>
+          </article>
+
+          <article class="reference-section" id="ref-potentials">
+            <div class="reference-header"><span class="article-no">05</span><div><h2>Стандартные электродные потенциалы</h2><p>Значения E° в вольтах при 25 °C против стандартного водородного электрода.</p></div></div>
+            <div class="table-scroll-wrap"><div id="potentials-table"></div></div>
+          </article>
+
+          <article class="reference-section" id="ref-indicators">
+            <div class="reference-header"><span class="article-no">06</span><div><h2>Кислотно-основные индикаторы</h2><p>Диапазоны pH перехода окраски индикаторов.</p></div></div>
+            <div class="table-scroll-wrap"><div id="indicators-table"></div></div>
+          </article>
+
+          <article class="reference-section" id="ref-isotopes">
+            <div class="reference-header"><span class="article-no">07</span><div><h2>Сводная таблица изотопов</h2><p>Природные изотопы и их процентное содержание для основных элементов.</p></div></div>
+            <div class="table-scroll-wrap"><div id="isotopes-table"></div></div>
           </article>
         </section>
       </div>

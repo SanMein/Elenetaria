@@ -658,6 +658,54 @@
       const el = $('#en-table');
       if (el) el.innerHTML = `<table class="data-table"><thead><tr><th>Z</th><th>Символ</th><th>Элемент</th><th class="is-num">χ (Полинг)</th><th>Шкала</th></tr></thead><tbody>${rows}</tbody></table>`;
     }
+
+    // Стандартные электродные потенциалы
+    if (refs.electrodePotentials) {
+      const rows = refs.electrodePotentials.map((p, i) => {
+        const barWidth = Math.abs(p.E) / 3 * 100;
+        const barClass = p.E >= 0 ? 'ep-pos' : 'ep-neg';
+        return `<tr>
+          <td class="mono">${String(i+1).padStart(2,'0')}</td>
+          <td><code class="formula">${p.halfReaction}</code></td>
+          <td class="is-num mono">${p.E > 0 ? '+' : ''}${p.E.toFixed(2)} V</td>
+          <td><div class="ep-bar ${barClass}" style="width:${barWidth}%"></div></td>
+        </tr>`;
+      }).join('');
+      const el = $('#potentials-table');
+      if (el) el.innerHTML = `<table class="data-table"><thead><tr><th>#</th><th>Полуреакция</th><th class="is-num">E° (V)</th><th>Шкала</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    // Кислотно-основные индикаторы
+    if (refs.indicators) {
+      const rows = refs.indicators.map((ind, i) => {
+        const rangeWidth = ((ind.pHMax - ind.pHMin) / 14) * 100;
+        const rangeLeft = (ind.pHMin / 14) * 100;
+        return `<tr>
+          <td class="mono">${String(i+1).padStart(2,'0')}</td>
+          <td>${ind.name}</td>
+          <td><code class="formula">${ind.formula}</code></td>
+          <td><span class="indicator-color acid">${ind.acidColor}</span></td>
+          <td><span class="indicator-color base">${ind.baseColor}</span></td>
+          <td class="is-num mono">${ind.pHMin}–${ind.pHMax}</td>
+          <td><div class="ph-range" style="left:${rangeLeft}%;width:${rangeWidth}%"></div></td>
+        </tr>`;
+      }).join('');
+      const el = $('#indicators-table');
+      if (el) el.innerHTML = `<table class="data-table"><thead><tr><th>#</th><th>Название</th><th>Формула</th><th>Кислая среда</th><th>Щелочная среда</th><th class="is-num">pH</th><th>Диапазон</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    // Сводная таблица изотопов
+    if (refs.isotopesSummary) {
+      const rows = refs.isotopesSummary.map((iso, i) => `<tr>
+        <td class="mono">${String(i+1).padStart(2,'0')}</td>
+        <td class="mono">${String(iso.z).padStart(3,'0')}</td>
+        <td><strong>${iso.symbol}</strong></td>
+        <td>${iso.name}</td>
+        <td class="isotopes-cell">${iso.isotopes}</td>
+      </tr>`).join('');
+      const el = $('#isotopes-table');
+      if (el) el.innerHTML = `<table class="data-table"><thead><tr><th>#</th><th>Z</th><th>Символ</th><th>Элемент</th><th>Изотопы (содержание)</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
   }
   function bindEvents() {
     $$('.nav-item[data-view]').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));
@@ -721,7 +769,6 @@
         const details = $('#michanes-details');
         const expanded = michanesToggle.getAttribute('aria-expanded') === 'true';
         michanesToggle.setAttribute('aria-expanded', String(!expanded));
-        michanesToggle.textContent = expanded ? 'Подробнее' : 'Свернуть';
         if (details) details.hidden = expanded;
       });
     }
@@ -737,6 +784,12 @@
     }
 
     document.addEventListener('click', event => {
+      const michanesDetails = $('#michanes-details');
+      const michanesNotice = $('#michanes-notice');
+      if (michanesDetails && michanesNotice && !michanesDetails.hidden && !michanesNotice.contains(event.target)) {
+        michanesDetails.hidden = true;
+        michanesToggle?.setAttribute('aria-expanded', 'false');
+      }
       const voithosDetails = $('#voithos-details');
       const voithosNotice = $('#voithos-notice');
       if (voithosDetails && voithosNotice && !voithosDetails.hidden && !voithosNotice.contains(event.target)) {

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'elenetaria-public-v11';
+const CACHE_VERSION = 'elenetaria-public-v12';
 const CACHE_PREFIX = 'elenetaria-public-';
 const OFFLINE_FALLBACK = './index.html';
 
