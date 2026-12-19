@@ -10,7 +10,7 @@
   const GAS_MOLAR_VOLUME = 22.414; // L/mol at 0 °C and 101.325 kPa
 
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  const number = (value, digits = 6) => Number(value).toLocaleString('ru-RU', {maximumFractionDigits:digits});
+  const number = (value, digits = 6) => Number(value).toLocaleString(document.documentElement.lang === 'en' ? 'en-US' : 'ru-RU', {maximumFractionDigits:digits});
   const subscript = value => String(value).replace(/[0-9]/g, digit => '₀₁₂₃₄₅₆₇₈₉'[Number(digit)]);
   const icon = (name, className = 'ui-icon') => window.ElenetariaIcon ? window.ElenetariaIcon(name, className) : '';
   const scientific = (value, digits = 2) => {
