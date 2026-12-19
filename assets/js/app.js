@@ -142,9 +142,8 @@
     const selected = state.activeElement?.z === element.z;
     const favorite = state.favorites.has(element.z);
     const p = properties[element.z] || {};
-    const config = shortConfig(element);
-    return `<button type="button" class="element-cell ${compact?'compact-cell':''} ${selected?'is-selected':''}" data-element="${element.z}" data-kind="${element.kind}" style="--element-accent:${categoryColors[element.kind]}" aria-label="${element.z}. ${escapeHTML(element.ru)}, ${escapeHTML(element.symbol)}, конфигурация ${escapeHTML(config)}" title="${escapeHTML(element.ru)} · № ${element.z} · ${escapeHTML(config)}">
-      <span class="cell-number">${String(element.z).padStart(3,'0')}</span><span class="cell-symbol">${element.symbol}</span><span class="cell-name">${element.ru}</span><span class="cell-config">${escapeHTML(config)}</span>${favorite?iconHTML('star','cell-favorite-icon'):''}<span class="cell-state">${p.state === 'Газ'?'G':p.state === 'Жидкость'?'L':p.state === 'Твёрдое'?'S':'·'}</span>
+    return `<button type="button" class="element-cell ${compact?'compact-cell':''} ${selected?'is-selected':''}" data-element="${element.z}" data-kind="${element.kind}" style="--element-accent:${categoryColors[element.kind]}" aria-label="${element.z}. ${escapeHTML(element.ru)}, ${escapeHTML(element.symbol)}" title="${escapeHTML(element.ru)} · № ${element.z}">
+      <span class="cell-number">${String(element.z).padStart(3,'0')}</span><span class="cell-symbol">${element.symbol}</span><span class="cell-name">${element.ru}</span>${favorite?iconHTML('star','cell-favorite-icon'):''}<span class="cell-state">${p.state === 'Газ'?'G':p.state === 'Жидкость'?'L':p.state === 'Твёрдое'?'S':'·'}</span>
     </button>`;
   }
   function renderTable() {
@@ -645,36 +644,6 @@
     $$('.builder-examples [data-compound-example]').forEach(button=>button.addEventListener('click',()=>setCompoundExample(button.dataset.compoundExample)));
 
     $('#quiz-panel').addEventListener('click',event=>{if(event.target.closest('#start-quiz'))startQuiz();if(event.target.closest('#quiz-next'))nextQuiz();});
-
-    const michanesToggle = $('#michanes-toggle');
-    if (michanesToggle) {
-      michanesToggle.addEventListener('click', () => {
-        const details = $('#michanes-details');
-        const expanded = michanesToggle.getAttribute('aria-expanded') === 'true';
-        michanesToggle.setAttribute('aria-expanded', String(!expanded));
-        michanesToggle.textContent = expanded ? 'Подробнее' : 'Свернуть';
-        if (details) details.hidden = expanded;
-      });
-    }
-
-    const voithosToggle = $('#voithos-toggle');
-    if (voithosToggle) {
-      voithosToggle.addEventListener('click', () => {
-        const details = $('#voithos-details');
-        const expanded = voithosToggle.getAttribute('aria-expanded') === 'true';
-        voithosToggle.setAttribute('aria-expanded', String(!expanded));
-        if (details) details.hidden = expanded;
-      });
-    }
-
-    document.addEventListener('click', event => {
-      const voithosDetails = $('#voithos-details');
-      const voithosNotice = $('#voithos-notice');
-      if (voithosDetails && voithosNotice && !voithosDetails.hidden && !voithosNotice.contains(event.target)) {
-        voithosDetails.hidden = true;
-        voithosToggle?.setAttribute('aria-expanded', 'false');
-      }
-    });
     document.addEventListener('keydown',event=>{
       if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();$('#global-search').focus();$('#global-search').select();}
       if(event.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!overlay.classList.contains('is-open')){event.preventDefault();$('#table-search').focus();}
