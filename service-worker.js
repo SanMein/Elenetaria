@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'elenetaria-public-v11';
+const CACHE_VERSION = 'elenetaria-public-v12';
 const CACHE_PREFIX = 'elenetaria-public-';
 const OFFLINE_FALLBACK = './index.html';
 
@@ -17,6 +17,7 @@ const APP_SHELL = [
   './assets/css/style.css',
   './assets/css/theme.css',
 
+  './assets/js/i18n.js',
   './assets/js/theme.js',
   './assets/js/icons.js',
   './assets/js/app.js',

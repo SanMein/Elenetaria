@@ -100,3 +100,17 @@ code.formula{font-family:var(--font-data);font-size:12px;background:var(--panel-
   .ref-nav-link{padding:5px 10px;font-size:11px}
   .sol-table th,.sol-table td{min-width:36px;font-size:10px}
 }
+
+/* Локализация и новые справочные таблицы */
+.language-toggle{min-width:36px;padding:0 9px;font-size:10px;font-weight:750;letter-spacing:.06em}
+.reference-note{margin:12px 2px 0;color:var(--text-secondary);font-size:12px;line-height:1.65}
+.potential-positive{color:var(--status-success)}
+.potential-negative{color:var(--status-danger)}
+.potential-neutral{color:var(--text-primary)}
+.indicator-color{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.indicator-color i{width:11px;height:11px;display:inline-block;flex:0 0 11px;border:1px solid color-mix(in srgb,var(--text-primary) 20%,transparent);border-radius:50%;background:var(--indicator-color)}
+.isotope-summary-list{display:flex;flex-wrap:wrap;gap:5px}
+.isotope-summary-item{display:inline-flex;align-items:baseline;gap:5px;padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:color-mix(in srgb,var(--text-primary) 3%,transparent);white-space:nowrap}
+.isotope-summary-item b{font:10px var(--font-data);color:var(--text-primary)}
+.isotope-summary-item small{font-size:9px;color:var(--text-secondary)}
+.isotope-summary-table td{vertical-align:top}

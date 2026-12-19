@@ -58,6 +58,27 @@
       approved: true,
       covers: 'этимология названия'
     },
+    'openstax-potentials': {
+      short: 'OpenStax',
+      title: 'OpenStax. Chemistry: Atoms First 2e, Appendix L — Standard Electrode (Half-Cell) Potentials',
+      url: 'https://openstax.org/books/chemistry-atoms-first-2e/pages/l-standard-electrode-half-cell-potentials',
+      approved: true,
+      covers: 'стандартные потенциалы полуреакций восстановления относительно стандартного водородного электрода при 25 °C'
+    },
+    'libretexts-indicators': {
+      short: 'Chemistry LibreTexts',
+      title: 'Chemistry LibreTexts. Analytical Chemistry 2.1 — Acid–Base Titrations, Table 9.2.3',
+      url: 'https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_Volume_I_(Harvey)/09%3A_Titrimetric_Methods/9.02%3A_AcidBase_Titrations',
+      approved: true,
+      covers: 'интервалы перехода и изменение окраски кислотно-основных индикаторов'
+    },
+    'base-strengths': {
+      short: 'UT Austin',
+      title: 'The University of Texas at Austin. Chemistry Module 8 — Acids, Bases and Solubility',
+      url: 'https://basics.cm.utexas.edu/pdf/module_8.pdf#page=3',
+      approved: true,
+      covers: 'классификация распространённых сильных оснований и пояснение о влиянии растворимости на количество вещества в растворе'
+    },
     'ref': {
       short: 'справ.',
       title: 'Общие справочные сведения о применении элемента и его биологической роли',

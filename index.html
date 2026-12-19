@@ -38,6 +38,7 @@
   <script defer src="assets/data/sources.js"></script>
   <script defer src="assets/data/element-profiles.js"></script>
   <script defer src="assets/data/reference-tables.js"></script>
+  <script defer src="assets/js/i18n.js"></script>
   <script defer src="assets/js/icons.js"></script>
   <script defer src="assets/js/app.js"></script>
   <script defer src="assets/js/tools.js"></script>
@@ -62,7 +63,7 @@
       <span class="notice-badge">Анонс</span>
       <div class="notice-copy">
         <strong>Elenetaria Μηχανές</strong>
-        <span>Готовится простая химическая лаборатория с собственным движком вычислительных инструментов, конструкторов расчётов, законов, растворов и химических реакций.</span>
+        <span>Проектируется отдельная химическая лаборатория с вычислительным движком и конструкторами для расчётов, химических законов, растворов и реакций.</span>
       </div>
       <button class="notice-toggle" id="michanes-toggle" type="button" aria-expanded="false" aria-controls="michanes-details">Подробнее</button>
     </div>
@@ -74,7 +75,7 @@
         <li>Модули работы с растворами: концентрация, разбавление, pH</li>
         <li>База знаний о химических реакциях и их классификация</li>
       </ul>
-      <p class="notice-status">Статус: в планировании. Версия проекта будет привязана к дорожной карте Elenetaria.</p>
+      <p class="notice-status">Статус: проектирование. Состав и выпуск модулей будут определены отдельной дорожной картой.</p>
     </div>
   </div>
 
@@ -85,7 +86,7 @@
     </button>
     <div class="mini-notice-details" id="voithos-details" hidden>
       <strong>Elenetaria Βοηθός</strong>
-      <p>Проект на базе AI: химический ассистент для изучения периодической системы, расчётов и объяснений.</p>
+      <p>Проект на базе искусственного интеллекта: ассистент для изучения химии, разбора задач и объяснения расчётов.</p>
       <p class="mini-notice-status">Ориентир: ближе к версии 0.6.</p>
     </div>
   </div>
@@ -96,7 +97,7 @@
         <span class="brand-mark">Δ<span>α</span></span>
         <span class="brand-copy"><strong>ELENETARIA</strong><small>Справочник элементов · 1–118</small></span>
       </a>
-      <div class="side-label">РАЗДЕЛЫ</div>
+      <div class="side-label">Разделы</div>
       <nav class="main-nav" aria-label="Основная навигация">
         <button class="nav-item" data-view="overview"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/layout-dashboard.svg" alt="" loading="lazy"></span> Обзор</button>
         <button class="nav-item active" data-view="table"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/table.svg" alt="" loading="lazy"></span> Периодическая система <span class="nav-count">118</span></button>
@@ -108,7 +109,7 @@
         <button class="nav-item" data-view="references"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/table-2.svg" alt="" loading="lazy"></span> Таблицы</button>
       </nav>
       <div class="sidebar-rule"></div>
-      <div class="side-label">МОЁ</div>
+      <div class="side-label">Моё</div>
       <button class="nav-item" id="favorites-shortcut"><span class="nav-icon"><img src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/heart.svg" alt="" loading="lazy"></span> Избранные элементы <span class="nav-count" id="favorite-count">0</span></button>
       <div class="sidebar-bottom">
         <div class="status-card"><span class="status-dot"></span><div><strong>Работает офлайн</strong><small>После первого открытия</small></div></div>
@@ -122,6 +123,7 @@
         <div class="breadcrumbs"><span>Каталог</span><i>/</i><strong id="breadcrumb-current">Периодическая система</strong></div>
         <div class="top-actions">
           <label class="global-search"><span class="search-icon"><img class="ui-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/search.svg" alt=""></span><input id="global-search" type="search" placeholder="Найти элемент…" autocomplete="off" aria-label="Поиск по таблице элементов"><kbd>Ctrl K</kbd></label>
+          <button class="icon-button language-toggle" id="language-toggle" type="button" aria-label="Переключить язык интерфейса" title="Английская версия">EN</button>
           <div class="theme-controls">
   <label class="theme-family-control"><span class="visually-hidden">Семейство оформления</span><select id="theme-family" class="theme-select" aria-label="Семейство оформления">
     <option value="wolfram">Вольфрам</option><option value="uranium">Уран</option><option value="gold">Золото</option><option value="silver">Серебро</option><option value="copper">Медь</option>
@@ -398,12 +400,15 @@
         </section>
 
         <section class="view" id="view-references" hidden>
-          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Справочные таблицы</div><h1>Таблицы <em>и справочники.</em></h1><p class="lead">Растворимость, кислоты, основания и электроотрицательность элементов.</p></div></div>
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> Справочные таблицы</div><h1>Таблицы <em>и справочники.</em></h1><p class="lead">Растворимость, кислоты, основания, электроотрицательность, электродные потенциалы, индикаторы и изотопы.</p></div></div>
           <div class="references-nav">
             <a href="#ref-solubility" class="ref-nav-link">Растворимость</a>
             <a href="#ref-acids" class="ref-nav-link">Кислоты</a>
             <a href="#ref-bases" class="ref-nav-link">Основания</a>
             <a href="#ref-en" class="ref-nav-link">Электроотрицательность</a>
+            <a href="#ref-potentials" class="ref-nav-link">Электродные потенциалы</a>
+            <a href="#ref-indicators" class="ref-nav-link">Индикаторы</a>
+            <a href="#ref-isotopes" class="ref-nav-link">Изотопы</a>
           </div>
 
           <article class="reference-section" id="ref-solubility">
@@ -430,6 +435,24 @@
           <article class="reference-section" id="ref-en">
             <div class="reference-header"><span class="article-no">04</span><div><h2>Шкала электроотрицательности</h2><p>Значения по Полингу. Чем выше значение, тем сильнее атом притягивает электроны.</p></div></div>
             <div class="table-scroll-wrap"><div id="en-table"></div></div>
+          </article>
+
+          <article class="reference-section" id="ref-potentials">
+            <div class="reference-header"><span class="article-no">05</span><div><h2>Стандартные электродные потенциалы</h2><p>Потенциалы стандартных полуреакций восстановления относительно стандартного водородного электрода. Водные растворы, 25 °C, стандартные состояния.</p></div></div>
+            <div class="table-scroll-wrap"><div id="potentials-table"></div></div>
+            <p class="reference-note">Чем положительнее E°, тем легче протекает восстановление соответствующей формы окислителя в стандартных условиях. Значения не следует переносить на другие температуры, концентрации и растворители без пересчёта. Источник: <a href="sources.html#src-openstax-potentials">OpenStax, таблица стандартных потенциалов</a>.</p>
+          </article>
+
+          <article class="reference-section" id="ref-indicators">
+            <div class="reference-header"><span class="article-no">06</span><div><h2>Кислотно-основные индикаторы</h2><p>Ориентировочные интервалы изменения окраски в водном растворе. Фактический переход зависит от состава среды и условий измерения.</p></div></div>
+            <div class="table-scroll-wrap"><div id="indicators-table"></div></div>
+            <p class="reference-note">Интервалы и цвета сведены по таблице <a href="sources.html#src-libretexts-indicators">Chemistry LibreTexts, «Acid–Base Titrations»</a>; значения следует рассматривать как ориентировочные.</p>
+          </article>
+
+          <article class="reference-section" id="ref-isotopes">
+            <div class="reference-header"><span class="article-no">07</span><div><h2>Сводная таблица изотопов</h2><p>Изотопы и значения относительной распространённости из локальных карточек элементов. Для радиоактивных элементов без естественной изотопной доли приводятся только имеющиеся массовые числа.</p></div></div>
+            <div class="table-scroll-wrap"><div id="isotopes-table"></div></div>
+            <p class="reference-note">Распространённость указана в атомных процентах. Пустое значение означает, что доля изотопа в используемой справочной записи не установлена. Локальные карточки используют набор CIAAW 2019; актуальные пересмотры опубликованы в <a href="https://ciaaw.org/isotopic-abundances.htm" target="_blank" rel="noopener noreferrer">текущей таблице CIAAW</a>.</p>
           </article>
         </section>
       </div>
